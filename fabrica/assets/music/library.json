@@ -1,0 +1,53 @@
+{
+  "assets": [
+    {
+      "id": "calm_pad",
+      "file": "calm_pad.mp3",
+      "source": "procedural:kids_story_factory/audio/procedural.py",
+      "license": "Original work synthesized by kids_story_factory (FFmpeg); no third-party rights",
+      "commercial_use": true,
+      "attribution_required": false,
+      "attribution_text": "",
+      "moods": [
+        "calm",
+        "bedtime",
+        "gentle",
+        "soft"
+      ],
+      "added_at": "2026-09-15T02:25:07Z"
+    },
+    {
+      "id": "dreamy_pad",
+      "file": "dreamy_pad.mp3",
+      "source": "procedural:kids_story_factory/audio/procedural.py",
+      "license": "Original work synthesized by kids_story_factory (FFmpeg); no third-party rights",
+      "commercial_use": true,
+      "attribution_required": false,
+      "attribution_text": "",
+      "moods": [
+        "dreamy",
+        "magical",
+        "wonder",
+        "space"
+      ],
+      "added_at": "2026-09-15T02:25:09Z"
+    },
+    {
+      "id": "playful_bells",
+      "file": "playful_bells.mp3",
+      "source": "procedural:kids_story_factory/audio/procedural.py",
+      "license": "Original work synthesized by kids_story_factory (FFmpeg); no third-party rights",
+      "commercial_use": true,
+      "attribution_required": false,
+      "attribution_text": "",
+      "moods": [
+        "playful",
+        "happy",
+        "cheerful",
+        "adventure"
+      ],
+      "added_at": "2026-09-15T02:25:10Z"
+    }
+  ],
+  "_note": "Only list assets with a license compatible with commercial use. Required fields: file, source, license, commercial_use, attribution_required."
+}

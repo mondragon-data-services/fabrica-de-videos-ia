@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR" data-composition-variables='[
+  {"id":"text","type":"string","label":"Texto","default":"Segue o perfil pra mais aulas assim!"}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Reels opening call to action</title>
+    <script src="assets/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/brand.css" />
+    <style>
+      body { margin: 0; background: transparent; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+      #rc-scene { position: absolute; inset: 0; }
+      /* covers the header strip (brand + title) for a few seconds; never the content panel */
+      #card { position: absolute; left: 40px; top: 252px; width: 1000px; height: 138px; border-radius: 26px;
+              background: var(--brand-painel); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5); }
+      #ring { position: absolute; left: 40px; top: 252px; width: 994px; height: 132px; border-radius: 26px;
+              border: 3px solid var(--brand-destaque); }
+      #icon { position: absolute; left: 68px; top: 278px; width: 90px; height: 77px; }
+      #icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
+      #text { position: absolute; left: 176px; top: 270px; width: 560px; font-family: "Brand Sans"; font-weight: 700;
+              font-size: 32px; line-height: 1.25; color: #ffffff; }
+      #follow { position: absolute; left: 770px; top: 282px; width: 240px; height: 78px; border-radius: 16px;
+                background: var(--brand-botao-seguir); display: flex; align-items: center; justify-content: center;
+                font-family: "Brand Title"; font-size: 44px; color: #ffffff; }
+      #done { position: absolute; left: 770px; top: 282px; width: 240px; height: 78px; border-radius: 16px;
+              background: #3a4157; opacity: 0; }
+      #cursor { position: absolute; left: 930px; top: 346px; width: 48px; height: 48px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="reels_cta" data-start="0" data-width="1080" data-height="1920" data-duration="3.8">
+      <div id="rc-scene" class="clip" data-start="0" data-duration="3.8">
+        <div id="card"></div>
+        <div id="ring"></div>
+        <div id="icon"><img src="assets/icon_gold.png" alt="" /></div>
+        <div id="text" data-var-text="text">Segue o perfil pra mais aulas assim!</div>
+        <div id="done"></div>
+        <div id="follow">SEGUIR</div>
+        <svg id="cursor" viewBox="0 0 24 24"><path fill="#fff" stroke="#111" stroke-width="1.2" d="M4 2l16 9.5-7 1.6 4.2 7.4-2.8 1.5-4.1-7.5L4 19z"/></svg>
+      </div>
+    </div>
+    <script src="assets/brand.js"></script>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(["#card", "#ring"], { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0)
+        .fromTo("#icon", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 0.15)
+        .fromTo("#text", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" }, 0.2)
+        .fromTo("#follow", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.7)" }, 0.35)
+        .fromTo("#cursor", { opacity: 0, x: 80, y: 80 }, { opacity: 1, x: -20, y: -10, duration: 0.7, ease: "power2.inOut" }, 0.8)
+        .to("#follow", { scale: 0.92, duration: 0.1, yoyo: true, repeat: 1 }, 1.55)
+        .to("#follow", { opacity: 0, duration: 0.2 }, 1.65)
+        .to("#done", { opacity: 1, duration: 0.2 }, 1.65)
+        .to("#cursor", { opacity: 0, duration: 0.4 }, 2.2)
+        .to(["#card", "#ring", "#icon", "#text", "#done"], { opacity: 0, y: -20, duration: 0.35, ease: "power2.in" }, 3.4);
+      window.__timelines["reels_cta"] = tl;
+    </script>
+  </body>
+</html>

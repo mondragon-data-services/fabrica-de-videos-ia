@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Story {{ m.story_id }} · Fábrica de Vídeos{% endblock %}
+{% block content %}
+<h2>Story {{ m.story_id }} — {{ m.title }}</h2>
+<div class="card">
+  <p>Status: <span class="pill {{ m.status }}">{{ m.status }}</span>
+    {% if m.error_code %}<span class="pill FAILED">{{ m.error_code }}</span>{% endif %}
+    · cost ${{ m.cost.total_usd|floatformat:4 }} · retries {{ m.retry_count }}</p>
+  {% if m.error_message %}<p class="muted">{{ m.error_message }}</p>{% endif %}
+  <table style="max-width:420px">
+    {% for label, done in checklist %}<tr><td>{{ label }}</td><td>{% if done %}✓{% else %}<span class="muted">·</span>{% endif %}</td></tr>{% endfor %}
+    <tr><td>YouTube</td><td>{% if m.youtube.video_id %}<a href="{{ m.youtube.url }}" target="_blank" rel="noopener">{{ m.youtube.video_id }}</a> ({{ m.youtube.processing_status|default:"uploaded" }}, {{ m.youtube.privacy_status }}){% else %}<span class="muted">pending</span>{% endif %}</td></tr>
+    <tr><td>Approval</td><td>{% if m.approval.approved %}approved by {{ m.approval.approved_by }}{% else %}<span class="muted">pending</span>{% endif %}</td></tr>
+    <tr><td>Quality score</td><td>{{ m.quality.score|default:"—" }}</td></tr>
+  </table>
+  <p style="margin-top:12px">
+    <form class="inline" method="post" action="/story/{{ m.story_id }}/action/generate/">{% csrf_token %}<button>Generate</button></form>
+    <form class="inline" method="post" action="/story/{{ m.story_id }}/action/regenerate/">{% csrf_token %}<button class="secondary">Regenerate video</button></form>
+    <a href="#preview"><button class="secondary" type="button">Preview</button></a>
+    <form class="inline" method="post" action="/story/{{ m.story_id }}/action/approve/">{% csrf_token %}<button {% if not awaiting_approval %}class="secondary"{% endif %}>Approve</button></form>
+    <form class="inline" method="post" action="/story/{{ m.story_id }}/action/upload/">{% csrf_token %}<button class="secondary">Upload</button></form>
+    <form class="inline" method="post" action="/story/{{ m.story_id }}/action/retry/">{% csrf_token %}<button class="secondary">Retry</button></form>
+    <form class="inline" method="post" action="/story/{{ m.story_id }}/action/quality/">{% csrf_token %}<button class="secondary">Re-run quality</button></form>
+  </p>
+  {% for job in jobs %}<p class="muted">job {{ job.action }} · {{ job.status }} · <a href="/jobs/">log</a></p>{% endfor %}
+</div>
+
+<div class="card" id="preview">
+  <h3>Preview</h3>
+  {% if video_url %}<video controls preload="metadata" src="{{ video_url }}" poster="{{ thumb_url|default:'' }}"></video>{% else %}<p class="muted">Video not rendered yet.</p>{% endif %}
+  {% if thumb_url %}<p><img src="{{ thumb_url }}" alt="thumbnail" style="max-width:420px;border-radius:8px"></p>{% endif %}
+</div>
+
+{% if references %}
+<div class="card"><h3>Character references</h3><div class="grid">
+  {% for r in references %}<div><img src="{{ r.url }}" alt="{{ r.name }}"><div>{{ r.name }} <span class="muted">{{ r.model }}</span></div></div>{% endfor %}
+</div></div>
+{% endif %}
+
+<div class="card"><h3>Scenes</h3>
+<table>
+  <tr><th>#</th><th>Image</th><th>Narration</th><th>Audio</th></tr>
+  {% for s in scenes %}
+  <tr>
+    <td>{{ s.number }}<br><span class="muted">{{ s.beat }}</span></td>
+    <td style="width:260px">{% if s.image %}<img src="{{ s.image }}" alt="scene {{ s.number }}" style="width:240px;border-radius:6px">{% else %}<span class="muted">—</span>{% endif %}</td>
+    <td>{{ s.narration }}{% if s.error %}<br><span class="pill FAILED">{{ s.error }}</span>{% endif %}</td>
+    <td>{% if s.audio %}<audio controls preload="none" src="{{ s.audio }}"></audio><br><span class="muted">{{ s.duration }} s</span>{% endif %}</td>
+  </tr>
+  {% endfor %}
+</table></div>
+
+<div class="card"><h3>Quality checks</h3>
+<table><tr><th>Check</th><th>Status</th><th>Score</th><th>Details</th></tr>
+{% for c in m.quality.checks %}<tr><td>{{ c.check_type }}</td><td><span class="pill {{ c.status }}">{{ c.status }}</span></td><td>{{ c.score }}</td><td class="muted">{{ c.details.errors|default:"" }} {{ c.details.warnings|default:"" }}</td></tr>{% endfor %}
+</table></div>
+
+<div class="card"><h3>History</h3>
+<table><tr><th>Stage</th><th>Status</th><th>Started</th><th>ms</th><th>Error</th></tr>
+{% for e in m.history reversed %}<tr><td>{{ e.stage }}</td><td>{{ e.status }}</td><td class="muted">{{ e.started_at }}</td><td>{{ e.duration_ms|default:"" }}</td><td class="muted">{{ e.error|default:"" }}</td></tr>{% endfor %}
+</table></div>
+
+<div class="card"><h3>Manifest</h3><pre>{{ manifest_json }}</pre></div>
+{% endblock %}

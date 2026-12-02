@@ -1,0 +1,8 @@
+# Configuração única do ruff para todo o repositório (a fábrica estende este arquivo em kids-story-video-factory/pyproject.toml).
+line-length = 130
+target-version = "py312"
+
+[lint]
+# Só erros de verdade (sintaxe, nomes não definidos, imports/variáveis sem uso, f-string vazia).
+# Estilo (aspas, ordem de imports…) fica de fora de propósito: o código já tem seu jeito e não vale um diff gigante.
+select = ["E4", "E7", "E9", "F"]

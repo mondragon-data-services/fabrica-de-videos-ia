@@ -1,0 +1,579 @@
+# ---------------------------------------------------------------------------
+# Fábrica de Vídeos com IA — main configuration
+# Secrets NEVER go here: use `.env` (see .env.example).
+# Mode overlays at the bottom (`modes:`) are deep-merged on top of this file
+# according to KSF_MODE (DEV | STAGING | PRODUCTION).
+# ---------------------------------------------------------------------------
+
+project:
+  name: kids_story_video_factory
+  version: "1.0.0"
+
+# Default mode when KSF_MODE is not set.
+mode: DEV
+
+paths:
+  # Input spreadsheet: a local .xlsx path OR a Google Sheets URL (authorize once with: sheets-auth), for example
+  #   input: "https://docs.google.com/spreadsheets/d/<ID-da-sua-planilha>/edit"
+  input: input/stories.xlsx
+  database: data/database.sqlite
+  manifests: data/manifests
+  output: output
+  cache: cache
+  logs: logs
+  assets: assets
+  secrets: secrets
+
+story:
+  default_language: pt-BR
+  # Any length from 1 to 30 minutes (project default)
+  min_duration_minutes: 1
+  max_duration_minutes: 30
+  # Acceptable narration duration = target ± max(target * ratio, min seconds)
+  # (8 min -> 7m15s..8m45s; 1 min -> 45s..1m15s so short stories are not rewritten for a few seconds)
+  duration_tolerance_ratio: 0.09375
+  duration_tolerance_min_seconds: 15
+  seconds_per_scene: 32
+  min_scenes: 3
+  max_scenes: 36
+  # Invalid JSON / failed validation -> regenerate up to N times
+  max_script_attempts: 3
+  # DURATION_OUT_OF_RANGE -> rewrite script up to N times
+  max_duration_adjustments: 2
+  # Calm bedtime narration pace, used only for planning (real duration comes from audio)
+  words_per_minute:
+    default: 130
+    pt-BR: 125
+    pt-PT: 125
+    en-US: 140
+    en-GB: 140
+    es-ES: 130
+
+# Which implementation backs each external capability: real provider or "mock".
+providers:
+  text: openai        # openai | mock
+  image: openai       # openai | mock
+  tts: elevenlabs     # elevenlabs | mock
+  music: elevenlabs   # elevenlabs (Eleven Music) | library (only assets/music files) | mock
+  youtube: youtube    # youtube | mock
+  instagram: instagram  # instagram | mock
+  moderation: openai  # openai | mock | none
+
+openai:
+  # Model IDs confirmed against developers.openai.com/api/docs and the account model list on 2026-09-14.
+  # Change models here only — code never hardcodes model IDs.
+  text_model: "gpt-5.6-terra"
+  # ChatGPT Images 2.5 family: "flare" = fast high-quality generation, "sunburst" = best editing precision
+  image_model: "gpt-image-2.5-flare"
+  image_edit_model: "gpt-image-2.5-sunburst"
+  moderation_model: "omni-moderation-latest"
+  # Native 16:9 sizes (multiples of 16, <= 2560x1440 non-experimental). Scenes are cropped to video.width x video.height.
+  image_size: "1920x1088"
+  thumbnail_size: "1280x720"
+  # Padrão MEDIUM: medido em 1536x1024 com gpt-image-2.5-flare, high ~US$ 0,042 x medium ~US$ 0,011 x low ~US$ 0,006 por imagem,
+  # com qualidade praticamente igual em medium para ilustração. Os clipes (clipes/*/producao/gerar_imagens.py) leem ESTE valor.
+  # Thumbnail e fichas de personagem continuam em high.
+  image_quality: "medium"      # low | medium | high | xhigh | max | auto
+  thumbnail_quality: "high"
+  image_output_format: "png"
+  # Character consistency: generate one reference sheet per character, then render every scene with
+  # images.edit(image_edit_model) using those sheets as reference images.
+  use_character_references: true
+  reference_size: "1536x1024"
+  reference_quality: "high"
+  max_reference_images_per_scene: 4
+  timeout_seconds: 300
+  # 30-minute stories (~3,800 words + scene visuals) need large structured outputs
+  max_output_tokens: 32000
+
+elevenlabs:
+  base_url: "https://api.elevenlabs.io"
+  # eleven_v3: most natural/expressive, recommended for long-form narration (5,000 chars/request).
+  # Previous default (eleven_multilingual_v2 + English premade voice) sounded robotic in pt-BR.
+  model_id: "eleven_v3"
+  # Default voice when the spreadsheet row has none (ELEVENLABS_DEFAULT_VOICE_ID overrides).
+  # Exemplo: uma voz feminina pt-BR, suave, da Voice Library da ElevenLabs. TROQUE pela voz da sua marca
+  # (copie o "voice ID" no site da ElevenLabs). Vozes da Voice Library funcionam direto pelo id.
+  voice_id: "CcElPA8NBrawbunFs7rh"
+  output_format: "mp3_44100_128"
+  expected_sample_rate: 44100
+  timeout_seconds: 180
+  max_characters_per_request: 4800
+  # Send previous/next scene text so intonation flows across scenes (skipped for models that reject it)
+  use_request_stitching: true
+  stitching_unsupported_models: [eleven_v3]
+  # /with-timestamps (same price): per-character timings so captions and graphics land on the exact word
+  word_timestamps: true
+  # Models that accept the `language_code` body field (eleven_multilingual_v2 does not)
+  language_code_models: [eleven_flash_v2_5, eleven_turbo_v2_5, eleven_v3]
+  voice_settings:
+    stability: 0.5          # v3 "Natural" preset (0.0 Creative · 0.5 Natural · 1.0 Robust)
+    similarity_boost: 0.75
+    style: 0.0
+    use_speaker_boost: true
+    speed: 1.0              # speeds below 1.0 can degrade naturalness; eleven_v3 IGNORES this field (ver voices)
+  # Ritmo e aceleração por voz. tempo acelera o áudio depois de gerado (mesmo tom, legendas acompanham), porque o
+  # eleven_v3 não obedece `speed`. words_per_minute é o ritmo natural medido da voz em tempo 1.0.
+  voices:
+    liAlPCvGDJ0qsfPupueo:               # exemplo: voz masculina pt-BR da Voice Library da ElevenLabs
+      name: "Exemplo - voz masculina pt-BR"
+      tempo: 1.1                        # um pouco mais rápido: vídeo mais dinâmico
+      words_per_minute: 145             # medido: 135 a 153 no mesmo texto (o v3 varia de uma geração para outra)
+
+audio:
+  # Scene timing: scene_duration = lead_in + narration + tail  (tail must be >= transition)
+  scene_lead_in_seconds: 0.6
+  scene_tail_seconds: 1.1
+  loudness_target_lufs: -16
+  true_peak_db: -1.5
+  # Applied to the music bed, which is first normalized to music.music_loudness_lufs (-18). Measured on story 004
+  # (voice ~-20.7 dB) with the Eleven Music "happy" track, music level in narration pauses:
+  #   -8 → -24 dB (too loud) · -14 → -31 dB · -18 → -35 dB · -22 → -39 dB. The old -24 was inaudible.
+  # Samples to compare by ear: output/amostras_musica/
+  music_volume_db: -16
+  music_fade_in_seconds: 3.0
+  music_fade_out_seconds: 5.0
+  music_ducking: true
+  sfx_volume_db: -20
+  # ffmpeg volumedetect max_volume at/above this is treated as clipping
+  clipping_threshold_db: -0.05
+  # Fraction of samples allowed at 0 dBFS before "extreme clipping" fails validation
+  max_clipped_sample_ratio: 0.001
+  # Real narration duration vs. word-based estimate (sanity check per scene)
+  scene_duration_tolerance_ratio: 0.6
+  # Narration QA (Scribe v2 speech-to-text vs script). Requires the API key permission "speech_to_text".
+  transcript_check_enabled: false
+  transcript_model_id: "scribe_v2"
+  transcript_min_similarity: 0.85
+  transcript_check_critical: false
+
+music:
+  library: assets/music/library.json
+  # When true, a story without music (generation failed and no licensed track for its mood) is BLOCKED
+  required: false
+  # Any track (generated or library) is looped with this crossfade and normalized to this loudness before the mix
+  loop_crossfade_seconds: 4.0
+  music_loudness_lufs: -18
+  # Eleven Music (POST /v1/music). Uses the ElevenLabs key and credit pool. If generation fails, the story
+  # falls back to the library track for its music_mood.
+  generation:
+    model_id: music_v2_5        # newest (music_v1 is "outclassed by music_v2 and music_v2_5" per ElevenLabs docs)
+    output_format: mp3_44100_128
+    # mood: one track per music_mood, reused by every story with that mood (paid once)
+    # story: one track per story, also shaped by the story theme and setting (paid per story)
+    scope: mood
+    track_seconds: 90          # looped under the narration with a crossfade
+    force_instrumental: true
+    timeout_seconds: 300
+    # The API sends no cost header, so this estimate is what gets recorded. A 90 s music_v2_5 track cost 618 credits
+    # on 2026-09-15/16 and 1,238 since 2026-09-17 (GET /v1/usage/character-stats, product "Music"): 1238 / 1.5 min.
+    estimated_credits_per_minute: 825
+    commercial_use: true
+    license: "Generated with ElevenLabs Eleven Music on the account's paid API plan (ElevenLabs Terms)"
+    # The music_mood column is looked up here; unknown moods are sent to the model as written
+    mood_descriptions:
+      calm: "calm, soothing and cozy like a lullaby; soft piano, celesta and warm strings; slow tempo"
+      bedtime: "calm, soothing and cozy like a lullaby; soft piano, celesta and warm strings; slow tempo"
+      gentle: "gentle and tender; soft acoustic guitar, piano and light strings; slow tempo"
+      soft: "soft and peaceful; felt piano and warm pads; slow tempo"
+      dreamy: "dreamy, magical and full of wonder; music box, harp, soft pads and light chimes; slow tempo"
+      magical: "magical and enchanted; celesta, harp glissandos, sparkling bells and soft strings; slow tempo"
+      wonder: "curious and full of wonder; glockenspiel, harp and airy strings; slow to medium tempo"
+      space: "floating and starry; soft synth pads, twinkling bells and gentle piano; slow tempo"
+      happy: "happy, bright and cheerful; ukulele, glockenspiel, pizzicato strings and light hand claps; medium tempo"
+      playful: "playful and bouncy; pizzicato strings, marimba, xylophone and light percussion; medium tempo"
+      cheerful: "cheerful and sunny; acoustic guitar, whistling-style flute, glockenspiel and soft shaker; medium tempo"
+      adventure: "light-hearted adventure; pizzicato strings, flute, marimba and soft drums; medium tempo"
+      sports: "energetic but friendly sports vibe; upbeat acoustic guitar, light drums and claps; medium-fast tempo"
+
+sfx:
+  library: assets/sfx/library.json
+  enabled: true
+  max_per_scene: 1
+
+video:
+  width: 1920
+  height: 1080
+  fps: 30
+  video_codec: libx264
+  audio_codec: aac
+  pixel_format: yuv420p
+  preset: medium
+  crf: 18
+  max_bitrate: "12M"
+  buffer_size: "24M"
+  audio_bitrate: "192k"
+  audio_sample_rate: 48000
+  transition: crossfade          # crossfade | fade | none
+  transition_seconds: 0.8
+  fade_in_seconds: 1.0
+  fade_out_seconds: 1.5
+  # Ken Burns
+  max_zoom: 1.12
+  pan_zoom: 1.10
+  supersample: 2                 # upscale before zoompan to reduce jitter
+  motion_sequence: [slow_zoom_in, pan_right, slow_zoom_out, pan_left, vertical_up, slow_zoom_in, vertical_down]
+  ffmpeg_timeout_seconds: 7200
+  duration_tolerance_seconds: 0.5
+  # hyperframes = motion graphics render (project default: every video uses it);
+  # ffmpeg = the original Ken Burns render, kept as the automatic fallback
+  engine: hyperframes
+
+# HyperFrames engine (HTML composition -> MP4). Needs Node.js 22+ (npx). Same timeline and audio mix as ffmpeg.
+hyperframes:
+  package: "hyperframes@0.8.94"      # NEW videos; bump only after `npx hyperframes@latest upgrade --check`
+  legacy_package: "hyperframes@0.8.77"  # videos rendered before 2026-09-30 keep this version forever
+  quality: delivery
+  check_before_render: true
+  render_timeout_seconds: 7200
+  fallback_to_ffmpeg: true
+  gsap_file: ""                      # empty = GSAP shipped inside the package (no CDN at render time)
+  # Bedtime stories: gentle (project default): title card, drifting light motes, soft vignette,
+  # good-night card; no captions and no data graphics
+  kids:
+    captions: false
+    progress_bar: false
+    data_overlays: false
+    particles: true
+    title_card: true
+    end_card: true
+    accent_color: "#ffe9a8"
+    subscribe_cta: parents             # made for kids: a calm line for the parents on the good-night card
+  # Documentaries: captions synced to the narration, key-word highlight, progress bar and AI-planned,
+  # fact-checked graphics (chapter cards, scoreboards, stats, counters, lower thirds, timelines)
+  documentary:
+    captions: true
+    progress_bar: true
+    data_overlays: true
+    particles: false
+    title_card: false
+    end_card: false
+    caption_max_chars: 42
+    accent_color: "#ffd400"
+    subscribe_cta: viewer              # every video invites to subscribe and like (project default)
+
+thumbnail:
+  width: 1280
+  height: 720
+  generate_with_ai: true
+  # How the title appears:  ai = the image model paints the full title as storybook lettering (verified by a
+  # vision proofreading check) · overlay = Pillow text over an untitled AI illustration · none = no text
+  title_mode: ai
+  verify_title_text: true
+  title_max_attempts: 3
+  fallback_to_overlay: true
+  title_max_lines: 3
+  # overlay mode only
+  overlay_title: true
+  max_title_words: 7
+  font_file: assets/fonts/thumbnail.ttf
+  max_file_bytes: 2000000
+  min_contrast_stddev: 35
+
+quality:
+  min_score: 0.85
+  llm_safety_review: true
+  originality_max_similarity: 0.80
+  image_min_stddev: 10.0
+  forbidden_style_check: true
+  safety_terms_file: config/safety.yaml
+
+youtube:
+  default_privacy: private
+  category_id: "22"
+  made_for_kids: true
+  # AI-generated imagery/voice disclosure (status.containsSyntheticMedia)
+  contains_synthetic_media: true
+  default_language: pt-BR
+  playlist_id: ""
+  # Unverified API projects have uploads restricted to private. Keep false until Google audit passes.
+  api_project_verified: false
+  scopes:
+    - "https://www.googleapis.com/auth/youtube.upload"
+    - "https://www.googleapis.com/auth/youtube.readonly"
+    - "https://www.googleapis.com/auth/youtube.force-ssl"
+    # YouTube Analytics API (added 2026-09-18): watch time, retention, traffic sources, demographics.
+    # Requires 'YouTube Analytics API' enabled in the Cloud project, and one re-run of youtube-auth.
+    - "https://www.googleapis.com/auth/yt-analytics.readonly"
+    # Revenue reports: returns nothing until the channel is monetized, but granting it now avoids
+    # a second consent screen later.
+    - "https://www.googleapis.com/auth/yt-analytics-monetary.readonly"
+  token_path: secrets/youtube_token.json
+  client_secrets_file: secrets/client_secret.json
+  chunk_size_mb: 8
+  processing_poll_seconds: 30
+  processing_timeout_minutes: 180
+  title_suffix: "História Infantil para Dormir"
+  title_suffix_by_language:
+    en: "Bedtime Story for Kids"
+    es: "Cuento Infantil para Dormir"
+  # Aviso de IA na descrição: escreva aqui o texto se quiser que toda descrição o traga (ex.: "Imagens e narração
+  # criadas com ajuda de IA."). Vazio = o modelo de descrição não acrescenta nada. A declaração de "conteúdo
+  # sintético" à plataforma (contains_synthetic_media) é outra coisa e continua sendo feita no envio.
+  ai_disclosure: ""
+  ai_disclosure_by_language: {}
+  default_tags_by_language:
+    en: ["bedtime story", "stories for kids", "kids stories", "children's story", "sleep story"]
+    es: ["cuentos infantiles", "cuento para dormir", "historias para niños", "bedtime story"]
+  default_tags:
+    - "histórias infantis"
+    - "história para dormir"
+    - "histórias para crianças"
+    - "bedtime story"
+    - "contos infantis"
+
+app:
+  # Streamlit app for the non-technical operator ("Fábrica de Vídeos")
+  operator_name: "Equipe"           # nome de quem opera o app: aparece na saudação e como "aprovado por"
+  production_mode: STAGING          # quality used when producing from the app
+  default_upload_privacy: private   # private = review on YouTube before publishing for everyone
+  refresh_seconds: 5
+  quota_safety_margin: 1.2          # block "Produzir" when voice quota < estimate x margin
+  manual_path: docs/manual-do-app.html
+  # Padrão do projeto: todo vídeo convida a curtir e se inscrever (vídeo avulso: no fim da descrição).
+  standalone_footer: |-
+    👍 Curtiu? Deixe o seu like e se inscreva no canal para não perder os próximos vídeos!
+  # Chamada do seu serviço/produto (opcional, DESLIGADA por padrão). Quando preenchida, todo vídeo que NÃO é infantil
+  # avisa uma vez, no fim, o que você oferece: service_cta entra nas descrições; service_cta_screen é a linha curta
+  # na tela final. Só entra quando o texto ainda não tem nenhuma das service_cta_markers. Vazio = desligado.
+  # Exemplo: service_cta: "🎬 Quer vídeos como este na sua empresa? Fale com a gente no direct do Instagram: @seu_perfil"
+  #          service_cta_screen: "Quer vídeos assim? Fale com a gente: @seu_perfil"
+  service_cta: ""
+  service_cta_screen: ""
+  service_cta_markers: ["na sua empresa"]
+
+lessons:
+  # Aulas técnicas (toolkit aulas-tecnicas/). Cada aula é uma subpasta de root; a edição pronta fica em
+  # <aula>/edit/publicar/ (vídeo + youtube.json + capa.jpg) e aparece na página "Aulas técnicas".
+  # Caminho relativo à pasta fabrica/ (padrão: a pasta aulas/ na raiz do repositório, fora do Git) ou absoluto,
+  # por exemplo "D:/Videos/Aulas".
+  root: "../aulas"
+  package_dir: edit/publicar
+  category_id: "28"          # Ciência e tecnologia
+  playlist_id: ""            # opcional: playlist do canal que reúne as aulas
+  language: pt-BR
+  default_tags: ["Sua Marca", "tecnologia", "tutorial"]   # troque "Sua Marca" pelo nome do seu canal
+  description_footer: |-
+    👍 Se esta aula te ajudou, deixe o like e se inscreva no canal para não perder as próximas!
+
+    Sua Marca — troque esta linha pela apresentação do seu canal.
+
+# Baixar do YouTube (página "Baixar do YouTube"): vídeos ou só o áudio, guardados para usar depois. Biblioteca: yt-dlp.
+# Cada download vira uma pasta em root (YT001...), vai para o acervo na nuvem (downloads/<ID>/) e sai do disco.
+downloads:
+  root: data/downloads
+  default_height: 1080      # qualidade que o app sugere primeiro (a melhor até este valor)
+  max_minutes: 240          # não baixa vídeo mais longo que isso (uma transmissão de 10 h encheria disco e nuvem)
+
+# Acervo de vídeos na nuvem (OPCIONAL, desligado por padrão): uma cópia de todo vídeo pronto no Azure Blob Storage.
+# Para ligar: crie a conta com infra/videos/*.bicep (troque os nomes pelos seus), faça `az login` neste computador,
+# mude provider para azure e account_url para a sua conta. Sem chave: o aplicativo entra com o login do Azure.
+# Com provider: none, tudo fica no computador (output/, data/) e os botões da nuvem somem do app.
+# Pastas no contêiner: historias/<ID>/, documentarios/<ID>/, avulsos/<AV>/, aulas/<AV>/ e as de `extra`.
+# Guia completo: docs/acervo-na-nuvem.md.
+cloud:
+  provider: none                      # none (desligado) | azure | mock (testes)
+  account_url: "https://stseusvideos.blob.core.windows.net"   # troque pelo endereço da SUA conta de armazenamento
+  container: videos
+  index: data/cloud_archive.json      # o que este computador já enviou (o app mostra sem chamar o Azure)
+  max_concurrency: 4
+  # Com a nuvem ligada, o vídeo só existe no disco enquanto uma tarefa precisa dele; depois de conferido na nuvem
+  # (mesmo tamanho e mesmo conteúdo), o arquivo local é apagado. true = mantém também a cópia local.
+  keep_local_videos: false
+  playback_minutes: 120               # validade do link com que o aplicativo toca o vídeo direto da nuvem
+  video_caches: ["cache/clips"]       # pedaços de vídeo temporários, apagados ao fim de cada tarefa
+  extra:                              # vídeos prontos feitos fora do aplicativo
+    - root: "../clipes"
+      pattern: "**/renders/*.mp4"       # inclui clipes com subprojetos (ex.: meu-clipe/youtube/renders e /reels/renders)
+      prefix: clipes
+    - root: "output/stories"            # versões antigas guardadas ao lado do vídeo final
+      pattern: "*/video/final_video_*.mp4"
+      prefix: versoes-antigas
+    - root: "output/api_test"
+      pattern: "*.mp4"
+      prefix: testes
+    # Mídia dos clipes que custou dinheiro e não se refaz de graça: ilustrações de IA (png/jpg), voz e trilha (mp3, inclusive os
+    # originais em assets/voz/_original). Só sobe: a nuvem apaga do disco apenas arquivo de vídeo. Os .wav (voz_total, audio_mix)
+    # ficam de fora de propósito: o linha.py e o mixar.py refazem de graça a partir dos mp3.
+    - root: "../clipes"
+      pattern: "**/assets/**/*.png"
+      prefix: clipes
+    - root: "../clipes"
+      pattern: "**/assets/**/*.jpg"
+      prefix: clipes
+    - root: "../clipes"
+      pattern: "**/assets/**/*.mp3"
+      prefix: clipes
+    # Takes de vídeo gerado por IA: cada um custou ~US$ 0,50 e o loop de qualidade pode voltar a um take anterior. É vídeo, então sai do disco ao
+    # sincronizar: rode cloud-sync só no fim do loop, e cloud-restore antes de voltar a trabalhar nele.
+    - root: "../clipes"
+      pattern: "**/assets/ia/takes/*.mp4"
+      prefix: clipes
+
+# Instagram Reels do perfil do canal, publicados pelo aplicativo (parte "Instagram (Reels)" de cada vídeo avulso/aula).
+# Usa a API do Instagram com login do Facebook: é o único caminho oficial que aceita o arquivo direto do computador.
+# O perfil precisa ser profissional e estar ligado a uma Página do Facebook. Como conectar: docs/instagram.md.
+instagram:
+  # Nome do SEU perfil profissional do Instagram, sem @ (ex.: seu_perfil). O aplicativo recusa token de qualquer
+  # outro perfil. Vazio = aceita o perfil do token que for conectado (confira o nome em "Conexões e ajuda").
+  username: ""
+  graph_host: "https://graph.facebook.com"
+  upload_host: "https://rupload.facebook.com"
+  api_version: "v25.0"
+  token_path: secrets/instagram_token.json
+  share_to_feed: true                 # o Reels também aparece na grade do perfil
+  # Padrão do projeto: todo vídeo convida a curtir e seguir. Entra no fim da legenda quando ela ainda não convida
+  # (não tem nenhuma das palavras de follow_markers).
+  caption_footer: "👍 Curtiu? Deixe o seu like e siga o perfil para não perder os próximos vídeos!"
+  follow_markers: ["segue", "siga", "seguir", "follow"]
+  # Chamada do seu serviço no fim da legenda (opcional, desligada): entra quando a legenda ainda não fala disso.
+  # Exemplo: "🎬 Quer vídeos como este na sua empresa? É só me chamar aqui no direct!"
+  service_footer: ""
+  poll_seconds: 15                    # intervalo para perguntar se o Instagram terminou de processar o vídeo
+  processing_timeout_minutes: 15
+  upload_timeout_seconds: 1800
+  # O envio às vezes responde com erro depois de ~30 s mesmo tendo chegado; o app pergunta ao Instagram por
+  # este tempo (em segundos) antes de considerar falha.
+  upload_grace_seconds: 90
+  # Onde o arquivo fica hospedado por alguns minutos para o Instagram baixar (modo video_url, sem o limite acima):
+  #   none = envio direto (só vídeo leve passa) · azure_blob = contêiner privado + link de leitura que expira.
+  # Para azure_blob: crie uma conta de armazenamento só para isso (privada, com regra que apaga os arquivos em 1 dia)
+  # e ponha a credencial no .env: AZURE_STAGING_CONNECTION_STRING. Como fazer: docs/instagram.md.
+  staging: none
+  staging_container: instagram-reels
+  staging_sas_minutes: 120
+  # Limites que a Meta documenta para Reels publicados pela API
+  min_duration_seconds: 3
+  max_duration_seconds: 900
+  max_file_mb: 300
+  caption_max_chars: 2200
+  max_hashtags: 30
+  max_mentions: 20
+  token_warning_days: 10              # "Conexões" avisa quando o acesso está a menos de N dias de vencer
+
+google_sheets:
+  # Separate token from YouTube: the spreadsheet owner may be a different Google account.
+  token_path: secrets/google_sheets_token.json
+  scopes:
+    - "https://www.googleapis.com/auth/spreadsheets"
+  # Tab of the kids stories; when not found the tab from the URL's #gid= is used
+  worksheet: Stories
+
+# Documentaries: NOT made for kids. Rows live in their own tab of the same spreadsheet and are published
+# as normal YouTube videos. Everything that differs from kids stories is here or in profiles.py.
+documentary:
+  enabled: true
+  # Chamada do serviço narrada no fechamento (opcional, desligada): depois do convite, a última cena também avisa
+  # do seu serviço. Entra quando a última cena ainda não tem nenhuma das app.service_cta_markers.
+  # Sem idioma listado = não narra. Exemplo:
+  #   service_cta:
+  #     pt: "E se você quer vídeos como este na sua empresa, é só chamar a Sua Marca no Instagram."
+  service_cta: {}
+  worksheet: Documentarios
+  min_age: 0
+  max_age: 120
+  # Empty = the same narrator as the kids stories (elevenlabs.voice_id). A row's voice_id still wins.
+  # Tip: listen to a sample before choosing a pt-BR voice; some library voices have a European-Portuguese accent.
+  voice_id: ""
+  # MUST match the narrator's real pace, or the first narration misses the duration window and the script is
+  # rewritten and re-narrated (voice paid twice). 122 words/min fits the default voice; measure yours on a real
+  # narration (words ÷ minutes) and change this whenever you change voice_id. Typical range: 115-155.
+  words_per_minute:
+    pt-BR: 122
+    en: 122
+    es: 122
+    default: 122
+  seconds_per_scene: 35
+  default_style: documentary_natural_history
+  default_music_mood: documentary
+  safety_terms_file: config/safety_documentary.yaml
+  music_mood_descriptions:
+    documentary: "cinematic science-documentary underscore; warm strings, soft piano and subtle percussion; sense of wonder; medium tempo"
+    discovery: "curious and full of discovery; pizzicato strings, marimba, light percussion and warm pads; medium tempo"
+    nature: "natural-history documentary; acoustic guitar, woodwinds and warm strings; gentle forward motion; medium tempo"
+    epic: "epic and uplifting; strings, brass and timpani building steadily without sudden hits; medium tempo"
+    mysterious: "mysterious and intriguing; low strings, soft synth pads and sparse piano; slow tempo"
+    awe: "awe and vastness; slow evolving strings and choir-like pads, no vocals; slow tempo"
+  youtube:
+    category_id: "27"
+    playlist_id: ""
+    # Documentary titles stand on their own: no suffix (never the kids "História Infantil para Dormir")
+    title_suffix: ""
+    default_tags: ["documentário", "ciência", "curiosidades", "história natural", "educativo", "divulgação científica"]
+    default_tags_by_language:
+      en: ["documentary", "science", "natural history", "educational", "science explained"]
+      es: ["documental", "ciencia", "historia natural", "educativo", "divulgación científica"]
+
+pipeline:
+  max_retries: 3
+  retry_base_seconds: 2
+  retry_max_delay_seconds: 60
+  enable_upload: false
+  # AUTO | HUMAN_APPROVAL — gate between QUALITY_CHECKED and READY_TO_UPLOAD
+  approval_mode: HUMAN_APPROVAL
+  # AUTO | HUMAN_APPROVAL — gate between SCRIPT_GENERATED and SCRIPT_APPROVED
+  script_approval_mode: AUTO
+  max_parallel_stories: 1
+  max_stories_per_batch: 0        # 0 = unlimited
+  write_back_spreadsheet: true
+
+# Per-provider concurrent request caps (never hundreds of simultaneous requests)
+concurrency:
+  openai_text: 2
+  openai_image: 3
+  elevenlabs: 2
+  youtube: 1
+
+budget:
+  # ~8 min story: 15 scenes (high) + 3 reference sheets + thumbnail + ~7k TTS chars + scripts ≈ $2.5
+  # Safety cap per story; 30-minute stories need up to ~40 images and ~6,000 voice characters
+  max_story_cost_usd: 8.00
+  max_batch_cost_usd: 50.00
+
+# Used only for cost ESTIMATION. Update from the providers' pricing pages.
+pricing:
+  openai_text_input_per_1m_tokens: 2.00
+  openai_text_output_per_1m_tokens: 12.00
+  # gpt-image-2.5 is token-billed; per-image values are conservative estimates for ~1920x1088
+  openai_image_per_image:
+    low: 0.02
+    medium: 0.06
+    high: 0.09
+    xhigh: 0.14
+    max: 0.20
+  # Extra input-image tokens per reference image sent to images.edit
+  openai_image_reference_input_per_image: 0.01
+  # gpt-image token prices (USD per 1M tokens). When the API reports usage, the recorded cost is
+  # computed from these real token counts; the per-image values above are only for the budget pre-check.
+  openai_image_text_input_per_1m_tokens: 5.00
+  openai_image_image_input_per_1m_tokens: 8.00
+  openai_image_output_per_1m_tokens: 30.00
+  # Price per 1,000 CREDITS actually charged (the "character-cost" header), measured from the ElevenLabs
+  # usage API on 2026-09-15: 210.9984 cents / 5,795 credits. The public list price (0.10) did not match the account.
+  # Re-check anytime with: python -m kids_story_factory costs --audit
+  elevenlabs_per_1k_characters: 0.364104
+  # Speech-to-text estimate (USD per audio hour)
+  elevenlabs_stt_per_hour: 0.40
+  moderation_per_call: 0.0
+
+logging:
+  level: INFO
+  max_bytes: 10000000
+  backup_count: 5
+
+modes:
+  DEV:
+    pipeline:
+      enable_upload: false
+      max_stories_per_batch: 2
+    openai:
+      image_quality: low
+      thumbnail_quality: low
+      reference_quality: low
+    video:
+      preset: veryfast
+      crf: 23
+  STAGING:
+    youtube:
+      default_privacy: private
+  PRODUCTION: {}

@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual da Fábrica de Vídeos</title>
+<meta name="description" content="Manual ilustrado da Fábrica de Vídeos com IA: instalar, colocar a sua marca, criar o primeiro vídeo e publicar no YouTube e no Instagram.">
+<style>
+:root{
+  --bg:#f7f6f2; --surface:#ffffff; --surface-2:#f0eee8; --ink:#1d2230; --ink-2:#4a5163; --ink-3:#727a8c;
+  --line:#e2dfd6; --accent:#4f46e5; --accent-ink:#ffffff; --accent-soft:#e8e7fd; --accent-2:#e0a43a; --accent-2-soft:#fbf0db;
+  --ok:#1f8a5b; --ok-soft:#dcf2e7; --warn:#c2410c; --warn-soft:#fde8dc; --info:#0e7490; --info-soft:#dbf1f6;
+  --code-bg:#1d2230; --code-ink:#e7e9f0; --shadow:0 1px 2px rgba(20,24,40,.06),0 8px 24px rgba(20,24,40,.06);
+  --radius:16px; --maxw:1180px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#12141b; --surface:#1a1d27; --surface-2:#222633; --ink:#eceef4; --ink-2:#b9bfcd; --ink-3:#8c93a5;
+    --line:#2d3242; --accent:#8b85ff; --accent-ink:#12141b; --accent-soft:#2a2850; --accent-2:#f0b85a; --accent-2-soft:#3a2f1c;
+    --ok:#4cc48d; --ok-soft:#173528; --warn:#f08a5d; --warn-soft:#3b2219; --info:#4fc3dc; --info-soft:#15313a;
+    --code-bg:#0c0e13; --code-ink:#e7e9f0; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12141b; --surface:#1a1d27; --surface-2:#222633; --ink:#eceef4; --ink-2:#b9bfcd; --ink-3:#8c93a5;
+  --line:#2d3242; --accent:#8b85ff; --accent-ink:#12141b; --accent-soft:#2a2850; --accent-2:#f0b85a; --accent-2-soft:#3a2f1c;
+  --ok:#4cc48d; --ok-soft:#173528; --warn:#f08a5d; --warn-soft:#3b2219; --info:#4fc3dc; --info-soft:#15313a;
+  --code-bg:#0c0e13; --code-ink:#e7e9f0; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+h1,h2,h3,h4{line-height:1.2;margin:0 0 .5em;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.2vw,34px)}
+h3{font-size:20px}
+p{margin:0 0 1em}
+code,kbd,.mono{font-family:"Cascadia Code",Consolas,"SF Mono",Menlo,monospace;font-size:.9em}
+code{background:var(--surface-2);border:1px solid var(--line);padding:.08em .4em;border-radius:6px}
+kbd{background:var(--surface);border:1px solid var(--line);border-bottom-width:2px;padding:.05em .45em;border-radius:6px}
+img,svg{max-width:100%;height:auto}
+
+/* topo */
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .in{max-width:var(--maxw);margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;color:var(--ink)}
+.brand svg{width:30px;height:30px}
+.topbar .sp{flex:1}
+.theme-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer;font:inherit;font-size:14px}
+.menu-btn{display:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}
+
+/* layout */
+.layout{max-width:var(--maxw);margin:0 auto;padding:0 16px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px}
+nav.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 92px);overflow:auto;padding:24px 0}
+nav.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+nav.toc li{counter-increment:t}
+nav.toc a{display:flex;gap:10px;align-items:baseline;padding:7px 10px;border-radius:10px;color:var(--ink-2);text-decoration:none;font-size:15px}
+nav.toc a::before{content:counter(t);font-size:12px;font-weight:700;color:var(--ink-3);min-width:16px}
+nav.toc a:hover{background:var(--surface-2);color:var(--ink)}
+nav.toc a.on{background:var(--accent-soft);color:var(--ink);font-weight:600}
+nav.toc a.on::before{color:var(--accent)}
+main{min-width:0;padding-bottom:80px}
+section.s{padding:56px 0 8px;border-top:1px solid var(--line)}
+section.s:first-of-type{border-top:0}
+.kicker{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.lead{font-size:19px;color:var(--ink-2);max-width:62ch}
+
+/* hero */
+.hero{padding:40px 0 24px}
+.hero h1{font-size:clamp(34px,5vw,54px);letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.figure{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin:18px 0}
+.figure.wide{overflow-x:auto}
+@media (max-width:620px){.figure.wide svg{min-width:640px}}
+.figure figcaption{font-size:14px;color:var(--ink-3);margin-top:10px;text-align:center}
+
+/* cards */
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p{color:var(--ink-2);font-size:15.5px;margin:0}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:12px}
+.ico svg{width:26px;height:26px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--surface-2);color:var(--ink-2);margin-top:10px}
+.tag.btns{background:var(--ok-soft);color:var(--ok)}
+.tag.cc{background:var(--accent-soft);color:var(--accent)}
+
+/* passos */
+.steps{list-style:none;margin:20px 0;padding:0;display:grid;gap:16px;counter-reset:st}
+.steps>li{counter-increment:st;display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.steps>li::before{content:counter(st);width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;font-size:19px}
+.steps h3{margin-top:8px}
+.steps p:last-child{margin-bottom:0}
+
+/* avisos */
+.note{display:flex;gap:12px;padding:14px 16px;border-radius:14px;margin:16px 0;font-size:15.5px;border:1px solid transparent}
+.note>div>b:first-child{display:block;margin-bottom:2px}
+.note .i{font-size:20px;line-height:1.2}
+.note.tip{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 30%,transparent)}
+.note.warn{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
+.note.info{background:var(--info-soft);border-color:color-mix(in srgb,var(--info) 30%,transparent)}
+
+/* código */
+.cmd{position:relative;background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:14px 16px;padding-right:86px;margin:12px 0;overflow:auto;font-family:"Cascadia Code",Consolas,Menlo,monospace;font-size:14px;line-height:1.55;white-space:pre}
+.cmd .c{color:#8b93a7}
+.copy{position:absolute;top:8px;right:8px;border:1px solid #3a4052;background:#2a2f3d;color:#e7e9f0;border-radius:8px;padding:4px 10px;font:12px "Segoe UI",system-ui,sans-serif;cursor:pointer}
+.copy.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+
+/* abas */
+.tabs{display:flex;gap:6px;background:var(--surface-2);padding:5px;border-radius:14px;width:fit-content;max-width:100%;flex-wrap:wrap;margin:18px 0}
+.tabs button{border:0;background:transparent;color:var(--ink-2);padding:9px 14px;border-radius:10px;font:inherit;font-weight:600;font-size:15px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.tabpanel[hidden]{display:none}
+
+/* tabela */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{background:var(--surface-2);font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl-wrap{overflow-x:auto;margin:14px 0}
+
+/* receitas */
+details.recipe{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin:12px 0}
+details.recipe summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;gap:14px;align-items:center}
+details.recipe summary::-webkit-details-marker{display:none}
+details.recipe summary .ico{margin:0;flex:none}
+details.recipe summary h3{margin:0;font-size:18px}
+details.recipe summary p{margin:2px 0 0;color:var(--ink-3);font-size:14.5px}
+details.recipe summary::after{content:"+";margin-left:auto;font-size:24px;color:var(--ink-3);transition:transform .2s}
+details.recipe[open] summary::after{transform:rotate(45deg)}
+details.recipe .body{padding:0 18px 18px 76px}
+details.recipe ol{padding-left:20px;margin:0 0 10px}
+details.recipe li{margin:4px 0}
+
+/* faq */
+details.faq{border-bottom:1px solid var(--line);padding:12px 0}
+details.faq summary{cursor:pointer;font-weight:600;list-style-position:outside}
+details.faq p{margin:8px 0 0;color:var(--ink-2)}
+
+/* checklist */
+.check{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.check label{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent);flex:none}
+.check input:checked+span{color:var(--ink-3);text-decoration:line-through}
+.progress{display:flex;align-items:center;gap:14px;margin:8px 0 16px}
+.bar{flex:1;height:10px;background:var(--surface-2);border-radius:999px;overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+
+/* glossário */
+dl.gl{display:grid;grid-template-columns:200px minmax(0,1fr);gap:10px 18px;margin:0}
+dl.gl dt{font-weight:700}
+dl.gl dd{margin:0;color:var(--ink-2)}
+
+footer{border-top:1px solid var(--line);padding:28px 16px;text-align:center;color:var(--ink-3);font-size:14px}
+
+/* svg helpers */
+.sv-surface{fill:var(--surface)} .sv-surface2{fill:var(--surface-2)} .sv-line{stroke:var(--line)} .sv-ink{fill:var(--ink)} .sv-ink2{fill:var(--ink-2)} .sv-ink3{fill:var(--ink-3)}
+.sv-acc{fill:var(--accent)} .sv-acc-s{stroke:var(--accent)} .sv-accsoft{fill:var(--accent-soft)} .sv-acc2{fill:var(--accent-2)} .sv-acc2soft{fill:var(--accent-2-soft)}
+.sv-ok{fill:var(--ok)} .sv-oksoft{fill:var(--ok-soft)} .sv-warn{fill:var(--warn)} .sv-warnsoft{fill:var(--warn-soft)} .sv-info{fill:var(--info)} .sv-infosoft{fill:var(--info-soft)}
+.sv-txt{font-family:"Segoe UI",system-ui,sans-serif}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:0}
+  nav.toc{display:none;position:fixed;inset:60px 0 auto 0;max-height:70vh;background:var(--surface);border-bottom:1px solid var(--line);z-index:30;padding:12px 16px;box-shadow:var(--shadow)}
+  nav.toc.open{display:block}
+  .menu-btn{display:inline-block}
+  .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .g2,.g3{grid-template-columns:minmax(0,1fr)}
+  .steps>li{grid-template-columns:minmax(0,1fr)}
+  details.recipe .body{padding:0 18px 18px}
+  dl.gl{grid-template-columns:minmax(0,1fr)}
+  dl.gl dd{margin-bottom:8px}
+  .theme-btn .lbl{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@media print{.topbar,nav.toc,.copy,.theme-btn{display:none!important}.layout{display:block}section.s{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="in">
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="toc">☰ Seções</button>
+    <a class="brand" href="#inicio">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" class="sv-acc"/><path d="M12 9.5v13l11-6.5z" fill="#fff"/></svg>
+      Fábrica de Vídeos
+    </a>
+    <span class="sp"></span>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Trocar tema claro/escuro">◐ <span class="lbl">Tema</span></button>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Seções do manual">
+  <ol>
+    <li><a href="#inicio">Começo</a></li>
+    <li><a href="#o-que-faz">O que dá para fazer</a></li>
+    <li><a href="#antes">Antes de começar</a></li>
+    <li><a href="#instalar">Instalar</a></li>
+    <li><a href="#marca">Sua marca</a></li>
+    <li><a href="#primeiro">Primeiro vídeo</a></li>
+    <li><a href="#receitas">Receitas</a></li>
+    <li><a href="#claude">Com o Claude Code</a></li>
+    <li><a href="#publicar">Publicar</a></li>
+    <li><a href="#custos">Custos e segurança</a></li>
+    <li><a href="#problemas">Problemas comuns</a></li>
+    <li><a href="#pastas">Mapa das pastas</a></li>
+    <li><a href="#glossario">Glossário</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!-- =========================================================== INÍCIO -->
+<section class="s hero" id="inicio">
+  <span class="kicker">Manual de instruções</span>
+  <h1>Vídeos profissionais para a sua empresa, <em>com IA</em>, sem precisar programar.</h1>
+  <p class="lead">Você conta a ideia. A fábrica escreve o roteiro, grava a narração, cria as imagens e as animações, monta o vídeo com a sua marca e deixa tudo pronto para o YouTube e o Instagram. Você assiste, aprova e publica.</p>
+  <div class="cta">
+    <a class="btn primary" href="#instalar">Começar a instalar →</a>
+    <a class="btn" href="#receitas">Ver o que dá para fazer</a>
+  </div>
+
+  <figure class="figure wide">
+    <svg viewBox="0 0 920 245" role="img" aria-labelledby="f1t">
+      <title id="f1t">O caminho de um vídeo: ideia, roteiro, voz, imagens, montagem, revisão e publicação</title>
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="sv-ink3"/></marker>
+      </defs>
+      <g class="sv-txt" font-size="14" text-anchor="middle">
+        <!-- 1 ideia -->
+        <g transform="translate(20,40)">
+          <rect width="110" height="110" rx="20" class="sv-acc2soft"/>
+          <path d="M55 26a20 20 0 0 0-12 36v8h24v-8a20 20 0 0 0-12-36z" class="sv-acc2"/><rect x="45" y="74" width="20" height="5" rx="2.5" class="sv-acc2"/>
+          <text x="55" y="140" class="sv-ink" font-weight="700">Ideia</text><text x="55" y="160" class="sv-ink3" font-size="12">você</text>
+        </g>
+        <line x1="138" y1="95" x2="160" y2="95" stroke-width="2.5" class="sv-line" stroke="currentColor" style="stroke:var(--ink-3)" marker-end="url(#ar)"/>
+        <!-- 2 roteiro -->
+        <g transform="translate(168,40)">
+          <rect width="110" height="110" rx="20" class="sv-accsoft"/>
+          <rect x="34" y="22" width="42" height="56" rx="5" class="sv-surface" style="stroke:var(--accent);stroke-width:2.5"/>
+          <rect x="41" y="34" width="28" height="4" rx="2" class="sv-acc"/><rect x="41" y="44" width="22" height="4" rx="2" class="sv-acc"/><rect x="41" y="54" width="26" height="4" rx="2" class="sv-acc"/><rect x="41" y="64" width="16" height="4" rx="2" class="sv-acc"/>
+          <text x="55" y="140" class="sv-ink" font-weight="700">Roteiro</text><text x="55" y="160" class="sv-ink3" font-size="12">IA escreve</text>
+        </g>
+        <line x1="286" y1="95" x2="308" y2="95" stroke-width="2.5" style="stroke:var(--ink-3)" marker-end="url(#ar)"/>
+        <!-- 3 voz -->
+        <g transform="translate(316,40)">
+          <rect width="110" height="110" rx="20" class="sv-accsoft"/>
+          <rect x="45" y="20" width="20" height="36" rx="10" class="sv-acc"/><path d="M36 48a19 19 0 0 0 38 0" fill="none" style="stroke:var(--accent);stroke-width:3.5"/><rect x="53" y="66" width="4" height="12" class="sv-acc"/>
+          <text x="55" y="140" class="sv-ink" font-weight="700">Narração</text><text x="55" y="160" class="sv-ink3" font-size="12">IA grava</text>
+        </g>
+        <line x1="434" y1="95" x2="456" y2="95" stroke-width="2.5" style="stroke:var(--ink-3)" marker-end="url(#ar)"/>
+        <!-- 4 imagens -->
+        <g transform="translate(464,40)">
+          <rect width="110" height="110" rx="20" class="sv-accsoft"/>
+          <rect x="28" y="24" width="54" height="46" rx="6" class="sv-surface" style="stroke:var(--accent);stroke-width:2.5"/><circle cx="42" cy="38" r="6" class="sv-acc2"/><path d="M30 66l16-16 12 10 8-6 14 12z" class="sv-acc"/>
+          <text x="55" y="140" class="sv-ink" font-weight="700">Imagens</text><text x="55" y="160" class="sv-ink3" font-size="12">e animações</text>
+        </g>
+        <line x1="582" y1="95" x2="604" y2="95" stroke-width="2.5" style="stroke:var(--ink-3)" marker-end="url(#ar)"/>
+        <!-- 5 montagem -->
+        <g transform="translate(612,40)">
+          <rect width="110" height="110" rx="20" class="sv-accsoft"/>
+          <rect x="24" y="26" width="62" height="40" rx="6" class="sv-acc"/><path d="M49 36v20l16-10z" fill="#fff"/><rect x="24" y="72" width="62" height="5" rx="2.5" class="sv-surface2"/><rect x="24" y="72" width="34" height="5" rx="2.5" class="sv-acc2"/>
+          <text x="55" y="140" class="sv-ink" font-weight="700">Vídeo pronto</text><text x="55" y="160" class="sv-ink3" font-size="12">com a sua marca</text>
+        </g>
+        <line x1="730" y1="95" x2="752" y2="95" stroke-width="2.5" style="stroke:var(--ink-3)" marker-end="url(#ar)"/>
+        <!-- 6 publicar -->
+        <g transform="translate(760,40)">
+          <rect width="140" height="110" rx="20" class="sv-oksoft"/>
+          <circle cx="70" cy="48" r="26" class="sv-ok"/><path d="M58 48l9 9 16-18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="70" y="140" class="sv-ink" font-weight="700">Você aprova</text><text x="70" y="160" class="sv-ink3" font-size="12">e publica</text>
+        </g>
+        <text x="460" y="236" class="sv-ink3" font-size="13">Só a primeira e a última etapa pedem você. O resto a fábrica faz sozinha e mostra o custo antes de gastar.</text>
+      </g>
+    </svg>
+  </figure>
+
+  <div class="note info"><span class="i">💡</span><div><b>Dois jeitos de usar, escolha o seu</b>Pelo <b>app com botões</b> (abre no navegador, ninguém precisa programar) ou conversando em português com o <b>Claude Code</b>, uma IA que planeja, edita e confere o vídeo com você. Dá para misturar os dois.</div></div>
+</section>
+
+<!-- =========================================================== O QUE FAZ -->
+<section class="s" id="o-que-faz">
+  <span class="kicker">Visão geral</span>
+  <h2>O que dá para fazer</h2>
+  <p class="lead">Seis tipos de vídeo, todos com o seu nome, as suas cores e o convite para curtir e seguir no começo e no fim.</p>
+
+  <div class="grid g3">
+    <div class="card">
+      <div class="ico" style="background:var(--accent-soft)"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3" style="fill:var(--accent)"/><path d="M10 9.5v5l4.5-2.5z" fill="#fff"/></svg></div>
+      <h3>Vídeo da empresa</h3>
+      <p>Apresentação, produto, serviço, promoção. Curto (30 s a 3 min), narrado e animado, em pé para Reels/Shorts ou deitado para o YouTube.</p>
+      <span class="tag cc">Claude Code</span>
+    </div>
+    <div class="card">
+      <div class="ico" style="background:var(--ok-soft)"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5" style="stroke:var(--ok)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="17" width="16" height="4" rx="2" style="fill:var(--ok)"/></svg></div>
+      <h3>Vídeo que você já tem</h3>
+      <p>Gravou ou editou em outro lugar? O app confere, gera a descrição e envia ao YouTube e ao Instagram.</p>
+      <span class="tag btns">Botões</span>
+    </div>
+    <div class="card">
+      <div class="ico" style="background:var(--info-soft)"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2" style="stroke:var(--info)" stroke-width="2"/><path d="M8 20h8M12 16v4" style="stroke:var(--info)" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="12" r="2.5" style="fill:var(--info)"/></svg></div>
+      <h3>Tutorial e aula</h3>
+      <p>Gravação de tela vira aula editada: cortes nas pausas, capítulos, bolha da câmera, legenda e capa. Ou aula narrada, sem gravar nada.</p>
+      <span class="tag cc">Claude Code</span> <span class="tag btns">Botões para publicar</span>
+    </div>
+    <div class="card">
+      <div class="ico" style="background:var(--accent-2-soft)"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" style="stroke:var(--accent-2)" stroke-width="2"/><path d="M3.5 12h17M12 3.5c3 3.2 3 13.8 0 17M12 3.5c-3 3.2-3 13.8 0 17" style="stroke:var(--accent-2)" stroke-width="1.6"/></svg></div>
+      <h3>Documentário explicativo</h3>
+      <p>"Como funciona…", "A história de…": 5 a 15 minutos com narração, imagens, gráficos e fatos conferidos.</p>
+      <span class="tag btns">Botões</span>
+    </div>
+    <div class="card">
+      <div class="ico" style="background:var(--warn-soft)"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5" style="stroke:var(--warn)" stroke-width="2"/><path d="M10.5 9v6l4.5-3z" style="fill:var(--warn)"/></svg></div>
+      <h3>Clipes, Reels e Shorts</h3>
+      <p>Vídeos curtos com cortes na batida da música, gráficos 2D/3D e, se quiser, cenas realistas geradas por IA com controle de qualidade.</p>
+      <span class="tag cc">Claude Code</span>
+    </div>
+    <div class="card">
+      <div class="ico" style="background:var(--accent-soft)"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" style="fill:var(--accent)"/></svg></div>
+      <h3>Histórias infantis</h3>
+      <p>Uma linha na planilha vira uma história original, ilustrada e narrada, já marcada como "conteúdo infantil" no YouTube.</p>
+      <span class="tag btns">Botões</span>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================== ANTES -->
+<section class="s" id="antes">
+  <span class="kicker">Passo 0</span>
+  <h2>Antes de começar</h2>
+  <p class="lead">Um computador com Windows e as contas dos serviços que você for usar. Não precisa criar todas de uma vez: comece só com as duas primeiras.</p>
+
+  <div class="tbl-wrap">
+  <table class="tbl">
+    <thead><tr><th>Conta</th><th>Para quê</th><th>Precisa?</th></tr></thead>
+    <tbody>
+      <tr><td><b>OpenAI</b></td><td>Escrever roteiros e criar imagens</td><td>Sim, para histórias e documentários</td></tr>
+      <tr><td><b>ElevenLabs</b></td><td>Narração, trilha musical, efeitos sonoros e legenda</td><td>Sim, para narrar</td></tr>
+      <tr><td><b>Google (YouTube)</b></td><td>Publicar no seu canal</td><td>Só para publicar pelo app</td></tr>
+      <tr><td><b>Meta (Instagram)</b></td><td>Postar Reels</td><td>Opcional</td></tr>
+      <tr><td><b>Google Gemini</b></td><td>Cenas realistas geradas por IA</td><td>Opcional</td></tr>
+      <tr><td><b>Claude Code</b></td><td>Conversar com a IA que edita e confere os vídeos</td><td>Recomendado (o app funciona sem)</td></tr>
+      <tr><td><b>Azure</b></td><td>Guardar o acervo de vídeos na nuvem</td><td>Opcional</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Onde conseguir cada chave, com o passo a passo: <a href="docs/contas-e-chaves.md">docs/contas-e-chaves.md</a>.</p>
+
+  <div class="note tip"><span class="i">🧪</span><div><b>Quer só experimentar, sem gastar nada?</b>Instale e deixe <code>KSF_USE_MOCKS=true</code> no arquivo de chaves. A fábrica roda inteira com "serviços de mentira" e gera um vídeo de teste. Ótimo para conhecer o app.</div></div>
+
+  <h3>Do que o computador precisa</h3>
+  <ul>
+    <li>Windows 10 ou 11 e internet.</li>
+    <li>Uns 10 GB livres (programas + vídeos).</li>
+    <li>Python, FFmpeg, Node.js e Git: <b>o instalador cuida de tudo</b> e pergunta antes.</li>
+  </ul>
+</section>
+
+<!-- =========================================================== INSTALAR -->
+<section class="s" id="instalar">
+  <span class="kicker">Passo 1 · ~30 minutos</span>
+  <h2>Instalar</h2>
+
+  <ol class="steps">
+    <li>
+      <div>
+        <h3>Baixe o projeto</h3>
+        <p>No GitHub, clique no botão verde <b>Code</b> → <b>Download ZIP</b> e extraia numa pasta fácil, por exemplo <code>Documentos\fabrica-de-videos-ia</code>. Quem já usa Git:</p>
+        <div class="cmd">git clone https://github.com/mondragon-data-services/fabrica-de-videos-ia.git<button class="copy" type="button">Copiar</button></div>
+      </div>
+    </li>
+    <li>
+      <div>
+        <h3>Rode o instalador</h3>
+        <p>Na pasta do projeto, clique com o <b>botão direito</b> em <code>instalar.ps1</code> e escolha <b>Executar com o PowerShell</b>. Responda <kbd>S</kbd> ao que quiser instalar.</p>
+        <figure class="figure" style="margin:12px 0 4px">
+          <svg viewBox="0 0 640 230" role="img" aria-labelledby="f2t">
+            <title id="f2t">Explorador de arquivos com o menu do botão direito aberto sobre instalar.ps1, opção Executar com o PowerShell destacada</title>
+            <g class="sv-txt" font-size="14">
+              <rect x="1" y="1" width="638" height="228" rx="12" class="sv-surface" style="stroke:var(--line)"/>
+              <rect x="1" y="1" width="638" height="36" rx="12" class="sv-surface2"/>
+              <circle cx="22" cy="19" r="5" class="sv-warn"/><circle cx="40" cy="19" r="5" class="sv-acc2"/><circle cx="58" cy="19" r="5" class="sv-ok"/>
+              <text x="84" y="24" class="sv-ink3" font-size="13">fabrica-de-videos-ia</text>
+              <g transform="translate(24,56)">
+                <rect width="16" height="13" y="2" rx="2" class="sv-acc2"/><text x="26" y="13" class="sv-ink">aulas-tecnicas</text>
+                <rect width="16" height="13" y="32" rx="2" class="sv-acc2"/><text x="26" y="43" class="sv-ink">clipes</text>
+                <rect width="16" height="13" y="62" rx="2" class="sv-acc2"/><text x="26" y="73" class="sv-ink">fabrica</text>
+                <rect x="-8" y="86" width="250" height="28" rx="6" class="sv-accsoft"/>
+                <rect width="14" height="17" y="91" rx="2" class="sv-info"/><text x="26" y="104" class="sv-ink" font-weight="700">instalar.ps1</text>
+                <rect width="14" height="17" y="121" rx="2" class="sv-ink3"/><text x="26" y="134" class="sv-ink">MANUAL.html</text>
+              </g>
+              <!-- menu -->
+              <g transform="translate(250,96)">
+                <rect width="300" height="120" rx="10" class="sv-surface" style="stroke:var(--line);filter:drop-shadow(0 6px 12px rgba(0,0,0,.15))"/>
+                <text x="16" y="28" class="sv-ink2">Abrir</text>
+                <rect x="6" y="40" width="288" height="32" rx="7" class="sv-acc"/>
+                <text x="16" y="61" fill="#fff" font-weight="700">Executar com o PowerShell</text>
+                <text x="16" y="96" class="sv-ink2">Editar</text>
+              </g>
+              <!-- cursor -->
+              <path d="M520 150l0 26 7-7 5 11 5-2-5-11 10 0z" class="sv-ink" style="stroke:var(--surface);stroke-width:1.5"/>
+            </g>
+          </svg>
+          <figcaption>Botão direito em <b>instalar.ps1</b> → <b>Executar com o PowerShell</b></figcaption>
+        </figure>
+        <div class="note warn" style="margin-bottom:0"><span class="i">⚠️</span><div><b>O Windows bloqueou o script?</b>Abra o PowerShell dentro da pasta (no Explorador: <b>Arquivo → Abrir o Windows PowerShell</b>) e rode:
+          <div class="cmd">powershell -ExecutionPolicy Bypass -File .\instalar.ps1<button class="copy" type="button">Copiar</button></div></div></div>
+      </div>
+    </li>
+    <li>
+      <div>
+        <h3>Cole as suas chaves</h3>
+        <p>O instalador abre o arquivo <code>fabrica\.env</code> no Bloco de Notas. Cole cada chave depois do <code>=</code>, salve (<kbd>Ctrl</kbd>+<kbd>S</kbd>) e feche.</p>
+        <figure class="figure" style="margin:12px 0 4px">
+          <svg viewBox="0 0 640 200" role="img" aria-labelledby="f3t">
+            <title id="f3t">Bloco de Notas com o arquivo .env: linhas OPENAI_API_KEY e ELEVENLABS_API_KEY preenchidas com chaves escondidas</title>
+            <g class="sv-txt" font-size="14">
+              <rect x="1" y="1" width="638" height="198" rx="12" class="sv-surface" style="stroke:var(--line)"/>
+              <rect x="1" y="1" width="638" height="34" rx="12" class="sv-surface2"/>
+              <text x="18" y="23" class="sv-ink2" font-size="13">.env — Bloco de Notas</text>
+              <g font-family="Consolas,monospace" font-size="14">
+                <text x="20" y="64" class="sv-ink3"># Coloque as suas chaves depois do sinal de =</text>
+                <text x="20" y="94" class="sv-ink">KSF_MODE=STAGING</text>
+                <text x="20" y="124" class="sv-ink">OPENAI_API_KEY=</text><rect x="152" y="110" width="210" height="18" rx="4" class="sv-oksoft"/><text x="158" y="124" class="sv-ok">sk-••••••••••••••••••</text>
+                <text x="20" y="154" class="sv-ink">ELEVENLABS_API_KEY=</text><rect x="188" y="140" width="210" height="18" rx="4" class="sv-oksoft"/><text x="194" y="154" class="sv-ok">••••••••••••••••••••</text>
+                <text x="20" y="184" class="sv-ink">KSF_USE_MOCKS=false</text>
+              </g>
+              <g transform="translate(450,70)">
+                <rect width="170" height="86" rx="12" class="sv-warnsoft"/>
+                <text x="85" y="32" text-anchor="middle" class="sv-warn" font-weight="700">🔒 Só no seu PC</text>
+                <text x="85" y="54" text-anchor="middle" class="sv-ink2" font-size="12.5">Este arquivo nunca vai</text>
+                <text x="85" y="71" text-anchor="middle" class="sv-ink2" font-size="12.5">para o GitHub nem para o chat</text>
+              </g>
+            </g>
+          </svg>
+          <figcaption>As chaves ficam só no seu computador.</figcaption>
+        </figure>
+        <p style="margin-top:10px"><b>Modos</b> (linha <code>KSF_MODE</code>): <code>DEV</code> nunca publica (para testar) · <code>STAGING</code> envia só como privado (recomendado no começo) · <code>PRODUCTION</code> libera publicar, sempre com a sua confirmação.</p>
+      </div>
+    </li>
+    <li>
+      <div>
+        <h3>Confira se ficou tudo verde</h3>
+        <p>Dois cliques em <code>Abrir app.bat</code>. O app abre no navegador em <a href="http://localhost:8510">http://localhost:8510</a>. Vá em <b>🔌 Conexões e ajuda</b>: cada serviço aparece em verde (ok) ou vermelho (falta algo, com a explicação do que fazer).</p>
+        <div class="note info" style="margin-bottom:0"><span class="i">🪟</span><div>Deixe aberta a janela preta que aparece junto com o app: ela é o "motor". Fechou a janela, o app fecha.</div></div>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<!-- =========================================================== MARCA -->
+<section class="s" id="marca">
+  <span class="kicker">Passo 2 · ~10 minutos</span>
+  <h2>Coloque a sua marca</h2>
+  <p class="lead">O projeto vem com uma marca de exemplo, a "Sua Marca". Troque uma vez e todos os vídeos saem com o seu nome, as suas cores e o seu logo.</p>
+
+  <div class="grid g2" style="align-items:center">
+    <figure class="figure" style="margin:0">
+      <svg viewBox="0 0 420 300" role="img" aria-labelledby="f4t">
+        <title id="f4t">Arquivo marca.json com nome, slogan, cores e redes ao lado de uma prévia da vinheta do vídeo com essas cores</title>
+        <g font-family="Consolas,monospace" font-size="13">
+          <rect width="420" height="300" rx="12" style="fill:var(--code-bg)"/>
+          <text x="18" y="32" fill="#8b93a7">aulas-tecnicas/brand/marca.json</text>
+          <text x="18" y="62" fill="#e7e9f0">{</text>
+          <text x="34" y="86" fill="#9ecbff">"nome"</text><text x="92" y="86" fill="#e7e9f0">:</text><text x="104" y="86" fill="#ffd28a">"Clínica Sorriso"</text>
+          <text x="34" y="110" fill="#9ecbff">"slogan"</text><text x="108" y="110" fill="#e7e9f0">:</text><text x="120" y="110" fill="#ffd28a">"Cuidado que se vê"</text>
+          <text x="34" y="134" fill="#9ecbff">"cores"</text><text x="94" y="134" fill="#e7e9f0">: {</text>
+          <text x="50" y="158" fill="#9ecbff">"destaque"</text><text x="134" y="158" fill="#e7e9f0">:</text><text x="146" y="158" fill="#ffd28a">"#2BB3A3"</text><rect x="230" y="147" width="14" height="14" rx="3" fill="#2BB3A3"/>
+          <text x="50" y="182" fill="#9ecbff">"fundo"</text><text x="110" y="182" fill="#e7e9f0">:</text><text x="122" y="182" fill="#ffd28a">"#0F2B3A"</text><rect x="206" y="171" width="14" height="14" rx="3" fill="#0F2B3A" stroke="#4a5163"/>
+          <text x="34" y="206" fill="#e7e9f0">},</text>
+          <text x="34" y="230" fill="#9ecbff">"redes"</text><text x="94" y="230" fill="#e7e9f0">: {</text><text x="120" y="230" fill="#9ecbff">"instagram"</text><text x="210" y="230" fill="#e7e9f0">:</text><text x="222" y="230" fill="#ffd28a">"@sua_marca"</text><text x="320" y="230" fill="#e7e9f0">}</text>
+          <text x="18" y="256" fill="#e7e9f0">}</text>
+          <text x="18" y="284" fill="#8b93a7">// exemplo: troque pelos dados da sua empresa</text>
+        </g>
+      </svg>
+    </figure>
+    <figure class="figure" style="margin:0">
+      <svg viewBox="0 0 420 300" role="img" aria-labelledby="f5t">
+        <title id="f5t">Prévia da vinheta do vídeo usando as cores e o nome definidos na marca</title>
+        <g class="sv-txt">
+          <rect width="420" height="236" rx="12" fill="#0F2B3A"/>
+          <polygon points="210,48 246,69 246,111 210,132 174,111 174,69" fill="none" stroke="#2BB3A3" stroke-width="7"/>
+          <path d="M201 74v32l25-16z" fill="#2BB3A3"/>
+          <text x="210" y="172" text-anchor="middle" fill="#fff" font-size="26" font-weight="800" letter-spacing="1">CLÍNICA SORRISO</text>
+          <text x="210" y="198" text-anchor="middle" fill="#2BB3A3" font-size="15">Cuidado que se vê</text>
+          <rect x="0" y="226" width="420" height="10" fill="#2BB3A3"/>
+          <text x="210" y="272" text-anchor="middle" class="sv-ink2" font-size="14">↑ A vinheta, as cartelas, a capa e a tela final</text>
+          <text x="210" y="292" text-anchor="middle" class="sv-ink2" font-size="14">usam o que está no marca.json</text>
+        </g>
+      </svg>
+    </figure>
+  </div>
+
+  <h3 style="margin-top:28px">Onde trocar</h3>
+  <div class="tbl-wrap">
+  <table class="tbl">
+    <thead><tr><th>O quê</th><th>Arquivo</th></tr></thead>
+    <tbody>
+      <tr><td>Nome, slogan, cores, apresentador, @ das redes, textos de convite</td><td><code>aulas-tecnicas/brand/marca.json</code></td></tr>
+      <tr><td>Logo e ícones (PNG com fundo transparente, mesmo tamanho dos de exemplo)</td><td><code>aulas-tecnicas/brand/logo_full.png</code>, <code>icon_gold.png</code>, <code>icon_white.png</code></td></tr>
+      <tr><td>Voz da narração (ID de uma voz da ElevenLabs)</td><td><code>marca.json → voz.id</code> e <code>fabrica/config/settings.yaml → elevenlabs.voice_id</code></td></tr>
+      <tr><td>Nome de quem opera o app, rodapé das descrições, teto de gasto por vídeo</td><td><code>fabrica/config/settings.yaml</code> (cada linha tem um comentário explicando)</td></tr>
+      <tr><td>Assuntos que o pesquisador de tendências acompanha</td><td><code>.claude/skills/tendencias/nichos.txt</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note tip"><span class="i">✨</span><div><b>Atalho:</b> abra o Claude Code na pasta e peça <i>"troque a marca para Clínica Sorriso, cor verde-água #2BB3A3, logo em C:\Users\...\logo.png, Instagram @clinicasorriso"</i>. Ele edita tudo para você. Detalhes em <a href="docs/personalizar.md">docs/personalizar.md</a>.</div></div>
+</section>
+
+<!-- =========================================================== PRIMEIRO VÍDEO -->
+<section class="s" id="primeiro">
+  <span class="kicker">Passo 3</span>
+  <h2>O seu primeiro vídeo</h2>
+  <p class="lead">Escolha o caminho. Os dois chegam no mesmo lugar: um vídeo pronto esperando a sua aprovação.</p>
+
+  <div class="tabs" role="tablist" aria-label="Caminho">
+    <button role="tab" id="t-app" aria-controls="p-app" aria-selected="true">🖱️ Pelo app (botões)</button>
+    <button role="tab" id="t-cc" aria-controls="p-cc" aria-selected="false">💬 Pelo Claude Code (conversa)</button>
+  </div>
+
+  <div class="tabpanel" id="p-app" role="tabpanel" aria-labelledby="t-app">
+    <figure class="figure wide">
+      <svg viewBox="0 0 900 400" role="img" aria-labelledby="f6t">
+        <title id="f6t">Tela do app da Fábrica de Vídeos: menu lateral com Início, Histórias, Revisar e publicar, Aulas técnicas, Vídeo avulso, Baixar do YouTube, Produção, Desempenho, Custos e limites e Conexões e ajuda; à direita, o painel O que precisa de você agora</title>
+        <g class="sv-txt" font-size="14">
+          <rect x="1" y="1" width="898" height="398" rx="14" class="sv-surface" style="stroke:var(--line)"/>
+          <rect x="1" y="1" width="898" height="34" rx="14" class="sv-surface2"/>
+          <rect x="300" y="9" width="300" height="18" rx="9" class="sv-surface"/><text x="450" y="22" text-anchor="middle" class="sv-ink3" font-size="12">localhost:8510</text>
+          <!-- sidebar -->
+          <rect x="1" y="35" width="220" height="364" class="sv-surface2"/>
+          <text x="20" y="66" class="sv-ink" font-weight="800" font-size="16">🎬 Fábrica de Vídeos</text>
+          <g font-size="14">
+            <rect x="12" y="82" width="198" height="28" rx="8" class="sv-accsoft"/>
+            <text x="24" y="101" class="sv-ink" font-weight="700">🏠 Início</text>
+            <text x="24" y="133" class="sv-ink2">📚 Histórias</text>
+            <text x="24" y="161" class="sv-ink2">🎬 Revisar e publicar</text>
+            <text x="24" y="189" class="sv-ink2">🎓 Aulas técnicas</text>
+            <text x="24" y="217" class="sv-ink2">📤 Vídeo avulso</text>
+            <text x="24" y="245" class="sv-ink2">⬇️ Baixar do YouTube</text>
+            <text x="24" y="273" class="sv-ink2">⚙️ Produção</text>
+            <text x="24" y="301" class="sv-ink2">📊 Desempenho</text>
+            <text x="24" y="329" class="sv-ink2">💰 Custos e limites</text>
+            <text x="24" y="357" class="sv-ink2">🔌 Conexões e ajuda</text>
+          </g>
+          <!-- main -->
+          <text x="250" y="72" class="sv-ink" font-weight="800" font-size="20">O que precisa de você agora</text>
+          <g transform="translate(250,90)">
+            <rect width="190" height="104" rx="12" class="sv-warnsoft"/>
+            <text x="16" y="34" class="sv-warn" font-size="28" font-weight="800">2</text>
+            <text x="16" y="60" class="sv-ink" font-weight="700">para revisar</text>
+            <rect x="16" y="72" width="110" height="22" rx="6" class="sv-warn"/><text x="71" y="88" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="700">Revisar agora</text>
+          </g>
+          <g transform="translate(456,90)">
+            <rect width="190" height="104" rx="12" class="sv-oksoft"/>
+            <text x="16" y="34" class="sv-ok" font-size="28" font-weight="800">1</text>
+            <text x="16" y="60" class="sv-ink" font-weight="700">pronto para publicar</text>
+            <rect x="16" y="72" width="90" height="22" rx="6" class="sv-ok"/><text x="61" y="88" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="700">Publicar</text>
+          </g>
+          <g transform="translate(662,90)">
+            <rect width="210" height="104" rx="12" class="sv-accsoft"/>
+            <text x="16" y="34" class="sv-acc" font-size="28" font-weight="800">3</text>
+            <text x="16" y="60" class="sv-ink" font-weight="700">ideias novas</text>
+            <rect x="16" y="72" width="110" height="22" rx="6" class="sv-acc"/><text x="71" y="88" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="700">Produzir</text>
+          </g>
+          <text x="250" y="232" class="sv-ink" font-weight="800" font-size="16">⚙️ Trabalhando agora</text>
+          <rect x="250" y="246" width="622" height="58" rx="12" class="sv-surface2"/>
+          <text x="268" y="270" class="sv-ink" font-weight="600">"Como funciona a energia solar" · Gravando a narração</text>
+          <rect x="268" y="282" width="586" height="8" rx="4" class="sv-surface"/><rect x="268" y="282" width="340" height="8" rx="4" class="sv-acc"/>
+          <text x="250" y="340" class="sv-ink" font-weight="800" font-size="16">📺 Publicadas recentemente</text>
+          <rect x="250" y="352" width="120" height="34" rx="8" class="sv-surface2"/><rect x="380" y="352" width="120" height="34" rx="8" class="sv-surface2"/><rect x="510" y="352" width="120" height="34" rx="8" class="sv-surface2"/>
+        </g>
+      </svg>
+      <figcaption>O app abre na página <b>Início</b>: tudo o que precisa de você aparece ali, com um botão para cada coisa.</figcaption>
+    </figure>
+
+    <ol class="steps">
+      <li><div><h3>Escreva a ideia</h3><p>No topo da barra lateral, escolha <b>🎓 Documentários</b>. Em <b>📚 Histórias</b>, abra <b>📝 Novo documentário a partir de um texto</b>: dê um título ("Como funciona a energia solar"), escreva o que o vídeo deve contar (ou cole um texto pronto) e clique em <b>💾 Salvar documentário</b>. (Para histórias infantis, a ideia vai numa linha da planilha <code>fabrica\input\stories.xlsx</code>.)</p></div></li>
+      <li><div><h3>Veja o custo e mande produzir</h3><p>Clique em <b>🔄 Atualizar</b>: o app confere a ideia e mostra quanto vai custar antes de gastar qualquer centavo. Clique em <b>Produzir vídeo</b> e acompanhe em <b>⚙️ Produção</b> ("Escrevendo o roteiro", "Gravando a narração", "Desenhando as cenas"…). Pode fechar o navegador: a produção continua.</p></div></li>
+      <li><div><h3>Assista e aprove</h3><p>Em <b>🎬 Revisar e publicar</b>: assista ao vídeo, veja a capa, o título e a descrição. Não gostou de algo? Use <b>Refazer a capa</b>, <b>Gerar outro roteiro</b> ou <b>Remontar o vídeo</b>.</p></div></li>
+      <li><div><h3>Envie e publique</h3><p><b>✅ Aprovar e enviar ao YouTube</b> (marque que assistiu) manda o vídeo ao YouTube <b>como privado</b>. Confira lá e, quando estiver tudo certo, clique em <b>Publicar para todos</b>. Para o Instagram, use o painel <b>📸 Instagram (Reels)</b> do vídeo.</p></div></li>
+    </ol>
+    <p>Manual detalhado de cada tela do app: <a href="fabrica/docs/manual-do-app.html">fabrica/docs/manual-do-app.html</a>.</p>
+  </div>
+
+  <div class="tabpanel" id="p-cc" role="tabpanel" aria-labelledby="t-cc" hidden>
+    <ol class="steps">
+      <li><div><h3>Abra o Claude Code na pasta</h3><p>No Explorador, entre na pasta do projeto, clique na barra de endereço, digite <code>cmd</code> e <kbd>Enter</kbd>. Na janela que abrir, digite:</p><div class="cmd">claude<button class="copy" type="button">Copiar</button></div></div></li>
+      <li><div><h3>Peça em português, como pediria a uma pessoa</h3><p>Seja específico sobre o público, a duração e o formato:</p><div class="cmd">Crie um vídeo vertical de 30 segundos apresentando a minha empresa,
+a Clínica Sorriso, para Reels e Shorts. Público: adultos da região.
+Tom: acolhedor. Termine convidando a agendar uma avaliação.<button class="copy" type="button">Copiar</button></div></div></li>
+      <li><div><h3>Aprove o plano</h3><p>Antes de gastar, o Claude mostra o roteiro, as cenas e o custo estimado e espera o seu <b>"ok"</b>. Peça mudanças à vontade nessa hora: é de graça.</p></div></li>
+      <li><div><h3>Receba o vídeo conferido</h3><p>Ele monta o vídeo, roda o controle de qualidade (quadro a quadro, áudio, legenda, convite) e diz onde está o arquivo. Publicar é sempre você, pelo app.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- =========================================================== RECEITAS -->
+<section class="s" id="receitas">
+  <span class="kicker">Receitas</span>
+  <h2>Receitas por tipo de vídeo</h2>
+  <p class="lead">Clique na receita do vídeo que você quer fazer.</p>
+
+  <details class="recipe" open>
+    <summary>
+      <div class="ico" style="background:var(--accent-soft)"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5" style="fill:var(--accent)"/><path d="M10.5 9v6l4.5-3z" fill="#fff"/></svg></div>
+      <div><h3>Vídeo curto da empresa (Reels e Shorts)</h3><p>30 s a 3 min · narrado e animado · um arquivo só para as duas plataformas</p></div>
+    </summary>
+    <div class="body">
+      <ol>
+        <li>No Claude Code, descreva a empresa, o público, o tom e o que a pessoa deve fazer no fim (ligar, chamar no direct, visitar o site).</li>
+        <li>Ele cria um projeto em <code>clipes\&lt;nome&gt;\</code>, escreve o roteiro e pede o seu "ok".</li>
+        <li>Narração e trilha original (ElevenLabs) → animações na sua marca → vídeo em <code>clipes\&lt;nome&gt;\renders\</code>.</li>
+        <li>Peça <i>"confira o vídeo pronto"</i> (agente <code>qa-video-final</code>) e publique pelo app em <b>📤 Vídeo avulso</b>.</li>
+      </ol>
+      <div class="note info"><span class="i">📱</span><div>Vídeo <b>em pé (9:16) de até 3 minutos</b> serve igual para Reels e Shorts: um arquivo só, e o convite cita as duas plataformas.</div></div>
+      <p>Pelo terminal, quem preferir:</p>
+      <div class="cmd">fabrica\.venv\Scripts\python.exe clipes\_comum\novo_clipe.py minha-empresa-apresentacao<button class="copy" type="button">Copiar</button></div>
+    </div>
+  </details>
+
+  <details class="recipe">
+    <summary>
+      <div class="ico" style="background:var(--ok-soft)"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5" style="stroke:var(--ok)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="17" width="16" height="4" rx="2" style="fill:var(--ok)"/></svg></div>
+      <div><h3>Publicar um vídeo que você já tem</h3><p>só botões · YouTube + Instagram</p></div>
+    </summary>
+    <div class="body">
+      <ol>
+        <li>No app, abra <b>📤 Vídeo avulso</b> → <b>➕ Adicionar um vídeo</b> e escolha o arquivo.</li>
+        <li>Preencha título, descrição e palavras-chave (o rodapé com o convite entra sozinho) → <b>💾 Salvar para revisar</b>.</li>
+        <li>Assista, aprove e envie ao YouTube (primeiro como privado).</li>
+        <li>No painel <b>📸 Instagram (Reels)</b>, anexe a versão em pé, revise a legenda e clique em <b>Postar no Instagram</b>.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="recipe">
+    <summary>
+      <div class="ico" style="background:var(--info-soft)"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2" style="stroke:var(--info)" stroke-width="2"/><path d="M8 20h8M12 16v4" style="stroke:var(--info)" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="12" r="2.5" style="fill:var(--info)"/></svg></div>
+      <div><h3>Tutorial do seu produto ou aula</h3><p>gravação de tela → vídeo editado · ou aula narrada, sem gravar</p></div>
+    </summary>
+    <div class="body">
+      <ol>
+        <li>Grave a tela (e a câmera, se quiser) com o programa que preferir, por exemplo o OBS.</li>
+        <li>Crie a pasta <code>aulas\2026-12-01_nome-do-tema\</code> na raiz do projeto e coloque a gravação e a apresentação (PDF ou PPTX) dentro.</li>
+        <li>No Claude Code: <i>"edite a aula da pasta aulas\2026-12-01_nome-do-tema"</i>. Ele corta pausas, "ééé" e regravações, transforma esperas em timelapse, põe capítulos, legenda, capa e descrição, e faz um Reels de ~60 s.</li>
+        <li>Publique pelo app em <b>🎓 Aulas técnicas</b>.</li>
+      </ol>
+      <p><b>Sem gravação?</b> Mande o texto (apostila, roteiro, artigo) e peça uma <i>aula narrada</i>: a voz e as cenas animadas são geradas a partir dele. Regras visuais: <a href="aulas-tecnicas/STYLE.md">aulas-tecnicas/STYLE.md</a>.</p>
+    </div>
+  </details>
+
+  <details class="recipe">
+    <summary>
+      <div class="ico" style="background:var(--accent-2-soft)"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" style="stroke:var(--accent-2)" stroke-width="2"/><path d="M3.5 12h17M12 3.5c3 3.2 3 13.8 0 17M12 3.5c-3 3.2-3 13.8 0 17" style="stroke:var(--accent-2)" stroke-width="1.6"/></svg></div>
+      <div><h3>Documentário explicativo</h3><p>5 a 15 min · a partir de um texto · fatos conferidos</p></div>
+    </summary>
+    <div class="body">
+      <ol>
+        <li>Pelo app (<b>🎓 Documentários</b> na barra lateral → <b>📚 Histórias → 📝 Novo documentário</b>) ou copiando <code>fabrica\input\roteiros\_MODELO.md</code> para um arquivo novo sem o "_".</li>
+        <li>Escreva o gancho, a estrutura, os <b>fatos</b> (só o que estiver ali vira número na tela) e a direção visual. Pode até colar um texto pronto inteiro.</li>
+        <li>Peça ao Claude Code: <i>"revise o roteiro antes de narrar"</i> (agente <code>revisor-de-roteiro</code>). É bem mais barato corrigir antes da voz e das imagens.</li>
+        <li>Produza, revise e publique pelo app.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="recipe">
+    <summary>
+      <div class="ico" style="background:var(--warn-soft)"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 18l5-8 4 5 3-3 4 6z" style="fill:var(--warn)"/><circle cx="16" cy="7" r="2.5" style="fill:var(--warn)"/></svg></div>
+      <div><h3>Cenas realistas geradas por IA</h3><p>opcional · Google Gemini · controle de qualidade em até 3 rodadas</p></div>
+    </summary>
+    <div class="body">
+      <ol>
+        <li>Peça ao Claude Code o clipe com cenas realistas. Ele monta um plano por cena com o <b>orçamento</b> e só gasta depois que você aprova esse valor.</li>
+        <li>Cada cena gerada passa por um inspetor que procura "alucinações" (mão com seis dedos, texto inventado, objeto que surge do nada).</li>
+        <li>No máximo 3 rodadas de correção. Se sobrar defeito, você recebe a melhor versão com a lista do que ficou.</li>
+      </ol>
+      <div class="note warn"><span class="i">⚖️</span><div>Nunca use rosto ou nome de pessoa real. Quando o vídeo mostrar algo realista que não aconteceu, marque "conteúdo alterado/sintético" ao publicar.</div></div>
+    </div>
+  </details>
+
+  <details class="recipe">
+    <summary>
+      <div class="ico" style="background:var(--accent-soft)"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" style="fill:var(--accent)"/></svg></div>
+      <div><h3>Histórias infantis</h3><p>uma linha da planilha → história ilustrada e narrada</p></div>
+    </summary>
+    <div class="body">
+      <ol>
+        <li>Abra <code>fabrica\input\stories.xlsx</code>, aba <b>Stories</b>, e preencha uma linha: título, tema, idade, personagem, cenário, moral. Colunas azuis são obrigatórias; a aba <b>Help</b> explica todas.</li>
+        <li>No app, a ideia aparece em <b>📚 Histórias</b>: produza, revise e publique.</li>
+      </ol>
+      <div class="note info"><span class="i">🧒</span><div>A fábrica já marca "feito para crianças" no YouTube. Em conteúdo infantil o convite para curtir é só visual e dirigido aos pais, e nunca entra oferta comercial.</div></div>
+    </div>
+  </details>
+</section>
+
+<!-- =========================================================== CLAUDE -->
+<section class="s" id="claude">
+  <span class="kicker">Claude Code</span>
+  <h2>O seu time de IA</h2>
+  <p class="lead">O projeto traz agentes especializados. Você não precisa chamá-los pelo nome: peça o que quer e o Claude Code escolhe quem faz.</p>
+
+  <figure class="figure wide">
+    <svg viewBox="0 0 900 250" role="img" aria-labelledby="f7t">
+      <title id="f7t">Fluxo dos agentes: pesquisador de tendências, roteiro, revisor de roteiro, produção, inspetor de vídeo IA (opcional), controle de qualidade final, você publica, analista do YouTube</title>
+      <defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink-3)"/></marker></defs>
+      <g class="sv-txt" font-size="13" text-anchor="middle">
+        <g transform="translate(10,40)"><rect width="150" height="64" rx="14" class="sv-accsoft"/><text x="75" y="28" class="sv-ink" font-weight="700">🔎 Pesquisador</text><text x="75" y="47" class="sv-ink3">o que está em alta</text></g>
+        <line x1="164" y1="72" x2="186" y2="72" style="stroke:var(--ink-3);stroke-width:2.5" marker-end="url(#ar2)"/>
+        <g transform="translate(192,40)"><rect width="120" height="64" rx="14" class="sv-surface2"/><text x="60" y="28" class="sv-ink" font-weight="700">✍️ Roteiro</text><text x="60" y="47" class="sv-ink3">você + IA</text></g>
+        <line x1="316" y1="72" x2="338" y2="72" style="stroke:var(--ink-3);stroke-width:2.5" marker-end="url(#ar2)"/>
+        <g transform="translate(344,40)"><rect width="150" height="64" rx="14" class="sv-accsoft"/><text x="75" y="28" class="sv-ink" font-weight="700">🧐 Revisor</text><text x="75" y="47" class="sv-ink3">fatos, público, ritmo</text></g>
+        <line x1="498" y1="72" x2="520" y2="72" style="stroke:var(--ink-3);stroke-width:2.5" marker-end="url(#ar2)"/>
+        <g transform="translate(526,40)"><rect width="140" height="64" rx="14" class="sv-surface2"/><text x="70" y="28" class="sv-ink" font-weight="700">🎬 Produção</text><text x="70" y="47" class="sv-ink3">voz, imagem, vídeo</text></g>
+        <line x1="670" y1="72" x2="692" y2="72" style="stroke:var(--ink-3);stroke-width:2.5" marker-end="url(#ar2)"/>
+        <g transform="translate(698,40)"><rect width="190" height="64" rx="14" class="sv-accsoft"/><text x="95" y="28" class="sv-ink" font-weight="700">✅ Controle de qualidade</text><text x="95" y="47" class="sv-ink3">quadro a quadro</text></g>
+        <!-- opcional -->
+        <g transform="translate(526,140)"><rect width="140" height="58" rx="14" class="sv-warnsoft" style="stroke:var(--warn);stroke-dasharray:5 4"/><text x="70" y="25" class="sv-ink" font-weight="700">🕵️ Inspetor IA</text><text x="70" y="43" class="sv-ink3">se tiver cena de IA</text></g>
+        <line x1="596" y1="106" x2="596" y2="136" style="stroke:var(--warn);stroke-width:2;stroke-dasharray:4 3"/>
+        <line x1="793" y1="106" x2="793" y2="136" style="stroke:var(--ink-3);stroke-width:2.5" marker-end="url(#ar2)"/>
+        <g transform="translate(708,140)"><rect width="170" height="58" rx="14" class="sv-oksoft"/><text x="85" y="25" class="sv-ink" font-weight="700">🙋 Você publica</text><text x="85" y="43" class="sv-ink3">pelo app</text></g>
+        <line x1="704" y1="169" x2="682" y2="169" style="stroke:var(--ink-3);stroke-width:2.5" marker-end="url(#ar2)" transform="translate(0,0)"/>
+        <g transform="translate(320,140)"><rect width="190" height="58" rx="14" class="sv-accsoft"/><text x="95" y="25" class="sv-ink" font-weight="700">📊 Analista do YouTube</text><text x="95" y="43" class="sv-ink3">o que repetir e o que mudar</text></g>
+        <text x="450" y="236" class="sv-ink3">Nenhum agente publica sozinho e nenhum gasta créditos sem mostrar o custo e esperar o seu "ok".</text>
+      </g>
+    </svg>
+  </figure>
+
+  <h3>Pedidos que funcionam bem</h3>
+  <div class="grid g2">
+    <div class="card"><p>🔎 <i>"Quais assuntos estão em alta para uma clínica odontológica? Me dê 5 pautas para Reels."</i></p></div>
+    <div class="card"><p>✍️ <i>"Escreva o roteiro de um documentário de 8 minutos sobre a história do café e revise antes de narrar."</i></p></div>
+    <div class="card"><p>🎓 <i>"Edite a aula da pasta aulas\2026-12-01_planilhas-dinamicas."</i></p></div>
+    <div class="card"><p>📱 <i>"Crie um vídeo vertical de 45 s mostrando os 3 diferenciais do meu produto."</i></p></div>
+    <div class="card"><p>✅ <i>"Confira o vídeo pronto antes de eu publicar."</i></p></div>
+    <div class="card"><p>📊 <i>"Analise o desempenho do meu canal no último mês e diga o que mudar."</i></p></div>
+  </div>
+  <div class="note tip"><span class="i">🗣️</span><div><b>Ensine o seu canal uma vez:</b> no arquivo <code>CLAUDE.md</code> da raiz, acrescente uma seção <b>"Meu canal"</b> com o público, o tom e os assuntos. Todos os agentes leem esse arquivo.</div></div>
+</section>
+
+<!-- =========================================================== PUBLICAR -->
+<section class="s" id="publicar">
+  <span class="kicker">Publicar</span>
+  <h2>YouTube e Instagram</h2>
+
+  <div class="grid g2" style="align-items:center">
+    <div>
+      <h3>Regras de ouro</h3>
+      <ul>
+        <li><b>Primeiro privado, depois público.</b> O app sempre envia como privado; você confere no YouTube e então clica em <b>Publicar para todos</b>.</li>
+        <li><b>Convite no começo e no fim</b>, amigável, sem insistência. A fábrica já coloca.</li>
+        <li><b>Em pé, até 3 min</b> (1080×1920): o mesmo arquivo vai para Reels e Shorts. Só mudam a legenda, as hashtags e a capa.</li>
+        <li><b>Texto importante fora das bordas</b>: os botões do aplicativo cobrem ~210 px no topo e ~400 px embaixo (veja o desenho).</li>
+        <li><b>Música e imagens</b>: só trilha própria ou licenciada e imagem com licença livre (com crédito) ou autorização por escrito.</li>
+      </ul>
+      <p>Configurar a conta do Instagram uma vez: <a href="fabrica/docs/instagram.md">fabrica/docs/instagram.md</a>. Regras completas: <a href="docs/regras-de-conteudo.md">docs/regras-de-conteudo.md</a>.</p>
+    </div>
+    <figure class="figure" style="margin:0">
+      <svg viewBox="0 0 300 470" role="img" aria-labelledby="f8t">
+        <title id="f8t">Celular com um Reels: faixa de cima e faixa de baixo marcadas como área coberta pelos botões do aplicativo; texto importante deve ficar na área do meio</title>
+        <g class="sv-txt" text-anchor="middle">
+          <rect x="40" y="6" width="220" height="440" rx="30" class="sv-ink"/>
+          <rect x="50" y="16" width="200" height="420" rx="22" fill="#0F2B3A"/>
+          <rect x="50" y="16" width="200" height="46" rx="22" class="sv-warn" opacity=".55"/>
+          <rect x="50" y="344" width="200" height="92" rx="22" class="sv-warn" opacity=".55"/>
+          <rect x="50" y="62" width="200" height="282" fill="none" style="stroke:#2BB3A3;stroke-width:2.5;stroke-dasharray:6 5"/>
+          <text x="150" y="45" fill="#fff" font-size="12" font-weight="700">~210 px: coberto</text>
+          <text x="150" y="190" fill="#fff" font-size="17" font-weight="800">ÁREA SEGURA</text>
+          <text x="150" y="212" fill="#cfe" font-size="12.5">título, legendas,</text>
+          <text x="150" y="229" fill="#cfe" font-size="12.5">texto importante</text>
+          <text x="150" y="390" fill="#fff" font-size="12" font-weight="700">~400 px: coberto</text>
+          <text x="150" y="407" fill="#fff" font-size="11">(nome, legenda, botões)</text>
+          <circle cx="232" cy="290" r="9" fill="#fff" opacity=".85"/><circle cx="232" cy="318" r="9" fill="#fff" opacity=".85"/>
+          <text x="150" y="464" class="sv-ink3" font-size="12.5">1080 × 1920 · 9:16</text>
+        </g>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<!-- =========================================================== CUSTOS -->
+<section class="s" id="custos">
+  <span class="kicker">Dinheiro e segurança</span>
+  <h2>Custos e segurança</h2>
+  <div class="grid g2">
+    <div class="card">
+      <div class="ico" style="background:var(--accent-2-soft)"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" style="fill:var(--accent-2)"/><path d="M12 6.5v11M15 9c0-1.2-1.3-2-3-2s-3 .8-3 2 1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2-3-.8-3-2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+      <h3>Quanto custa</h3>
+      <p>O projeto é grátis. Você paga só o que usar de cada serviço (OpenAI, ElevenLabs etc.), direto na sua conta. A fábrica <b>estima o custo antes</b> e tem um <b>teto por vídeo</b> (padrão US$ 8, em <code>settings.yaml → budget</code>). A página <b>💰 Custos e limites</b> mostra o gasto do mês e quantos vídeos ainda cabem no seu plano de voz.</p>
+    </div>
+    <div class="card">
+      <div class="ico" style="background:var(--ok-soft)"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" style="fill:var(--ok)"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" style="stroke:var(--ok)" stroke-width="2.2"/></svg></div>
+      <h3>Suas chaves estão protegidas</h3>
+      <p>Ficam só no <code>fabrica\.env</code> do seu computador. O Git é configurado para nunca enviá-las, e o Claude Code é proibido de ler esse arquivo. <b>Nunca cole uma chave no chat.</b> Vazou? Revogue no site do serviço e gere outra (<a href="SECURITY.md">SECURITY.md</a>).</p>
+    </div>
+  </div>
+  <div class="note warn"><span class="i">💳</span><div><b>Coloque um limite de gasto mensal</b> nas contas da OpenAI e da ElevenLabs (as duas permitem). É a sua garantia contra surpresas.</div></div>
+</section>
+
+<!-- =========================================================== PROBLEMAS -->
+<section class="s" id="problemas">
+  <span class="kicker">Ajuda</span>
+  <h2>Problemas comuns</h2>
+  <details class="faq"><summary>Aparece "ffmpeg não encontrado"</summary><p>Instale o FFmpeg completo (<code>winget install Gyan.FFmpeg</code>) e abra uma janela nova do terminal ou do app.</p></details>
+  <details class="faq"><summary>O app não abre ou diz que a porta está ocupada</summary><p>Outro programa está usando a porta 8510. Troque o número em <code>fabrica\.streamlit\config.toml</code> (linha <code>port</code>) e abra de novo.</p></details>
+  <details class="faq"><summary>O YouTube pede para conectar de novo toda semana</summary><p>Normal enquanto o seu app no Google Cloud estiver "em teste": o login vale 7 dias. Em <b>🔌 Conexões e ajuda</b>, clique para conectar de novo.</p></details>
+  <details class="faq"><summary>A imagem foi bloqueada pelo gerador (<code>moderation_blocked</code>)</summary><p>Alguma descrição pareceu sensível para o filtro. Peça ao Claude Code: <i>"a imagem da cena 3 foi bloqueada, me ajude a reescrever"</i>. Ele usa a skill <code>prompt-de-imagem-seguro</code>.</p></details>
+  <details class="faq"><summary>As animações não renderizam</summary><p>Confira o Node.js e rode <code>npx hyperframes@0.8.94 doctor</code>: ele aponta o que falta.</p></details>
+  <details class="faq"><summary>A narração está rápida ou lenta demais, ou com sotaque errado</summary><p>Troque a voz (<code>elevenlabs.voice_id</code> em <code>fabrica/config/settings.yaml</code>) ouvindo antes uma amostra no site da ElevenLabs, e ajuste o <code>words_per_minute</code> para o ritmo real da voz nova.</p></details>
+  <details class="faq"><summary>Quero testar sem gastar nada</summary><p>No <code>fabrica\.env</code>: <code>KSF_MODE=DEV</code> e <code>KSF_USE_MOCKS=true</code>. Tudo roda com serviços falsos e gera um vídeo de teste.</p></details>
+  <details class="faq"><summary>Onde ficam os vídeos prontos?</summary><p>Histórias e documentários: <code>fabrica\output\</code>. Clipes: <code>clipes\&lt;nome&gt;\renders\</code>. Aulas: <code>aulas\&lt;pasta&gt;\edit\publicar\</code>. Se ligar o acervo na nuvem, eles também vão para o Azure.</p></details>
+</section>
+
+<!-- =========================================================== PASTAS -->
+<section class="s" id="pastas">
+  <span class="kicker">Para os curiosos</span>
+  <h2>Mapa das pastas</h2>
+  <div class="tbl-wrap">
+  <table class="tbl">
+    <thead><tr><th>Pasta ou arquivo</th><th>O que tem</th></tr></thead>
+    <tbody>
+      <tr><td><code>Abrir app.bat</code></td><td>Abre o app com botões</td></tr>
+      <tr><td><code>instalar.ps1</code></td><td>Instalador (pode rodar de novo para atualizar)</td></tr>
+      <tr><td><code>fabrica/</code></td><td>O app e o motor de histórias, documentários e publicação; <code>config/</code> tem as configurações</td></tr>
+      <tr><td><code>aulas-tecnicas/</code></td><td>Editor de aulas e tutoriais; <code>brand/</code> tem a sua marca</td></tr>
+      <tr><td><code>clipes/</code></td><td>Clipes, Reels e Shorts, um projeto por pasta</td></tr>
+      <tr><td><code>aulas/</code></td><td>Suas gravações de aula (criada por você, fica só no seu PC)</td></tr>
+      <tr><td><code>.claude/</code></td><td>Agentes e skills do Claude Code</td></tr>
+      <tr><td><code>docs/</code></td><td>Contas e chaves, personalização, regras de conteúdo</td></tr>
+      <tr><td><code>infra/</code></td><td>Opcional: acervo de vídeos e cofre de chaves no Azure</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 style="margin-top:28px">Checklist da primeira semana</h3>
+  <div class="progress"><div class="bar" aria-hidden="true"><span id="progBar"></span></div><b id="progTxt">0 de 8</b></div>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox" data-k="c1"><span>Instalei com o <code>instalar.ps1</code></span></label></li>
+    <li><label><input type="checkbox" data-k="c2"><span>Coloquei as chaves da OpenAI e da ElevenLabs (com limite de gasto)</span></label></li>
+    <li><label><input type="checkbox" data-k="c3"><span>Tudo verde em <b>🔌 Conexões e ajuda</b></span></label></li>
+    <li><label><input type="checkbox" data-k="c4"><span>Troquei nome, cores e logo pela minha marca</span></label></li>
+    <li><label><input type="checkbox" data-k="c5"><span>Escrevi a seção "Meu canal" no <code>CLAUDE.md</code></span></label></li>
+    <li><label><input type="checkbox" data-k="c6"><span>Fiz um vídeo de teste com <code>KSF_USE_MOCKS=true</code></span></label></li>
+    <li><label><input type="checkbox" data-k="c7"><span>Fiz o primeiro vídeo de verdade e enviei como privado</span></label></li>
+    <li><label><input type="checkbox" data-k="c8"><span>Conferi no YouTube e publiquei 🎉</span></label></li>
+  </ul>
+</section>
+
+<!-- =========================================================== GLOSSÁRIO -->
+<section class="s" id="glossario">
+  <span class="kicker">Palavras novas</span>
+  <h2>Glossário</h2>
+  <dl class="gl">
+    <dt>Chave (API key)</dt><dd>Uma "senha" que o serviço (OpenAI, ElevenLabs…) te dá para a fábrica usar a sua conta.</dd>
+    <dt>Claude Code</dt><dd>Assistente de IA que roda no terminal e entende pedidos em português. Planeja, edita e confere os vídeos.</dd>
+    <dt>Agente</dt><dd>Um "especialista" do Claude Code com uma função só: revisar roteiro, conferir o vídeo, pesquisar tendências…</dd>
+    <dt>Skill</dt><dd>Um manual de procedimento que o Claude Code segue para um tipo de tarefa.</dd>
+    <dt>Reels / Shorts</dt><dd>Vídeos curtos em pé do Instagram e do YouTube.</dd>
+    <dt>9:16 e 16:9</dt><dd>Em pé (celular) e deitado (TV, computador).</dd>
+    <dt>Mock</dt><dd>Serviço "de mentira" para testar sem gastar.</dd>
+    <dt>Render</dt><dd>O momento em que o computador transforma cenas e áudio no arquivo de vídeo final.</dd>
+    <dt>Privado / não listado / público</dt><dd>Só você vê / só quem tem o link vê / todo mundo vê.</dd>
+    <dt>Terminal</dt><dd>A janela de texto onde se digitam comandos (no Windows: PowerShell ou "cmd").</dd>
+  </dl>
+</section>
+
+</main>
+</div>
+
+<footer>Fábrica de Vídeos com IA · código aberto (MIT) · <a href="README.md">README</a> · <a href="CONTRIBUTING.md">Como contribuir</a> · <a href="TERCEIROS.md">Licenças de terceiros</a></footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  function sget(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function sset(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+
+  /* tema */
+  var t=sget('fdv-theme'); if(t==='light'||t==='dark') root.setAttribute('data-theme',t);
+  document.getElementById('themeBtn').addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    var nx=cur==='dark'?'light':'dark'; root.setAttribute('data-theme',nx); sset('fdv-theme',nx);
+  });
+
+  /* menu no celular */
+  var toc=document.getElementById('toc'),mb=document.getElementById('menuBtn');
+  mb.addEventListener('click',function(){var o=toc.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+  toc.addEventListener('click',function(e){if(e.target.closest('a')){toc.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+
+  /* seção ativa no índice */
+  var links=[].slice.call(toc.querySelectorAll('a')),map={};
+  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){links.forEach(function(l){l.classList.remove('on')});var a=map[en.target.id];if(a)a.classList.add('on')}})},{rootMargin:'-30% 0px -65% 0px'});
+    document.querySelectorAll('section.s').forEach(function(s){io.observe(s)});
+  }
+
+  /* copiar */
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click',function(){
+      var txt=b.parentNode.cloneNode(true); txt.querySelectorAll('.copy').forEach(function(x){x.remove()});
+      var s=txt.textContent.trim();
+      function done(){b.textContent='Copiado ✓';b.classList.add('ok');setTimeout(function(){b.textContent='Copiar';b.classList.remove('ok')},1600)}
+      if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(s).then(done,fb)}else{fb()}
+      function fb(){var ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()}
+    });
+  });
+
+  /* abas */
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  tabs.forEach(function(tb){tb.addEventListener('click',function(){
+    tabs.forEach(function(x){var on=x===tb;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on});
+  })});
+
+  /* checklist */
+  var store={}; try{store=JSON.parse(sget('fdv-check')||'{}')||{}}catch(e){store={}}
+  var boxes=[].slice.call(document.querySelectorAll('#checklist input'));
+  function upd(){var n=boxes.filter(function(b){return b.checked}).length;document.getElementById('progTxt').textContent=n+' de '+boxes.length;document.getElementById('progBar').style.width=(n/boxes.length*100)+'%'}
+  boxes.forEach(function(b){b.checked=!!store[b.dataset.k];b.addEventListener('change',function(){store[b.dataset.k]=b.checked;sset('fdv-check',JSON.stringify(store));upd()})});
+  upd();
+})();
+</script>
+</body>
+</html>

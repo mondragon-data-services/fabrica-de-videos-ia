@@ -1,0 +1,630 @@
+{
+  "source": "gravacao.mp4",
+  "transcript": "transcripts/gravacao.json",
+  "deck_dir": "deck",
+  "kicker": "AULA PRÁTICA",
+  "title": "Busca semântica com SQL Server 2022",
+  "subtitle": "Embeddings, VARBINARY e o “R” do RAG — sem o tipo VECTOR",
+  "header": "Busca semântica com SQL Server 2022 · embeddings, VARBINARY e o “R” do RAG",
+  "presenter": {
+    "name": "Seu Nome",
+    "role": "Sua Marca"
+  },
+  "face": {
+    "size": 258,
+    "positions": {
+      "A": [
+        1648,
+        762
+      ],
+      "B": [
+        1648,
+        12
+      ]
+    }
+  },
+  "layouts": {
+    "app_A": {
+      "crop": [
+        300,
+        122,
+        1614,
+        908
+      ],
+      "face": "A"
+    },
+    "app_B": {
+      "crop": [
+        300,
+        122,
+        1614,
+        908
+      ],
+      "face": "B",
+      "patch": [
+        1590,
+        0,
+        330,
+        192,
+        "0xF9F9F6"
+      ]
+    },
+    "notebook": {
+      "crop": [
+        300,
+        272,
+        1320,
+        742
+      ],
+      "face": "B"
+    },
+    "broll": {
+      "slides": true,
+      "face": "A"
+    },
+    "slides": {
+      "slides": true,
+      "face": "B"
+    }
+  },
+  "sections": [
+    [
+      0.0,
+      12.0,
+      "app_A"
+    ],
+    [
+      12.0,
+      174.0,
+      "broll"
+    ],
+    [
+      174.0,
+      421.8,
+      "app_A"
+    ],
+    [
+      421.8,
+      816.0,
+      "app_B"
+    ],
+    [
+      816.0,
+      841.0,
+      "notebook"
+    ],
+    [
+      841.0,
+      881.0,
+      "app_B"
+    ],
+    [
+      881.0,
+      893.4,
+      "notebook"
+    ],
+    [
+      893.4,
+      896.6,
+      "app_A"
+    ],
+    [
+      896.6,
+      932.8,
+      "app_B"
+    ],
+    [
+      932.8,
+      1537.0,
+      "notebook"
+    ],
+    [
+      1537.0,
+      2080.2,
+      "slides"
+    ]
+  ],
+  "broll": [
+    [
+      12.0,
+      55.0,
+      1
+    ],
+    [
+      55.0,
+      103.5,
+      6
+    ],
+    [
+      103.5,
+      146.0,
+      7
+    ],
+    [
+      146.0,
+      174.0,
+      9
+    ]
+  ],
+  "slides": [
+    [
+      1537.0,
+      1
+    ],
+    [
+      1557.5,
+      2
+    ],
+    [
+      1596.0,
+      3
+    ],
+    [
+      1617.0,
+      4
+    ],
+    [
+      1639.0,
+      5
+    ],
+    [
+      1673.5,
+      6
+    ],
+    [
+      1688.5,
+      7
+    ],
+    [
+      1705.0,
+      8
+    ],
+    [
+      1747.0,
+      9
+    ],
+    [
+      1786.0,
+      10
+    ],
+    [
+      1860.0,
+      11
+    ],
+    [
+      1918.0,
+      12
+    ],
+    [
+      1949.5,
+      13
+    ],
+    [
+      1980.0,
+      14
+    ],
+    [
+      2033.0,
+      15
+    ]
+  ],
+  "drop": [
+    [
+      107.0,
+      121.7,
+      "retake: que é o var-varbinary, né? O, o binário..."
+    ],
+    [
+      560.45,
+      561.7,
+      "cough + Desculpa."
+    ],
+    [
+      1109.0,
+      1109.9,
+      "Hã..."
+    ],
+    [
+      1126.0,
+      1142.8,
+      "erro no notebook corrigido ao vivo (fica só o resultado)"
+    ],
+    [
+      1603.6,
+      1604.25,
+      "tropeço na fala"
+    ],
+    [
+      1709.1,
+      1723.5,
+      "falso começo"
+    ],
+    [
+      2043.0,
+      2047.1,
+      "regravação da frase"
+    ]
+  ],
+  "hook": {
+    "layout": "app_A",
+    "ranges": [
+      [
+        265.95,
+        268.36
+      ],
+      [
+        269.84,
+        271.74
+      ],
+      [
+        272.96,
+        278.84
+      ],
+      [
+        293.24,
+        297.3
+      ]
+    ],
+    "callout": {
+      "kicker": "LIKE × BUSCA SEMÂNTICA",
+      "text": "A frase não está no banco",
+      "sub": "A busca encontra pelo significado, não pelas letras"
+    }
+  },
+  "chapters": [
+    {
+      "at": null,
+      "title": "O problema",
+      "subtitle": "Busca semântica quando a empresa só tem o SQL Server 2022",
+      "youtube": "O problema: busca semântica no SQL Server 2022"
+    },
+    {
+      "at": 255.9,
+      "title": "Demo: Quem disse?",
+      "subtitle": "A busca semântica funcionando, com o cálculo no Python",
+      "youtube": "Demo: o app “Quem disse?”"
+    },
+    {
+      "at": 919.4,
+      "title": "Mão na massa",
+      "subtitle": "Os notebooks que criam o banco, as embeddings e as buscas",
+      "youtube": "Mão na massa: os notebooks"
+    },
+    {
+      "at": 1537.0,
+      "title": "Como funciona",
+      "subtitle": "Embeddings, VARBINARY e o “R” do RAG",
+      "youtube": "Como funciona: embeddings e VARBINARY"
+    },
+    {
+      "at": 1863.7,
+      "title": "SQL Server 2025 e Azure",
+      "subtitle": "VECTOR nativo, índices e qual arquitetura escolher",
+      "youtube": "SQL Server 2025, índices e Azure SQL"
+    }
+  ],
+  "markers": [
+    [
+      400.0,
+      "Mapa 3D das embeddings"
+    ],
+    [
+      742.0,
+      "Calculando a similaridade no banco (stored procedure)"
+    ],
+    [
+      1092.8,
+      "Gerando e gravando as embeddings"
+    ],
+    [
+      1283.2,
+      "LIKE × busca semântica × outros idiomas"
+    ],
+    [
+      1513.9,
+      "Performance: Python × T-SQL"
+    ],
+    [
+      1705.0,
+      "Força bruta e o “R” do RAG"
+    ],
+    [
+      1918.0,
+      "A armadilha do índice no 2025"
+    ],
+    [
+      1981.8,
+      "Qual arquitetura escolher"
+    ],
+    [
+      2034.7,
+      "Conclusão"
+    ]
+  ],
+  "callouts": [
+    {
+      "at": 286.0,
+      "kicker": "COMO FUNCIONA",
+      "text": "Similaridade = cosseno",
+      "sub": "Quanto mais perto de 1, mais parecido é o significado"
+    },
+    {
+      "at": 437.0,
+      "kicker": "MAPA 3D",
+      "text": "384 dimensões → 3",
+      "sub": "O gráfico é só uma sombra do espaço real"
+    },
+    {
+      "at": 600.5,
+      "kicker": "O “R” DO RAG",
+      "text": "Retrieval = busca semântica",
+      "sub": "Frases com sentido parecido ficam próximas"
+    },
+    {
+      "at": 743.0,
+      "kicker": "OUTRA OPÇÃO",
+      "text": "Similaridade dentro do banco",
+      "sub": "Stored procedure em T-SQL lendo o VARBINARY"
+    },
+    {
+      "at": 1043.0,
+      "kicker": "O TRUQUE DO 2022",
+      "text": "embedding = VARBINARY(MAX)",
+      "sub": "384 floats × 4 bytes = 1.536 bytes por frase"
+    },
+    {
+      "at": 1195.4,
+      "kicker": "MODELO DE EMBEDDING",
+      "text": "MiniLM multilíngue · 384 dim",
+      "sub": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+    },
+    {
+      "at": 1287.8,
+      "kicker": "LIKE",
+      "text": "Procura letras, não ideias",
+      "sub": "Se a palavra não existe na frase, não encontra"
+    },
+    {
+      "at": 1323.7,
+      "kicker": "MULTILÍNGUE",
+      "text": "Busca entre idiomas",
+      "sub": "“We will never give up” encontra frases em português"
+    },
+    {
+      "at": 1514.0,
+      "kicker": "PERFORMANCE NO 2022",
+      "text": "Python (RAM) × T-SQL",
+      "sub": "Calcular na aplicação é muito mais rápido"
+    }
+  ],
+  "caption_fixes": [
+    [
+      "\\bvar[- ]?bin[áa]rio\\b",
+      "VARBINARY"
+    ],
+    [
+      "\\bvar-?varbinary\\b",
+      "VARBINARY"
+    ],
+    [
+      "\\bvarba-varba-binary\\b",
+      "VARBINARY"
+    ],
+    [
+      "\\bvarbinary\\b",
+      "VARBINARY"
+    ],
+    [
+      "\\bvector distance\\b",
+      "VECTOR_DISTANCE"
+    ],
+    [
+      "\\bselect top five\\b",
+      "SELECT TOP 5"
+    ],
+    [
+      "\\bgenerate_series\\b",
+      "GENERATE_SERIES"
+    ],
+    [
+      "\\btipo vector\\b",
+      "tipo VECTOR"
+    ],
+    [
+      "\\btipo de dados vector\\b",
+      "tipo de dados VECTOR"
+    ]
+  ],
+  "endcard": {
+    "question": "Comenta aí: você faria no 2022 ou migraria para o 2025?"
+  },
+  "thumbnail": {
+    "kicker": "BUSCA SEMÂNTICA + RAG",
+    "line1": "SQL SERVER",
+    "line2": "2022",
+    "pill": "SEM O TIPO VECTOR!",
+    "art_slide": 1,
+    "art_crop": [
+      700,
+      0,
+      1376,
+      736
+    ]
+  },
+  "youtube": {
+    "title": "Busca semântica e RAG no SQL Server 2022 (sem o tipo VECTOR!) | Embeddings + VARBINARY",
+    "intro_chapter": "Introdução: LIKE × busca semântica",
+    "description": "Dá pra fazer busca semântica e RAG no SQL Server 2022, sem o tipo VECTOR do SQL Server 2025? Dá — e nesta aula eu mostro como, na prática.\n\nConstruímos o app “Quem disse?”: você digita uma ideia e ele descobre quem disse a frase com o significado mais parecido. As embeddings de 384 dimensões ficam guardadas em VARBINARY(MAX) e a similaridade (cosseno) é calculada na aplicação, em Python — ou dentro do banco, com uma stored procedure em T-SQL.\n\nNesta aula:\n• Por que o LIKE procura letras, e não significados\n• O que é um embedding e por que frases parecidas ficam perto\n• Como guardar vetores no SQL Server 2022 com VARBINARY\n• O “R” do RAG: retrieval com busca semântica (inclusive entre idiomas)\n• Performance: Python (memória) × T-SQL\n• SQL Server 2025 (VECTOR, VECTOR_DISTANCE e índice vetorial) e Azure SQL\n\n📁 Código completo (notebooks + app): LINK_DO_GITHUB\n🧠 Modelo de embeddings: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "tags": [
+      "SQL Server 2022",
+      "SQL Server 2025",
+      "busca semântica",
+      "RAG",
+      "embeddings",
+      "VARBINARY",
+      "VECTOR_DISTANCE",
+      "Azure SQL",
+      "T-SQL",
+      "Python",
+      "retrieval augmented generation",
+      "banco vetorial",
+      "sentence-transformers"
+    ]
+  },
+  "reels": {
+    "title": "RAG no SQL Server 2022 sem VECTOR",
+    "views": {
+      "app_result": [
+        375,
+        345,
+        780,
+        468
+      ]
+    },
+    "clips": [
+      {
+        "src": [
+          265.98,
+          268.34
+        ],
+        "view": "app_result",
+        "label": "O TESTE"
+      },
+      {
+        "src": [
+          273.78,
+          278.84
+        ],
+        "view": "app_result",
+        "label": "O TESTE"
+      },
+      {
+        "src": [
+          293.26,
+          297.25
+        ],
+        "view": "app_result",
+        "label": "O TESTE"
+      },
+      {
+        "src": [
+          70.08,
+          73.6
+        ],
+        "slide": 6,
+        "label": "O PROBLEMA"
+      },
+      {
+        "src": [
+          244.8,
+          248.75
+        ],
+        "slide": 6,
+        "label": "O PROBLEMA"
+      },
+      {
+        "src": [
+          251.1,
+          254.66
+        ],
+        "slide": 1,
+        "label": "O PROBLEMA"
+      },
+      {
+        "src": [
+          1690.62,
+          1695.2
+        ],
+        "slide": 7,
+        "label": "O TRUQUE"
+      },
+      {
+        "src": [
+          1696.14,
+          1699.2
+        ],
+        "slide": 7,
+        "label": "O TRUQUE"
+      },
+      {
+        "src": [
+          606.35,
+          611.5
+        ],
+        "slide": 3,
+        "label": "BUSCA SEMÂNTICA"
+      },
+      {
+        "src": [
+          1765.82,
+          1768.98
+        ],
+        "slide": 9,
+        "label": "PERFORMANCE"
+      },
+      {
+        "src": [
+          1770.6,
+          1773.72
+        ],
+        "slide": 9,
+        "label": "PERFORMANCE"
+      },
+      {
+        "src": [
+          2047.12,
+          2051.66
+        ],
+        "slide": 15,
+        "label": "RESUMO"
+      },
+      {
+        "src": [
+          2053.46,
+          2057.62
+        ],
+        "slide": 15,
+        "label": "RESUMO"
+      },
+      {
+        "src": [
+          2073.4,
+          2075.98
+        ],
+        "slide": 15,
+        "label": "RESUMO"
+      }
+    ],
+    "instagram": {
+      "title": "RAG no SQL Server 2022 SEM o tipo VECTOR 🤯",
+      "caption": "Dá pra fazer busca semântica e RAG no SQL Server 2022 — sem o tipo VECTOR do 2025? Dá sim. 👇\n\nO LIKE procura letras. A busca semântica procura SIGNIFICADO: digitei “coragem para enfrentar o pânico” e ela achou Roosevelt, mesmo sem nenhuma palavra em comum. 🤯\n\nO truque no 2022:\n✅ Embeddings de 384 números guardados em VARBINARY (11× menor que JSON)\n✅ A similaridade (cosseno) calculada na aplicação, em Python\n⚡ 0,014 ms na memória × 250 ms no T-SQL\n\nNo 2022 o banco guarda e a aplicação pensa. No 2025 o banco guarda e pensa.\n\n💬 Comenta aí: você faria no 2022 ou migraria pro 2025?\n🔖 Salva pra consultar depois e manda pra aquele amigo que trabalha com dados.\n👉 Segue o perfil pra mais aulas de dados e IA na prática.\n▶️ Aula completa (21 min, com o código) no YouTube — link na bio.",
+      "hashtags": [
+        "#sqlserver",
+        "#rag",
+        "#inteligenciaartificial",
+        "#engenhariadedados",
+        "#bancodedados",
+        "#python",
+        "#programacao",
+        "#dados",
+        "#dataengineering",
+        "#ia"
+      ]
+    },
+    "cover": {
+      "lines": [
+        "RAG NO",
+        "SQL SERVER",
+        "2022"
+      ],
+      "pill": "SEM VECTOR!",
+      "slide": 1,
+      "art_crop": [
+        760,
+        0,
+        1376,
+        736
+      ]
+    }
+  }
+}

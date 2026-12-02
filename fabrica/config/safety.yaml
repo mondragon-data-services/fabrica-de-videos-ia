@@ -1,0 +1,35 @@
+# ---------------------------------------------------------------------------
+# Deterministic first-layer content safety terms (kids content).
+# Matching is case/accent-insensitive on word boundaries.
+# `block` -> critical failure (BLOCKED). `review` -> warning, lowers score.
+# The second layer is the provider moderation endpoint + LLM safety review.
+# ---------------------------------------------------------------------------
+
+version: "1.0.0"
+
+categories:
+  violence:
+    block: [kill, killed, murder, blood, bloody, gun, guns, knife, stab, shoot, shot dead, weapon, sword fight,
+            matar, matou, assassinar, sangue, sangrento, arma, armas, faca, facada, esfaquear, atirar, tiro, espada,
+            morte violenta, sangre, cuchillo, pistola, asesinar]
+    review: [fight, punch, hit, attack, briga, brigar, soco, bater, atacar, ataque, pelea, golpe]
+  horror:
+    block: [demon, zombie, corpse, gore, possessed, severed, demônio, demonio, zumbi, cadáver, cadaver, possuído, decapitar]
+    review: [monster, ghost, witch, scary, terror, nightmare, monstro, fantasma, bruxa, assustador, pesadelo, horror, monstruo]
+  sexual:
+    block: [sex, sexy, naked, nude, kiss on the lips, sexo, sexual, pelado, pelada, nu, nua, desnudo, beijo na boca]
+  profanity:
+    block: [damn, hell, shit, fuck, bitch, idiot, stupid, merda, porra, caralho, droga de, idiota, estúpido, estupido, imbécil, imbecil, mierda]
+  discrimination:
+    block: [retard, retardado, ugly fat, gordo feio, aleijado]
+  dangerous_instructions:
+    block: [play with matches, play with fire, drink bleach, take medicine alone, run away from home,
+            brincar com fogo, brincar com fósforos, fósforo, tomar remédio sozinho, fugir de casa, pular da janela,
+            jugar con fuego]
+    review: [climb the roof, stranger, strangers, subir no telhado, estranho, estranhos, desconhecido, desconocido]
+  medicalization:
+    review: [medicine, pill, pills, remédio, remédios, pílula, comprimido, hospital, doença, doente, vacina, medicina]
+  politics:
+    review: [president, election, government, presidente, eleição, eleições, governo, partido político, político]
+  death_loss:
+    review: [died, dead, death, funeral, morreu, morto, morta, morte, luto, murió, muerte]

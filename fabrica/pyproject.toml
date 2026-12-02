@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kids-story-video-factory"
+version = "1.0.0"
+description = "Automated pipeline that turns a spreadsheet row into a safe, original, narrated kids story video ready for YouTube."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "Proprietary" }
+dependencies = [
+    "openai>=1.60",
+    "requests>=2.32",
+    "azure-storage-blob>=12.19",
+    "azure-identity>=1.19",
+    "openpyxl>=3.1",
+    "pydantic>=2.9",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+    "pillow>=11.0",
+    "jsonschema>=4.23",
+    "google-api-python-client>=2.150",
+    "google-auth-oauthlib>=1.2",
+    "google-auth-httplib2>=0.2",
+    "yt-dlp[default]>=2026.10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "playwright>=1.47", "ruff>=0.8"]
+dashboard = ["django>=5.1"]
+app = ["streamlit>=1.40", "pandas>=2.2"]
+keyvault = ["azure-keyvault-secrets>=4.9"]  # opcional: chaves no Azure Key Vault (infra/keyvault/)
+
+[project.scripts]
+kids-story-factory = "kids_story_factory.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"kids_story_factory" = ["py.typed", "video/vendor/*.js"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+    "ffmpeg: tests that need a local ffmpeg/ffprobe binary",
+    "paid: tests that call real paid APIs (never run by default)",
+    "slow: whole-app tests (Streamlit AppTest); run with `pytest -m slow`, skipped by the fast CI job",
+]
+addopts = "-m 'not paid'"
+
+[tool.ruff]
+extend = "../ruff.toml"   # regras e tamanho de linha: um lugar só, na raiz do repositório
+extend-exclude = ["dashboard/ksf_dashboard/migrations"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["E402"]
+"src/kids_story_factory/**/__init__.py" = ["F401"]  # re-exportações

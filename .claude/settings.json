@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/secrets/**)",
+      "Read(**/*.token.json)",
+      "Read(**/client_secret*.json)",
+      "Edit(**/.env)",
+      "Edit(**/secrets/**)",
+      "Write(**/.env)",
+      "Write(**/secrets/**)"
+    ]
+  }
+}

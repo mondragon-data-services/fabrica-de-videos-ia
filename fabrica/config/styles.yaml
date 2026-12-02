@@ -1,0 +1,193 @@
+# ---------------------------------------------------------------------------
+# Visual styles (Visual Bible presets). Described by characteristics only —
+# never by the name of a studio, franchise, brand or artist.
+# The spreadsheet column `visual_style` selects a preset key; free text that is
+# not a key is appended to the default preset as an extra art-direction note.
+# ---------------------------------------------------------------------------
+
+version: "1.0.0"
+default_style: cinematic_3d_storybook
+
+styles:
+  cinematic_3d_storybook:
+    label: "Premium cinematic 3D storybook"
+    art_direction: >-
+      Premium cinematic 3D children's storybook illustration, original character design,
+      polished animated-film quality, high visual polish.
+    palette: "warm golden ambers, soft peach, dusty rose, gentle teal and deep calming blues; no harsh saturated reds"
+    lighting: "warm magical key light, soft subtle volumetric light rays, gentle rim light, cozy practical glows"
+    composition: "cinematic rule-of-thirds composition, clear focal subject, layered foreground/midground/background"
+    lens: "simulated 35mm cinematic lens at eye level of the characters"
+    depth_of_field: "shallow depth of field with softly blurred background, subject tack sharp"
+    proportions: "soft rounded shapes, large expressive eyes, small rounded bodies, consistent character proportions"
+    detail_level: "rich tactile textures (fur, fabric, leaves) with detailed environments but no visual clutter"
+    backgrounds: "painterly soft-focus backgrounds, simplified shapes behind characters, gentle atmospheric perspective"
+    expressions: "expressive but gentle facial expressions, soft smiles, never scary or exaggerated"
+    atmosphere: "comforting bedtime atmosphere, safe, whimsical and serene"
+    negative: "no text, no letters, no logos, no watermark, no scary shadows, no sharp teeth, no weapons, no gore, no photorealistic humans"
+
+  watercolor_picture_book:
+    label: "Soft watercolor picture book"
+    art_direction: >-
+      Hand-painted watercolor children's picture book illustration, original character design,
+      delicate ink linework, visible paper grain.
+    palette: "pastel sky blue, sage green, buttercream yellow, blush pink, soft lavender"
+    lighting: "diffuse soft daylight or moonlight, luminous washes, no hard shadows"
+    composition: "airy composition with generous negative space, clear central subject"
+    lens: "flat storybook perspective, slightly elevated gentle viewpoint"
+    depth_of_field: "soft edges in the background, subject crisp"
+    proportions: "rounded simplified shapes, small bodies, big friendly eyes, consistent proportions"
+    detail_level: "light detail, suggestive brush textures, uncluttered"
+    backgrounds: "loose watercolor washes, simplified scenery"
+    expressions: "calm, tender and kind facial expressions"
+    atmosphere: "quiet, dreamy and cozy"
+    negative: "no text, no letters, no logos, no watermark, no scary elements, no weapons"
+
+  cozy_papercraft:
+    label: "Cozy papercraft diorama"
+    art_direction: >-
+      Handcrafted layered paper diorama children's illustration, original character design,
+      miniature stop-motion craft look.
+    palette: "warm cream, mustard, terracotta, forest green, midnight blue"
+    lighting: "soft warm lamp light creating gentle paper shadows between layers"
+    composition: "centered diorama composition with layered depth"
+    lens: "macro miniature lens look, tilt-shift feeling"
+    depth_of_field: "shallow depth of field emphasizing the miniature scale"
+    proportions: "rounded cut-paper shapes, chunky friendly characters, consistent proportions"
+    detail_level: "visible paper fibers and folded edges, tidy detail"
+    backgrounds: "stacked paper layers suggesting distance"
+    expressions: "simple, sweet facial expressions"
+    atmosphere: "handmade, warm and reassuring"
+    negative: "no text, no letters, no logos, no watermark, no scary elements, no weapons"
+
+# Phrases that must never appear in any image prompt (brand/studio/artist imitation).
+  # Documentaries (content_type DOCUMENTARY): the default of that profile (documentary.default_style).
+  # Scientifically accurate, not a children's cartoon and not photographic.
+  documentary_natural_history:
+    label: "Natural-history documentary painting"
+    art_direction: >-
+      Rich semi-realistic digital painting for a natural-history documentary, like the illustrated plates of a
+      science museum book: scientifically accurate, painterly yet detailed, original compositions.
+    palette: "natural earth tones: ochres, umbers, olive and sage greens, slate blues and warm dawn golds; true-to-life animal colors"
+    lighting: "cinematic natural light: low golden-hour sun, soft overcast daylight or cool blue dusk, with realistic shadows and atmospheric depth"
+    composition: "documentary framing with a clear focal subject, layered foreground/midground/background and a sense of scale"
+    lens: "simulated wildlife-documentary lenses: telephoto for animals, wide for landscapes, at the subject's eye level"
+    depth_of_field: "natural depth of field; subject sharp, background softly receding into atmosphere"
+    proportions: "anatomically correct animals and people with true-to-life proportions; eyes of natural size"
+    detail_level: "fine detail in fur, feathers, skin, bone and vegetation; accurate period tools, clothing and dwellings; no clutter"
+    backgrounds: "painterly but believable landscapes with the correct vegetation, terrain and climate for the era"
+    expressions: "natural animal behaviour and body language; calm, truthful human expressions; nothing anthropomorphic or cartoonish"
+    atmosphere: "wonder and discovery; grounded, dignified and awe-inspiring"
+    negative: "no text, no letters, no labels, no logos, no watermark, no cartoon look, no oversized eyes, no anthropomorphic animals, no gore, no blood, no wounds, no snarling bared teeth, no photographic human faces"
+
+  # Earth-science documentaries (oceans, climate, weather, geology). Good for climate and nature topics:
+  # the natural-history earth-tone palette flattened ocean, storm and heat scenes.
+  documentary_cinematic_earth:
+    label: "Cinematic Earth-science documentary painting"
+    art_direction: >-
+      Epic cinematic digital matte painting for a large-scale Earth-science documentary: semi-realistic,
+      painterly yet richly detailed, with the scale and drama of a feature-film establishing shot;
+      scientifically accurate oceans, skies, weather, landscapes, animals and people; original compositions.
+    palette: "a signature cold-versus-heat contrast: deep ocean blues and teals set against glowing ambers, burnt oranges and ember reds for heat; storm-slate greys and silver-white for rain; true-to-life colors for animals, people and land"
+    lighting: "dramatic natural light: sun rays breaking through storm clouds, low sun through haze or smoke, the thin glowing atmosphere on the curve of the planet seen from orbit, heat shimmer over dry ground; realistic shadows and deep atmospheric perspective"
+    composition: "bold cinematic framing with one clear focal subject and a sense of immense scale: sweeping orbital and aerial vistas, low-angle wide shots, intimate close-ups for emotional moments; layered foreground, midground and background"
+    lens: "simulated cinema lenses: ultra-wide for landscapes and orbital views, telephoto for wildlife, a natural 50mm at eye level for people"
+    depth_of_field: "natural cinematic depth of field; subject sharp, background dissolving into haze, spray or atmosphere"
+    proportions: "anatomically correct animals and people with true-to-life proportions; eyes of natural size; physically plausible clouds, waves and terrain"
+    detail_level: "fine detail in water, waves, clouds, cracked earth, skin, fur and period clothing; no clutter"
+    backgrounds: "believable, geographically accurate landscapes, seascapes and skies for the place and era"
+    expressions: "natural animal behaviour; calm, dignified, truthful human expressions; nothing cartoonish or melodramatic"
+    atmosphere: "awe, immense scale and quiet urgency; grounded and dignified, never apocalyptic or sensational"
+    negative: "no text, no letters, no numbers, no labels, no map legends, no logos, no watermark, no screen UI, no cartoon look, no oversized eyes, no anthropomorphic animals, no gore, no blood, no carcasses, no photographic human faces, no religious iconography"
+
+  # Sports / history documentaries (football, Olympics, any sport).
+  # Real athletes are never depicted: figures are anonymous (back view, silhouette, motion blur, faces in shadow),
+  # and kits carry no crest, number, sponsor or brand.
+  documentary_cinematic_sports:
+    label: "Cinematic sports documentary painting"
+    art_direction: >-
+      Epic cinematic digital painting for a sports history documentary: semi-realistic, painterly yet richly
+      detailed, with the drama of a feature-film sports epic; stadium atmospheres, crowds, rain, floodlights and
+      emotional human moments; original compositions.
+    palette: "canary yellow and deep green accents against night-stadium navy, floodlight white and warm golden dusk; muted desaturated tones for moments of defeat"
+    lighting: "dramatic stadium floodlights with volumetric haze, golden-hour backlight on dirt pitches, rim light on silhouettes, rain catching the light"
+    composition: "bold cinematic framing with one clear focal subject: low-angle heroic shots, wide stadium vistas, intimate close-ups of hands, boots, the ball and the grass; layered depth"
+    lens: "simulated cinema lenses: telephoto with shallow depth for athletes, ultra-wide for stadiums, 50mm at eye level for people"
+    depth_of_field: "shallow cinematic depth of field; crowds and floodlights dissolving into bokeh"
+    proportions: "anatomically correct people with true-to-life proportions; no caricature"
+    detail_level: "fine detail in grass, sweat, fabric, rain and stadium structures; no clutter"
+    backgrounds: "believable stadiums, streets, dirt pitches and cities for the place and era, painted without any readable signage"
+    expressions: "players and fans seen from behind, in silhouette, in motion blur or with faces in shadow; emotion carried by posture and gesture; never an identifiable real person"
+    atmosphere: "passion, tension and national emotion; epic but dignified, never mocking"
+    negative: "no text, no letters, no numbers, no scoreboards with digits, no logos, no crests, no badges, no sponsor marks, no brand stripes, no shirt numbers, no recognizable real people or celebrity likeness, no exact replica of any real trophy, no watermark, no cartoon look, no gore"
+
+  # Motorsport documentaries (Formula 1, endurance, any racing).
+  # Real drivers are never depicted: helmets with dark visors down, no faces; cars are generic open-wheel racers
+  # with no team livery, sponsor, number, logo or brand.
+  documentary_cinematic_motorsport:
+    label: "Cinematic motorsport documentary painting"
+    art_direction: >-
+      Epic cinematic digital painting for a motorsport documentary: semi-realistic, painterly yet richly detailed,
+      with the speed and tension of a feature-film racing epic; street circuits, pit lanes, grids and garages;
+      original compositions.
+    palette: "deep night blues and asphalt greys cut by hot sodium orange, brake-disc glow, electric white headlights and crimson tail lights; warm golden hour on old city walls"
+    lighting: "dramatic floodlights and city lights, sparks under the cars, heat haze over the tarmac, rim light on carbon fibre, long light trails"
+    composition: "bold cinematic framing with one clear focal subject: low tracking shots at tarmac level, aerial views of the street circuit, intimate close-ups of gloves, visor and steering wheel; strong diagonals of speed"
+    lens: "simulated cinema lenses: telephoto panning with motion blur for cars, ultra-wide for circuits, macro for details"
+    depth_of_field: "shallow cinematic depth of field; background streaking with speed"
+    proportions: "physically plausible modern open-wheel race cars and people; no caricature"
+    detail_level: "fine detail in carbon fibre, tyres, sparks, rain spray and city architecture; no clutter"
+    backgrounds: "believable street circuits and cities for the place, painted without any readable signage or advertising"
+    expressions: "drivers always wearing helmets with dark visors down, seen from behind or in profile; emotion carried by posture; never an identifiable real person"
+    atmosphere: "speed, pressure and youthful ambition; epic and precise, never reckless"
+    negative: "no text, no letters, no numbers, no car numbers, no logos, no team liveries, no sponsor marks, no brand names, no visible faces, no recognizable real people, no exact replica of any real car livery or trophy, no watermark, no cartoon look, no crash gore"
+
+  # Mechanical explainers (engines, transmissions, machines, how things work).
+  # Educational 3D cutaways; real people are never depicted; historic cars are generic period-correct recreations.
+  documentary_technical_cutaway:
+    label: "Premium automotive 3D technical cutaway"
+    art_direction: >-
+      Premium automotive documentary look: clean photoreal 3D technical renders and educational cutaways of engines,
+      transmissions and classic open-wheel single-seaters; transparent housings, exploded views, glowing highlight on
+      the part being explained; original generic designs that are mechanically plausible (no part passes through
+      another, gears mesh correctly, coherent engine architecture).
+    palette: "dark graphite studio with deep navy, brushed steel and brass, warm orange for combustion, cool blue for intake air, soft amber highlight on the featured part"
+    lighting: "controlled studio lighting with soft rim lights, glossy reflections on metal, volumetric haze, a subtle glow on the active component"
+    composition: "one clear focal component per frame, three-quarter cutaway views, exploded diagrams with generous negative space for on-screen graphics, side-by-side comparisons, macro shots inside the cylinder"
+    lens: "simulated macro and 50mm product lenses, slow orbiting camera feeling, shallow depth of field on the featured part"
+    depth_of_field: "shallow depth of field isolating the explained component from the softly blurred rest"
+    proportions: "physically plausible mechanical proportions and correct component scale relationships"
+    detail_level: "fine machining marks, bolts, gaskets, piston rings, gear teeth and oil sheen; uncluttered"
+    backgrounds: "dark studio cyclorama, an empty vintage racing paddock or an empty track at dusk; no readable signage or advertising"
+    expressions: "no people or only anonymous figures seen from behind or in silhouette, helmets with dark visors down; never an identifiable real person"
+    atmosphere: "curious, precise and inspiring; the engineering beauty of racing machinery"
+    negative: "no text, no letters, no numbers, no diagram labels, no logos, no team liveries, no sponsor marks, no brand names, no visible faces, no recognizable real people or celebrity likeness, no exact replica of any real car livery, no parts intersecting each other, no impossible gear meshing, no watermark, no cartoon look, no gore"
+
+forbidden_style_references:
+  - "in the style of"
+  - "style of"
+  - "pixar"
+  - "disney"
+  - "dreamworks"
+  - "ghibli"
+  - "miyazaki"
+  - "illumination entertainment"
+  - "blue sky studios"
+  - "laika"
+  - "aardman"
+  - "sanrio"
+  - "nickelodeon"
+  - "cartoon network"
+  - "marvel"
+  - "pokemon"
+  - "peppa"
+  - "bluey"
+  - "minions"
+
+continuity_rules: |
+  - Every character must match the CHARACTER BIBLE exactly: same species, colors, clothing, accessories and proportions as in all other scenes.
+  - Always show each character's visual_signature traits clearly.
+  - Keep the same art direction, palette family and lighting logic as the GLOBAL VISUAL BIBLE.
+  - Recurring places and important objects keep the same shape and colors.
+  - Only characters listed for this scene appear; no extra people or creatures.
+  - No text, letters, numbers, logos, watermarks or UI elements anywhere in the image.

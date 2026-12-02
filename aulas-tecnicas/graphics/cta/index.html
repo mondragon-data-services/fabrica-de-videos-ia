@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Kicker","default":"CURTINDO A AULA?"},
+  {"id":"text","type":"string","label":"Texto","default":"Deixa o like e se inscreve no canal — ajuda muito a gente a trazer mais aulas como esta!"}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>opening call to action</title>
+    <script src="assets/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/brand.css" />
+    <style>
+      body { margin: 0; background: transparent; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+      #cta-scene { position: absolute; inset: 0; }
+      #card { position: absolute; left: 70px; top: 760px; width: 1060px; height: 220px; border-radius: 22px;
+              background: rgba(18, 24, 38, 0.94); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45); }
+      #icon { position: absolute; left: 104px; top: 790px; width: 76px; height: 65px; }
+      #icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
+      #kicker { position: absolute; left: 204px; top: 790px; width: 880px; font-family: "Brand Sans"; font-weight: 700;
+                font-size: 26px; letter-spacing: 6px; color: var(--brand-destaque); }
+      #text { position: absolute; left: 204px; top: 830px; width: 880px; font-family: "Brand Sans"; font-weight: 600;
+              font-size: 30px; line-height: 1.3; color: #ffffff; }
+      .btn { position: absolute; top: 912px; height: 50px; border-radius: 25px; display: flex; align-items: center;
+             justify-content: center; font-family: "Brand Title"; font-size: 30px; color: #ffffff; }
+      .btn svg { width: 26px; height: 26px; margin-right: 10px; }
+      #sub { left: 204px; width: 250px; background: var(--brand-botao-inscrever); }
+      #like { left: 474px; width: 190px; background: rgba(255, 255, 255, 0.14); }
+      #cursor { position: absolute; left: 560px; top: 950px; width: 40px; height: 40px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="cta" data-start="0" data-width="1920" data-height="1080" data-duration="7">
+      <div id="cta-scene" class="clip" data-start="0" data-duration="7">
+        <div id="card"></div>
+        <div id="icon"><img src="assets/icon_gold.png" alt="" /></div>
+        <div id="kicker" data-var-text="kicker">CURTINDO A AULA?</div>
+        <div id="text" data-var-text="text">Deixa o like e se inscreve no canal — ajuda muito a gente a trazer mais aulas como esta!</div>
+        <div id="sub" class="btn">
+          <svg id="bell" viewBox="0 0 24 24"><path fill="#fff" d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg>
+          <span>INSCREVER-SE</span>
+        </div>
+        <div id="like" class="btn">
+          <svg viewBox="0 0 24 24"><path fill="#fff" d="M2 21h4V9H2v12zm20-11a2 2 0 0 0-2-2h-6.31l.95-4.57.03-.32a1.5 1.5 0 0 0-.44-1.06L13.17 1 6.59 7.59A2 2 0 0 0 6 9v10a2 2 0 0 0 2 2h9a2 2 0 0 0 1.84-1.22l3.02-7.05A2 2 0 0 0 22 12v-2z"/></svg>
+          <span>CURTIR</span>
+        </div>
+        <svg id="cursor" viewBox="0 0 24 24"><path fill="#fff" stroke="#111" stroke-width="1.2" d="M4 2l16 9.5-7 1.6 4.2 7.4-2.8 1.5-4.1-7.5L4 19z"/></svg>
+      </div>
+    </div>
+    <script src="assets/brand.js"></script>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#card", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0)
+        .fromTo("#icon", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 0.2)
+        .fromTo("#kicker", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" }, 0.3)
+        .fromTo("#text", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }, 0.45)
+        .fromTo("#sub", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, 0.8)
+        .fromTo("#like", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, 0.95)
+        .fromTo("#cursor", { opacity: 0, x: 120, y: 60 }, { opacity: 1, x: -240, y: -10, duration: 0.9, ease: "power2.inOut" }, 1.5)
+        .to("#sub", { scale: 0.93, duration: 0.1, yoyo: true, repeat: 1 }, 2.45)
+        .to("#sub", { backgroundColor: "#3a4157", duration: 0.3 }, 2.55)
+        .fromTo("#bell", { rotation: 0 }, { rotation: 18, duration: 0.12, yoyo: true, repeat: 5, ease: "sine.inOut" }, 2.6)
+        .to("#cursor", { x: 10, y: -10, duration: 0.6, ease: "power2.inOut" }, 3.1)
+        .to("#like", { scale: 0.93, duration: 0.1, yoyo: true, repeat: 1 }, 3.75)
+        .to("#like", { backgroundColor: ((window.BRAND && window.BRAND.cores.botao_curtir) || "#2d7ff9"), duration: 0.25 }, 3.85)
+        .to("#cursor", { opacity: 0, x: 120, y: 40, duration: 0.5, ease: "power2.in" }, 4.4)
+        .to(["#card", "#icon", "#kicker", "#text", "#sub", "#like"], { opacity: 0, y: 20, duration: 0.45, ease: "power2.in" }, 6.4);
+      window.__timelines["cta"] = tl;
+    </script>
+  </body>
+</html>

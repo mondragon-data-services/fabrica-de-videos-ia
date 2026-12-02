@@ -1,0 +1,36 @@
+# ---------------------------------------------------------------------------
+# Deterministic first-layer content safety terms for DOCUMENTARIES
+# (general audience, NOT made for kids). Same format as safety.yaml.
+# Matching is case/accent-insensitive on word boundaries.
+# `block` -> critical failure (BLOCKED). `review` -> warning, each hit lowers the score by 0.05.
+#
+# Science vocabulary is deliberately NOT listed: predation, death, blood ("sangue quente"),
+# extinction, fossils, carcasses, reproduction ("seleção sexual"), "a olho nu", "Hell Creek",
+# "rato-toupeira-pelado". The kids list (safety.yaml) would block all of those.
+# Nuance is left to the second layer: provider moderation + the documentary_safety_review prompt.
+# ---------------------------------------------------------------------------
+
+version: "1.0.0"
+
+categories:
+  # Blocks only gratuitous gore. Historical facts (a massacre, an execution, torture) are legitimate in a
+  # history documentary, so they only lower the score; a GRAPHIC description is caught by the second layer.
+  graphic_violence:
+    block: [gore, gory, disembowel, disemboweled, estripar, estripado, sangue jorrando]
+    review: [dismember, dismembered, decapitate, decapitated, mutilate, mutilated, torture, tortured,
+             esquartejar, esquartejado, decapitar, decapitado, mutilar, mutilado, torturar, tortura,
+             massacre, carnage, bloodbath, carnificina, chacina, massacrar, banho de sangue, rios de sangue]
+  sexual:
+    block: [porn, porno, pornography, pornografia, sexually explicit, sexo explícito, erotic, erótico, erótica]
+    review: [sexy, nudity, nudez, seminu, seminua]
+  profanity:
+    block: [shit, fuck, fucking, bitch, merda, porra, caralho, puta, cacete, mierda, joder]
+    review: [idiot, stupid, idiota, estúpido, estupido, imbecil, imbécil]
+  hate:
+    block: [retard, retardado, aleijado, raça inferior, raças inferiores, inferior race, sub-humano, subhuman]
+  dangerous_instructions:
+    block: [how to make a bomb, como fazer uma bomba, como fabricar uma bomba, drink bleach, beber água sanitária,
+            beber agua sanitaria, tomar água sanitária]
+  pseudoscience:
+    review: [cura do câncer, cura para o câncer, cure for cancer, cura garantida, vacinas causam, vaccines cause,
+             terra plana, flat earth]

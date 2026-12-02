@@ -1,0 +1,28 @@
+# Verificações antes de cada commit. Instalar uma vez:  pip install pre-commit && pre-commit install
+# Rodar em tudo:  pre-commit run --all-files
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.1          # a mesma do fabrica/requirements.lock
+    hooks:
+      - id: ruff
+        # só o código mantido; os scripts compactos de cada clipe ficam de fora de propósito
+        files: ^(fabrica/(src|tests)/|clipes/_comum/)
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: detect-private-key          # chave privada colada num arquivo
+      - id: check-added-large-files     # vídeo e imagem grande não entram no Git
+        args: ["--maxkb=2000"]
+      - id: check-merge-conflict
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.24.2
+    hooks:
+      - id: gitleaks                    # chaves de API e tokens dentro de qualquer arquivo
+  - repo: local
+    hooks:
+      - id: sem-credencial-em-texto
+        name: bloqueia arquivos de credencial (api-keys, client_secret, .env, token)
+        entry: "Arquivo de credencial não pode ser commitado (guarde no .env)."
+        language: fail
+        files: (^|/)(api-keys.*\.txt|\.env(\..*)?|.*client_secret.*|.*token.*\.json)$
+        exclude: (^|/)\.env\.example$

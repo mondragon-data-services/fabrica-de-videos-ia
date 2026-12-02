@@ -1,0 +1,74 @@
+name: CI
+
+# Rápido a cada push e pull request; completo (sobe o app inteiro, ~8 min) na main, à mão ou toda segunda.
+# Nenhum teste gasta dinheiro: os provedores pagos são substituídos por versões falsas (mocks).
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 9 * * 1"   # segunda, 09:00 UTC: pega quebra causada por mudança de dependência ou do ffmpeg
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.14"      # a mesma do fabrica/requirements.lock
+  KSF_USE_MOCKS: "true"
+
+jobs:
+  rapido:
+    name: Lint + testes rápidos
+    runs-on: windows-latest   # o projeto roda em Windows (caminhos, .bat, ffmpeg)
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: fabrica/requirements.lock
+      - name: ffmpeg
+        run: choco install ffmpeg -y --no-progress
+      - name: Dependências (versões travadas)
+        run: |
+          python -m pip install -r fabrica/requirements.lock
+          python -m pip install -r fabrica/requirements-dev.txt
+          python -m pip install -e fabrica --no-deps
+      - name: Lint (ruff)
+        run: python -m ruff check fabrica/src fabrica/tests clipes/_comum
+      - name: Testes rápidos da fábrica
+        working-directory: fabrica
+        run: python -m pytest -m "not slow and not paid" -q
+      - name: Testes do toolkit de aulas técnicas
+        run: python -m pytest aulas-tecnicas/tests -q
+      - name: Testes do código comum dos clipes
+        run: python -m pytest clipes/_comum -q
+
+  completo:
+    name: Testes completos (integração)
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
+    needs: rapido
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: fabrica/requirements.lock
+      - name: ffmpeg
+        run: choco install ffmpeg -y --no-progress
+      - name: Dependências (versões travadas)
+        run: |
+          python -m pip install -r fabrica/requirements.lock
+          python -m pip install -r fabrica/requirements-dev.txt
+          python -m pip install -e fabrica --no-deps
+      - name: Testes lentos (app inteiro e pipeline de ponta a ponta)
+        working-directory: fabrica
+        run: python -m pytest -m "slow and not paid" -q --durations=10

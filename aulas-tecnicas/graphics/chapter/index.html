@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR" data-composition-variables='[
+  {"id":"num","type":"string","label":"Número","default":"01"},
+  {"id":"kicker","type":"string","label":"Kicker","default":"CAPÍTULO 1 DE 5"},
+  {"id":"title","type":"string","label":"Título","default":"O problema"},
+  {"id":"subtitle","type":"string","label":"Subtítulo","default":"Do que este capítulo trata, em uma frase"}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>chapter card</title>
+    <script src="assets/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/brand.css" />
+    <style>
+      body { margin: 0; background: var(--brand-painel); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden;
+              background: linear-gradient(115deg, var(--brand-fundo-escuro) 0%, var(--brand-fundo) 55%, #243150 100%); }
+      #chapter-scene { position: absolute; inset: 0; }
+      #num { position: absolute; left: 150px; top: 250px; width: 520px; height: 560px; font-family: "Brand Num";
+             font-size: 520px; line-height: 560px; color: rgba(217, 174, 85, 0.10); -webkit-text-stroke: 4px var(--brand-destaque-escuro);
+             text-align: left; }
+      #numfill { position: absolute; left: 150px; top: 250px; width: 520px; height: 560px; font-family: "Brand Num";
+                 font-size: 520px; line-height: 560px; color: var(--brand-destaque-escuro); text-align: left; }
+      #text { position: absolute; left: 760px; top: 330px; width: 1040px; }
+      #kicker { font-family: "Brand Sans"; font-weight: 700; font-size: 30px; letter-spacing: 10px; color: var(--brand-destaque); }
+      #title { font-family: "Brand Title"; font-size: 150px; line-height: 1.0; color: #ffffff; text-transform: uppercase;
+               margin-top: 14px; }
+      #subtitle { font-family: "Brand Sans"; font-size: 40px; line-height: 1.3; color: var(--brand-texto-secundario); margin-top: 24px; width: 980px; }
+      #icon { position: absolute; right: 90px; bottom: 70px; width: 96px; height: 82px; opacity: 0.8; }
+      #icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
+      #wipe { position: absolute; inset: 0; background: #0b0f18; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="chapter" data-start="0" data-width="1920" data-height="1080" data-duration="3.6">
+      <div id="chapter-scene" class="clip" data-start="0" data-duration="3.6">
+        <div id="num" data-var-text="num">01</div>
+        <div id="numfill" data-var-text="num">01</div>
+        <div id="text">
+          <div id="kicker" data-var-text="kicker">CAPÍTULO 1 DE 5</div>
+          <div id="title" data-var-text="title">O problema</div>
+          <div id="subtitle" data-var-text="subtitle">Do que este capítulo trata, em uma frase</div>
+        </div>
+        <div id="icon"><img src="assets/icon_gold.png" alt="" /></div>
+        <div id="wipe"></div>
+      </div>
+    </div>
+    <script src="assets/brand.js"></script>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#wipe", { opacity: 1 }, { opacity: 0, duration: 0.35, ease: "power1.out" }, 0)
+        .fromTo("#num", { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.7, ease: "power3.out" }, 0.1)
+        .fromTo("#numfill", { opacity: 0, clipPath: "inset(100% 0% 0% 0%)" },
+                { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "power3.inOut" }, 0.45)
+        .fromTo("#kicker", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.45, ease: "power2.out" }, 0.3)
+        .fromTo("#title", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.42)
+        .fromTo("#subtitle", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.7)
+        .fromTo("#icon", { opacity: 0 }, { opacity: 0.8, duration: 0.5 }, 0.9)
+        .to("#wipe", { opacity: 1, duration: 0.35, ease: "power1.in" }, 3.25);
+      window.__timelines["chapter"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+# O que a fábrica e o app da operadora precisam para rodar (faixas mínimas; as versões exatas testadas estão em requirements.lock).
+# Para desenvolver (testes, lint): requirements-dev.txt. Dashboard Django, opcional: pip install -e ".[dashboard]".
+openai>=1.60
+requests>=2.32
+azure-storage-blob>=12.19
+azure-identity>=1.19
+openpyxl>=3.1
+pydantic>=2.9
+pyyaml>=6.0
+python-dotenv>=1.0
+pillow>=11.0
+jsonschema>=4.23
+google-api-python-client>=2.150
+google-auth-oauthlib>=1.2
+google-auth-httplib2>=0.2
+streamlit>=1.40
+pandas>=2.2
+yt-dlp[default]>=2026.10  # baixar vídeos do YouTube; o YouTube muda sempre: mantenha em dia (docs/baixar-do-youtube.md)

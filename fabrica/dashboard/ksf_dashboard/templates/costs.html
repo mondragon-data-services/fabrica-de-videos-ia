@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Costs</h2>
+<p>Total estimated spend: <strong>${{ total }}</strong> · limits: ${{ budget.max_story_cost_usd }} per story, ${{ budget.max_batch_cost_usd }} per batch</p>
+<div class="card"><h3>By provider / model</h3>
+<table><tr><th>Provider</th><th>Model</th><th>Calls</th><th>Cached</th><th>Units</th><th>USD</th></tr>
+{% for r in summary %}<tr><td>{{ r.provider }}</td><td>{{ r.model }}</td><td>{{ r.calls }}</td><td>{{ r.cached_calls }}</td><td>{{ r.units|floatformat:0 }}</td><td>{{ r.cost_usd|floatformat:4 }}</td></tr>{% endfor %}
+</table></div>
+<div class="card"><h3>By story</h3>
+<table><tr><th>Story</th><th>Status</th><th>USD</th></tr>
+{% for r in per_story %}<tr><td><a href="/story/{{ r.story_id }}/">{{ r.story_id }}</a></td><td><span class="pill {{ r.status }}">{{ r.status }}</span></td><td>{{ r.estimated_cost|floatformat:4 }}</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

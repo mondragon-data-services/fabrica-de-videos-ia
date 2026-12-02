@@ -1,0 +1,75 @@
+{
+  "assets": [
+    {
+      "id": "sparkle",
+      "file": "sparkle.mp3",
+      "source": "procedural:kids_story_factory/audio/procedural.py",
+      "license": "Original work synthesized by kids_story_factory (FFmpeg); no third-party rights",
+      "commercial_use": true,
+      "attribution_required": false,
+      "attribution_text": "",
+      "moods": [
+        "magic",
+        "twinkle"
+      ],
+      "added_at": "2026-09-15T02:25:10Z"
+    },
+    {
+      "id": "wind",
+      "file": "wind.mp3",
+      "source": "procedural:kids_story_factory/audio/procedural.py",
+      "license": "Original work synthesized by kids_story_factory (FFmpeg); no third-party rights",
+      "commercial_use": true,
+      "attribution_required": false,
+      "attribution_text": "",
+      "moods": [
+        "wind",
+        "breeze"
+      ],
+      "added_at": "2026-09-15T02:25:10Z"
+    },
+    {
+      "id": "rain",
+      "file": "rain.mp3",
+      "source": "procedural:kids_story_factory/audio/procedural.py",
+      "license": "Original work synthesized by kids_story_factory (FFmpeg); no third-party rights",
+      "commercial_use": true,
+      "attribution_required": false,
+      "attribution_text": "",
+      "moods": [
+        "rain"
+      ],
+      "added_at": "2026-09-15T02:25:10Z"
+    },
+    {
+      "id": "birds",
+      "file": "birds.mp3",
+      "source": "procedural:kids_story_factory/audio/procedural.py",
+      "license": "Original work synthesized by kids_story_factory (FFmpeg); no third-party rights",
+      "commercial_use": true,
+      "attribution_required": false,
+      "attribution_text": "",
+      "moods": [
+        "birds",
+        "morning",
+        "forest"
+      ],
+      "added_at": "2026-09-15T02:25:10Z"
+    },
+    {
+      "id": "footsteps",
+      "file": "footsteps.mp3",
+      "source": "procedural:kids_story_factory/audio/procedural.py",
+      "license": "Original work synthesized by kids_story_factory (FFmpeg); no third-party rights",
+      "commercial_use": true,
+      "attribution_required": false,
+      "attribution_text": "",
+      "moods": [
+        "steps",
+        "walk"
+      ],
+      "added_at": "2026-09-15T02:25:11Z"
+    }
+  ],
+  "_note": "Only list assets with a license compatible with commercial use. Required fields: file, source, license, commercial_use, attribution_required."
+}

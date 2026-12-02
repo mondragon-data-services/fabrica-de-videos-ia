@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Jobs started from the dashboard</h2>
+{% for job in jobs %}
+<div class="card">
+  <strong><a href="/story/{{ job.story_id }}/">{{ job.story_id }}</a> · {{ job.action }}</strong> · {{ job.status }} · <span class="muted">{{ job.started_at }}</span>
+  <pre>{{ job.tail }}</pre>
+</div>
+{% empty %}
+<div class="card muted">No jobs started in this dashboard session.</div>
+{% endfor %}
+{% endblock %}

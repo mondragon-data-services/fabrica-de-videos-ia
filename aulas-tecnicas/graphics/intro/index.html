@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Kicker","default":"AULA PRÁTICA"},
+  {"id":"title","type":"string","label":"Título","default":"Título da aula"},
+  {"id":"subtitle","type":"string","label":"Subtítulo","default":"Subtítulo da aula"}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>intro</title>
+    <script src="assets/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/brand.css" />
+    <style>
+      body { margin: 0; background: var(--brand-painel); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden;
+              background: radial-gradient(ellipse at 50% 42%, var(--brand-fundo-claro) 0%, var(--brand-fundo) 45%, var(--brand-fundo-escuro) 100%); }
+      .layer { position: absolute; inset: 0; }
+      #net { opacity: 0.55; }
+      #net line { stroke: var(--brand-destaque-escuro); stroke-opacity: 0.18; stroke-width: 1.2; }
+      #net circle { fill: var(--brand-destaque); fill-opacity: 0.45; }
+      .stack { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+               justify-content: center; }
+      #brand { display: flex; flex-direction: column; align-items: center; }
+      #icon { width: 300px; height: 256px; display: block; }
+      #icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
+      #name { font-family: "Brand Display"; color: #ffffff; font-size: 92px; letter-spacing: 6px; margin-top: 34px;
+              line-height: 1; white-space: nowrap; }
+      #tagline { font-family: "Brand Sans"; color: var(--brand-destaque); font-size: 30px; letter-spacing: 12px; margin-top: 18px;
+                 text-transform: uppercase; white-space: nowrap; }
+      #lesson { position: absolute; left: 0; right: 0; top: 560px; display: flex; flex-direction: column;
+                align-items: center; }
+      #kicker { font-family: "Brand Sans"; font-weight: 700; color: var(--brand-destaque); font-size: 30px; letter-spacing: 10px; }
+      #title { font-family: "Brand Title"; color: #ffffff; font-size: 120px; line-height: 1.0; text-transform: uppercase; margin-top: 18px;
+               text-align: center; width: 1180px; }
+      #subtitle { font-family: "Brand Sans"; color: var(--brand-texto-secundario); font-size: 40px; margin-top: 26px; text-align: center;
+                  width: 1500px; }
+      #shine { position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+               background: radial-gradient(circle at 50% 40%, rgba(233,199,123,0.35), rgba(233,199,123,0) 38%); }
+      #fade { position: absolute; inset: 0; background: #0b0f18; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="intro" data-start="0" data-width="1920" data-height="1080" data-duration="6.4">
+      <div id="intro-scene" class="clip layer" data-start="0" data-duration="6.4">
+        <svg id="net" data-layout-allow-overflow class="layer" viewBox="0 0 1920 1080" width="1920" height="1080"></svg>
+        <div id="shine"></div>
+        <div class="stack">
+          <div id="brand">
+            <div id="icon"><img src="assets/icon_gold.png" alt="" /></div>
+            <div id="name" data-brand="nome" data-brand-upper>SUA MARCA</div>
+            <div id="tagline" data-brand="slogan">Seu slogan aqui</div>
+          </div>
+        </div>
+        <div id="lesson">
+          <div id="kicker" data-var-text="kicker">AULA PRÁTICA</div>
+          <div id="title" data-var-text="title">Título da aula</div>
+          <div id="subtitle" data-var-text="subtitle">Subtítulo da aula</div>
+        </div>
+        <div id="fade"></div>
+      </div>
+    </div>
+    <script src="assets/brand.js"></script>
+    <script>
+      // deterministic "data network" background (seeded LCG, no Math.random)
+      (function () {
+        let s = 7;
+        const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+        const svg = document.getElementById("net");
+        const pts = Array.from({ length: 46 }, () => [rnd() * 1920, rnd() * 1080]);
+        let html = "";
+        pts.forEach((p, i) => {
+          pts.slice(i + 1).forEach((q) => {
+            const d = Math.hypot(p[0] - q[0], p[1] - q[1]);
+            if (d < 260) html += `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/>`;
+          });
+        });
+        pts.forEach((p) => (html += `<circle cx="${p[0]}" cy="${p[1]}" r="${2 + rnd() * 3}"/>`));
+        svg.innerHTML = html;
+      })();
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#net", { opacity: 0, scale: 1.08 }, { opacity: 0.55, scale: 1, duration: 3.2, ease: "power2.out" }, 0)
+        .fromTo("#shine", { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "power2.out" }, 0.35)
+        .fromTo("#icon", { opacity: 0, scale: 0.55, clipPath: "inset(100% 0% 0% 0%)" },
+                { opacity: 1, scale: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 1.0, ease: "power3.out" }, 0.2)
+        .fromTo("#name", { opacity: 0, y: 24, clipPath: "inset(0% 50% 0% 50%)" }, { opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "power3.out" }, 1.0)
+        .fromTo("#tagline", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 1.55)
+        // brand steps back, the lesson title comes in
+        .to("#brand", { y: -250, scale: 0.52, duration: 0.8, ease: "power3.inOut" }, 2.7)
+        .to("#shine", { opacity: 0.35, duration: 0.8 }, 2.7)
+        .fromTo("#kicker", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 3.1)
+        .fromTo("#title", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 3.25)
+        .fromTo("#subtitle", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 3.6)
+        .fromTo("#fade", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power1.in" }, 5.95);
+      window.__timelines["intro"] = tl;
+    </script>
+  </body>
+</html>

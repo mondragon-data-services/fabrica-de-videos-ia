@@ -1,0 +1,5 @@
+# Ambiente de desenvolvimento: tudo do requirements.txt + testes e lint.
+-r requirements.txt
+pytest>=8.3
+playwright>=1.47
+ruff>=0.8

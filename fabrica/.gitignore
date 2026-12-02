@@ -1,0 +1,38 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+secrets/
+*client_secret*.json
+*token*.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+build/
+dist/
+
+# Generated data / media
+# data/: tudo é dado de execução desta máquina (banco, fila, índice da nuvem, downloads, vídeos avulsos, edições internas)
+/data/
+cache/
+logs/*.log*
+output/**
+!output/**/.gitkeep
+input/~$*.xlsx
+# Pilotos de teste (Veo, Omni): não fazem parte da produção
+scripts/piloto_*.py
+
+# Dashboard
+dashboard/db.sqlite3
+dashboard/staticfiles/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

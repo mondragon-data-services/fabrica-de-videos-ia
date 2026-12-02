@@ -1,0 +1,25 @@
+[server]
+# Local only: the app is never reachable from other computers on the network.
+address = "localhost"
+# Its own port, so it does not clash with other local Streamlit apps (default 8501).
+port = 8510
+headless = false
+runOnSave = false
+# MB. Vídeo avulso: finished videos are uploaded through the browser (the story pipeline never uploads files)
+maxUploadSize = 2048
+
+[browser]
+gatherUsageStats = false
+serverAddress = "localhost"
+
+[theme]
+base = "light"
+primaryColor = "#7B5CD6"
+backgroundColor = "#FBF8F3"
+secondaryBackgroundColor = "#F2ECFA"
+textColor = "#2B2440"
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = false

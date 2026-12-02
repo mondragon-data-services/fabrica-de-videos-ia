@@ -1,0 +1,3 @@
+# Cada peça lê a própria pasta assets/, gerada a partir de ../brand por aula_video/graphics.py (sync_assets).
+# Para editar a marca, mude brand/ (marca.json, logo, fontes) e não estas cópias.
+*/assets/

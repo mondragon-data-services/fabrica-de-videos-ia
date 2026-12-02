@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR" data-composition-variables='[
+  {"id":"thanks","type":"string","label":"Agradecimento","default":"Obrigado por assistir!"},
+  {"id":"code","type":"string","label":"Código","default":"Os arquivos desta aula estão no link da descrição"},
+  {"id":"question","type":"string","label":"Pergunta","default":"Comenta aí: o que você quer ver na próxima aula?"},
+  {"id":"service","type":"string","label":"Serviço","default":""}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>end card</title>
+    <script src="assets/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/brand.css" />
+    <style>
+      body { margin: 0; background: var(--brand-painel); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden;
+              background: radial-gradient(ellipse at 50% 30%, var(--brand-fundo-claro) 0%, var(--brand-fundo) 48%, var(--brand-fundo-escuro) 100%); }
+      #end-scene { position: absolute; inset: 0; }
+      #logo { position: absolute; left: 760px; top: 70px; width: 400px; height: 227px; }
+      #logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+      #thanks { position: absolute; left: 0; right: 0; top: 340px; text-align: center; font-family: "Brand Title";
+                font-size: 118px; line-height: 1; color: #ffffff; text-transform: uppercase; }
+      #buttons { position: absolute; left: 0; right: 0; top: 500px; display: flex; justify-content: center; gap: 36px; }
+      .btn { position: relative; height: 104px; border-radius: 52px; display: flex; align-items: center; justify-content: center;
+             font-family: "Brand Sans"; font-weight: 700; font-size: 40px; color: #ffffff; }
+      #sub { width: 460px; background: var(--brand-botao-inscrever); }
+      #like { width: 300px; background: rgba(255, 255, 255, 0.12); }
+      #like-fill { position: absolute; inset: 0; border-radius: 52px; background: var(--brand-botao-curtir); opacity: 0; }
+      .btn svg { width: 46px; height: 46px; margin-right: 18px; }
+      .btn span { position: relative; }
+      .row { position: relative; display: flex; align-items: center; }
+      #cursor { position: absolute; left: 1180px; top: 760px; width: 54px; height: 54px; }
+      #code { position: absolute; left: 0; right: 0; top: 690px; text-align: center; font-family: "Brand Sans"; font-size: 38px;
+              color: var(--brand-destaque); }
+      #question { position: absolute; left: 0; right: 0; top: 770px; text-align: center; font-family: "Brand Sans";
+                  font-size: 36px; color: var(--brand-texto-secundario); }
+      /* linha opcional da chamada do serviço (brand/marca.json "chamada_servico.tela"; vazia = não aparece) */
+      #service { position: absolute; left: 0; right: 0; top: 846px; text-align: center; font-family: "Brand Sans";
+                 font-weight: 700; font-size: 34px; color: #ffffff; }
+      #tag { position: absolute; left: 0; right: 0; top: 940px; text-align: center; font-family: "Brand Display"; font-size: 44px;
+             letter-spacing: 4px; color: #ffffff; opacity: 0.85; }
+      #fade { position: absolute; inset: 0; background: #0b0f18; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="endcard" data-start="0" data-width="1920" data-height="1080" data-duration="14">
+      <div id="end-scene" class="clip" data-start="0" data-duration="14">
+        <div id="logo"><img src="assets/logo_full.png" alt="" /></div>
+        <div id="thanks" data-var-text="thanks">Obrigado por assistir!</div>
+        <div id="buttons">
+          <div id="sub" class="btn">
+            <div class="row">
+              <svg id="bell" viewBox="0 0 24 24"><path fill="#fff" d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg>
+              <span>INSCREVER-SE</span>
+            </div>
+          </div>
+          <div id="like" class="btn">
+            <div id="like-fill"></div>
+            <div class="row">
+              <svg viewBox="0 0 24 24"><path fill="#fff" d="M2 21h4V9H2v12zm20-11a2 2 0 0 0-2-2h-6.31l.95-4.57.03-.32a1.5 1.5 0 0 0-.44-1.06L13.17 1 6.59 7.59A2 2 0 0 0 6 9v10a2 2 0 0 0 2 2h9a2 2 0 0 0 1.84-1.22l3.02-7.05A2 2 0 0 0 22 12v-2z"/></svg>
+              <span>CURTIR</span>
+            </div>
+          </div>
+        </div>
+        <svg id="cursor" viewBox="0 0 24 24"><path fill="#fff" stroke="#111" stroke-width="1.2" d="M4 2l16 9.5-7 1.6 4.2 7.4-2.8 1.5-4.1-7.5L4 19z"/></svg>
+        <div id="code" data-var-text="code">Os arquivos desta aula estão no link da descrição</div>
+        <div id="question" data-var-text="question">Comenta aí: o que você quer ver na próxima aula?</div>
+        <div id="service" data-var-text="service"></div>
+        <div id="tag" data-brand="slogan" data-brand-upper>SEU SLOGAN AQUI</div>
+        <div id="fade"></div>
+      </div>
+    </div>
+    <script src="assets/brand.js"></script>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#logo", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.1)
+        .fromTo("#thanks", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0.4)
+        .fromTo("#sub", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.7)" }, 0.9)
+        .fromTo("#like", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.7)" }, 1.05)
+        // cursor clicks "inscrever-se", then "curtir"
+        .fromTo("#cursor", { opacity: 0, x: 220, y: 120 }, { opacity: 1, x: -330, y: -190, duration: 1.0, ease: "power2.inOut" }, 1.8)
+        .to("#sub", { scale: 0.94, duration: 0.1, yoyo: true, repeat: 1 }, 2.85)
+        .to("#sub", { backgroundColor: "#3a4157", duration: 0.3 }, 2.95)
+        .fromTo("#bell", { rotation: 0 }, { rotation: 18, duration: 0.12, yoyo: true, repeat: 5, ease: "sine.inOut" }, 3.0)
+        .to("#cursor", { x: 10, y: -190, duration: 0.7, ease: "power2.inOut" }, 3.5)
+        .to("#like", { scale: 0.94, duration: 0.1, yoyo: true, repeat: 1 }, 4.25)
+        .to("#like-fill", { opacity: 1, duration: 0.25 }, 4.35)
+        .to("#cursor", { opacity: 0, x: 160, y: 40, duration: 0.6, ease: "power2.in" }, 4.9)
+        .fromTo("#code", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 5.3)
+        .fromTo("#question", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 5.8)
+        .fromTo("#service", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 6.3)
+        .fromTo("#tag", { opacity: 0 }, { opacity: 0.85, duration: 0.8 }, 6.9)
+        .to("#fade", { opacity: 1, duration: 0.9, ease: "power1.in" }, 13.1);
+      window.__timelines["endcard"] = tl;
+    </script>
+  </body>
+</html>

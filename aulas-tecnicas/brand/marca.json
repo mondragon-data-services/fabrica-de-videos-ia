@@ -1,0 +1,57 @@
+{
+  "nome": "Sua Marca",
+  "slogan": "Seu slogan aqui",
+  "apresentador": {"nome": "Seu Nome", "cargo": "Sua Marca"},
+
+  "cores": {
+    "destaque": "#e3b964",
+    "destaque_escuro": "#d9ae55",
+    "fundo": "#1c2437",
+    "fundo_claro": "#26334f",
+    "fundo_escuro": "#0f141f",
+    "painel": "#121826",
+    "texto": "#ffffff",
+    "texto_secundario": "#c5cde0",
+    "botao_inscrever": "#e62117",
+    "botao_curtir": "#2d7ff9",
+    "botao_seguir": "#0095f6"
+  },
+
+  "fontes": {
+    "display": "BarlowCondensed-Black.ttf",
+    "titulo": "BarlowCondensed-ExtraBold.ttf",
+    "numero": "BarlowCondensed-Black.ttf",
+    "texto": "Barlow-Regular.ttf",
+    "texto_medio": "Barlow-Medium.ttf",
+    "texto_seminegrito": "Barlow-SemiBold.ttf",
+    "texto_negrito": "Barlow-Bold.ttf",
+    "mono": "JetBrainsMono-Regular.woff2",
+    "mono_negrito": "JetBrainsMono-Bold.woff2"
+  },
+
+  "redes": {
+    "instagram": "@seu_perfil",
+    "youtube": "Seu Canal no YouTube"
+  },
+
+  "convites": {
+    "inicio_kicker": "CURTINDO A AULA?",
+    "inicio_texto": "Deixa o like e se inscreve no canal — ajuda muito a gente a trazer mais aulas como esta!",
+    "fim_agradecimento": "Obrigado por assistir!",
+    "fim_codigo": "Os arquivos desta aula estão no link da descrição",
+    "fim_pergunta": "Comenta aí: o que você quer ver na próxima aula?",
+    "reels_inicio": "Segue o perfil pra mais aulas assim!",
+    "reels_fim_titulo": "GOSTOU? SEGUE A GENTE",
+    "reels_fim_detalhe": "Aula completa no YouTube"
+  },
+
+  "chamada_servico": {
+    "tela": "",
+    "narrada": ""
+  },
+
+  "voz": {
+    "id": "",
+    "modelo": "eleven_v3"
+  }
+}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR" data-composition-variables='[
+  {"id":"name","type":"string","label":"Nome","default":"Seu Nome"},
+  {"id":"role","type":"string","label":"Cargo","default":"Sua Marca"}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>lower third</title>
+    <script src="assets/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/brand.css" />
+    <style>
+      body { margin: 0; background: transparent; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+      #lt-scene { position: absolute; inset: 0; }
+      #panel { position: absolute; left: 90px; top: 830px; width: 760px; height: 150px; border-radius: 18px;
+               background: rgba(18, 24, 38, 0.92); box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45); }
+      #icon { position: absolute; left: 118px; top: 858px; width: 110px; height: 94px; }
+      #icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
+      #name { position: absolute; left: 258px; top: 846px; width: 580px; font-family: "Brand Title"; font-size: 72px;
+              line-height: 1; color: #ffffff; text-transform: uppercase; white-space: nowrap; }
+      #role { position: absolute; left: 260px; top: 924px; width: 580px; font-family: "Brand Sans"; font-weight: 600;
+              font-size: 32px; color: var(--brand-destaque); white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="lowerthird" data-start="0" data-width="1920" data-height="1080" data-duration="7">
+      <div id="lt-scene" class="clip" data-start="0" data-duration="7">
+        <div id="panel"></div>
+        <div id="icon"><img src="assets/icon_gold.png" alt="" /></div>
+        <div id="name" data-var-text="name">Seu Nome</div>
+        <div id="role" data-var-text="role">Sua Marca</div>
+      </div>
+    </div>
+    <script src="assets/brand.js"></script>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#panel", { opacity: 0, clipPath: "inset(0% 100% 0% 0% round 18px)" },
+                { opacity: 1, clipPath: "inset(0% 0% 0% 0% round 18px)", duration: 0.65, ease: "power3.out" }, 0)
+        .fromTo("#icon", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 0.25)
+        .fromTo("#name", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 0.35)
+        .fromTo("#role", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 0.5)
+        .to(["#name", "#role", "#icon"], { opacity: 0, duration: 0.35, ease: "power1.in" }, 6.3)
+        .to("#panel", { opacity: 0, clipPath: "inset(0% 100% 0% 0% round 18px)", duration: 0.5, ease: "power3.in" }, 6.45);
+      window.__timelines["lowerthird"] = tl;
+    </script>
+  </body>
+</html>

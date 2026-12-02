@@ -1,0 +1,630 @@
+<title>Fábrica de Vídeos — manual do app</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+  --ground:#F2F5F8;
+  --paper:#FFFFFF;
+  --ink:#1D2742;
+  --ink-soft:#4E5873;
+  --line:#DCE2EC;
+  --night:#233263;
+  --night-ink:#F4F1FF;
+  --lantern:#E9A23B;
+  --lantern-soft:#FCEFD9;
+  --lantern-ink:#7A4A06;
+  --moon:#5B7BD1;
+  --moon-soft:#E6ECFB;
+  --ok:#2F8A63;
+  --ok-soft:#DDF2E8;
+  --warn:#B4531F;
+  --warn-soft:#FBE7DC;
+  --code-bg:#1B2340;
+  --code-ink:#E8ECFF;
+  --shadow:0 1px 2px rgba(29,39,66,.06),0 6px 20px rgba(29,39,66,.07);
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#10152A;--paper:#182038;--ink:#E9ECF7;--ink-soft:#A9B1CB;--line:#2A3454;
+    --night:#0B1022;--night-ink:#F4F1FF;
+    --lantern:#F0B456;--lantern-soft:#3A2D17;--lantern-ink:#F7D49A;
+    --moon:#8EA6EE;--moon-soft:#1F2A4C;--ok:#5CC495;--ok-soft:#173A2C;--warn:#F08E5B;--warn-soft:#3F2418;
+    --code-bg:#0B1022;--code-ink:#E8ECFF;--shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#10152A;--paper:#182038;--ink:#E9ECF7;--ink-soft:#A9B1CB;--line:#2A3454;
+  --night:#0B1022;--night-ink:#F4F1FF;
+  --lantern:#F0B456;--lantern-soft:#3A2D17;--lantern-ink:#F7D49A;
+  --moon:#8EA6EE;--moon-soft:#1F2A4C;--ok:#5CC495;--ok-soft:#173A2C;--warn:#F08E5B;--warn-soft:#3F2418;
+  --code-bg:#0B1022;--code-ink:#E8ECFF;--shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{background:var(--ground);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+a{color:var(--moon)}
+:focus-visible{outline:3px solid var(--lantern);outline-offset:2px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+p{margin:0}
+.wrap{max-width:980px;margin:0 auto;padding-inline:20px}
+
+/* ---------- Cabeçalho noturno ---------- */
+.sky{background:var(--night);color:var(--night-ink);position:relative;overflow:hidden}
+.sky canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sky .wrap{position:relative;padding-block:44px 0}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--lantern)}
+.sky h1{font-size:clamp(34px,6vw,58px);font-weight:800;margin-top:10px;letter-spacing:-.02em}
+.sky h1 em{font-style:normal;color:var(--lantern)}
+.sky .lead{max-width:60ch;margin-top:14px;color:#C9D0EA;font-size:18px}
+.tabs{display:flex;gap:6px;margin-top:30px;flex-wrap:wrap}
+.tab{font:700 16px/1 var(--body);border:0;cursor:pointer;padding:15px 22px;border-radius:14px 14px 0 0;
+  background:rgba(255,255,255,.08);color:#DDE3F7;display:flex;align-items:center;gap:10px}
+.tab:hover{background:rgba(255,255,255,.16)}
+.tab[aria-selected="true"]{background:var(--ground);color:var(--ink)}
+.tab .count{font-size:13px;background:var(--lantern);color:#2A1A00;border-radius:99px;padding:3px 9px}
+
+main{padding-block:36px 80px}
+.panel{display:grid;gap:44px}
+
+/* ---------- Blocos gerais ---------- */
+.section-head{display:grid;gap:8px}
+.section-head h2{font-size:clamp(26px,3.6vw,34px);font-weight:700}
+.section-head p{color:var(--ink-soft);max-width:65ch}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+
+.callout{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:16px 18px;border-radius:14px;font-size:16px}
+.callout .ico{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-family:var(--display)}
+.callout.tip{background:var(--moon-soft)} .callout.tip .ico{background:var(--moon);color:#fff}
+.callout.warn{background:var(--warn-soft)} .callout.warn .ico{background:var(--warn);color:#fff}
+.callout.ok{background:var(--ok-soft)} .callout.ok .ico{background:var(--ok);color:#fff}
+.callout b{display:block}
+
+/* ---------- Mapa da jornada ---------- */
+.journey{display:grid;grid-template-columns:repeat(6,1fr);gap:0;counter-reset:j;position:relative}
+.journey li{list-style:none;display:grid;justify-items:center;text-align:center;gap:8px;position:relative;padding-inline:4px}
+.journey li::before{content:"";position:absolute;top:26px;left:50%;width:100%;height:3px;background:repeating-linear-gradient(90deg,var(--lantern) 0 8px,transparent 8px 14px)}
+.journey li:last-child::before{display:none}
+.journey a{text-decoration:none;color:inherit;display:grid;justify-items:center;gap:8px}
+.journey .dot{position:relative;z-index:1;width:54px;height:54px;border-radius:50%;background:var(--paper);border:3px solid var(--lantern);display:grid;place-items:center;font:800 22px var(--display);color:var(--ink)}
+.journey a:hover .dot{background:var(--lantern);color:#2A1A00}
+.journey .who{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);font-weight:700}
+.journey .name{font-weight:700;line-height:1.25;font-size:15px}
+.journey ul{padding:0;margin:0}
+@media (max-width:720px){
+  .journey{grid-template-columns:1fr;gap:14px}
+  .journey li{justify-items:start;text-align:left}
+  .journey a{grid-template-columns:auto 1fr;justify-items:start;align-items:center;column-gap:14px;row-gap:0}
+  .journey .dot{grid-row:span 2}
+  .journey li::before{top:54px;left:25px;width:3px;height:calc(100% - 40px);background:repeating-linear-gradient(180deg,var(--lantern) 0 8px,transparent 8px 14px)}
+}
+
+/* ---------- Passos ---------- */
+.step{display:grid;grid-template-columns:72px 1fr;gap:22px;scroll-margin-top:20px}
+.step .num{font:800 54px/1 var(--display);color:var(--lantern);text-align:right;padding-top:4px}
+.step .body{display:grid;gap:16px;min-width:0}
+.step h3{font-size:26px;font-weight:700}
+.step .time{display:inline-flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:13px;font-weight:700;padding:4px 11px;border-radius:99px;background:var(--moon-soft);color:var(--ink)}
+.chip.amber{background:var(--lantern-soft);color:var(--lantern-ink)}
+.chip.green{background:var(--ok-soft);color:var(--ok)}
+.chip.red{background:var(--warn-soft);color:var(--warn)}
+@media (max-width:620px){.step{grid-template-columns:1fr;gap:6px}.step .num{text-align:left;font-size:40px}}
+
+ol.doit{margin:0;padding:0;list-style:none;counter-reset:d;display:grid;gap:12px}
+ol.doit>li{counter-increment:d;display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start}
+ol.doit>li::before{content:counter(d,lower-alpha);width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:700 14px var(--body);margin-top:1px}
+ol.doit>li>div{min-width:0;display:grid;gap:8px}
+
+.cmd{display:flex;align-items:stretch;background:var(--code-bg);color:var(--code-ink);border-radius:12px;overflow:hidden}
+.cmd code{flex:1;min-width:0;overflow-x:auto;white-space:pre;padding:13px 16px;font:500 14.5px/1.5 var(--mono)}
+.cmd code .c{color:#8C97BF}
+.cmd button{border:0;cursor:pointer;background:rgba(255,255,255,.08);color:#fff;font:700 13px var(--body);padding:0 16px;white-space:nowrap}
+.cmd button:hover{background:var(--lantern);color:#2A1A00}
+.cmd button.done{background:var(--ok);color:#fff}
+kbd{font:600 13px var(--mono);background:var(--paper);border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 7px}
+code.inline{font:500 14px var(--mono);background:var(--moon-soft);padding:1px 6px;border-radius:5px;word-break:break-word}
+
+.see{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.see>div{border:1px dashed var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:6px;align-content:start}
+.see .lbl{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--ink-soft)}
+.see ul{margin:0;padding-left:20px;display:grid;gap:4px}
+
+/* ---------- Tabela da planilha ---------- */
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:640px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);background:var(--ground)}
+tr:last-child td{border-bottom:0}
+td.col{font:500 13.5px var(--mono);white-space:nowrap;color:var(--ink)}
+td.ex{color:var(--ink-soft);font-style:italic}
+.req{display:inline-block;font-size:11px;font-weight:700;border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:1px;font-family:var(--body);font-style:normal}
+.req.yes{background:var(--lantern-soft);color:var(--lantern-ink)}
+.req.no{background:var(--ground);color:var(--ink-soft)}
+.req.auto{background:var(--moon-soft);color:var(--ink)}
+
+/* ---------- Estados ---------- */
+.states{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.state{display:grid;grid-template-columns:12px 1fr;gap:12px;align-items:start;padding:12px 14px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.state i{width:12px;height:12px;border-radius:50%;margin-top:6px}
+.state b{font:500 13px var(--mono);display:block}
+.state span{font-size:15px;color:var(--ink-soft)}
+
+details.fix{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:0 18px}
+details.fix+details.fix{margin-top:10px}
+details.fix summary{cursor:pointer;padding:16px 0;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details.fix summary::after{content:"+";font:700 22px/1 var(--display);color:var(--lantern)}
+details.fix[open] summary::after{content:"–"}
+details.fix .inner{padding-bottom:18px;display:grid;gap:10px}
+
+/* ---------- Tarefas ---------- */
+.progress{display:grid;gap:10px}
+.bar{height:14px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lantern),#F4C87A);border-radius:99px;transition:width .4s ease}
+.progress .row{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+.progress .big{font:800 30px var(--display)}
+
+.task{display:grid;gap:18px}
+.task-head{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center}
+.badge{width:56px;height:56px;border-radius:16px;display:grid;place-items:center}
+.badge svg{width:30px;height:30px}
+.task-head h3{font-size:24px}
+.task-head p{color:var(--ink-soft);font-size:15px}
+.task-head .mini{font:700 15px var(--display);white-space:nowrap;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+@media (max-width:560px){.task-head{grid-template-columns:auto 1fr}.task-head .mini{grid-column:1/-1}}
+
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.checks li label{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:start;padding:10px 12px;border-radius:12px;cursor:pointer}
+.checks li label:hover{background:var(--ground)}
+.checks input{appearance:none;width:24px;height:24px;border:2.5px solid var(--ink-soft);border-radius:7px;margin:1px 0 0;cursor:pointer;display:grid;place-items:center;background:var(--paper)}
+.checks input:checked{background:var(--ok);border-color:var(--ok)}
+.checks input:checked::after{content:"";width:6px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.checks .t{font-weight:700}
+.checks .d{display:block;font-size:15px;color:var(--ink-soft);font-weight:400;margin-top:2px}
+.checks input:checked+span .t{text-decoration:line-through;text-decoration-color:var(--ok);color:var(--ink-soft)}
+.group-label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--ink-soft);margin:14px 0 2px 12px}
+
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.idea{border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:8px;align-content:start;background:var(--ground)}
+.idea h4{margin:0;font:700 17px var(--display)}
+.idea p{font-size:15px;color:var(--ink-soft)}
+
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
+.flow span{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:700}
+.flow i{color:var(--lantern);font-style:normal;font-weight:800}
+
+.notes textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:12px;padding:14px;font:16px/1.5 var(--body);background:var(--paper);color:var(--ink);resize:vertical}
+.small{font-size:14px;color:var(--ink-soft)}
+footer{border-top:1px solid var(--line);padding-block:24px;color:var(--ink-soft);font-size:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+</style>
+
+<header class="sky">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="eyebrow">Fábrica de Vídeos com IA · Manual do app</div>
+    <h1>Bem-vindo(a) ao app da <em>Fábrica de Vídeos</em></h1>
+    <p class="lead">Você escreve a ideia numa linha da planilha. O computador escreve o roteiro, desenha as cenas, grava a narração e monta o vídeo. Você assiste, aprova e publica. Este guia mostra cada clique.</p>
+    <div class="tabs" role="tablist" aria-label="Seções do manual">
+      <button class="tab" role="tab" id="tab-manual" aria-controls="manual" aria-selected="true">Manual passo a passo</button>
+      <button class="tab" role="tab" id="tab-tarefas" aria-controls="tarefas" aria-selected="false">Tarefas a fazer <span class="count" id="tab-count">0/0</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ======================= MANUAL ======================= -->
+<section class="panel" id="manual" role="tabpanel" aria-labelledby="tab-manual">
+
+  <div class="section-head">
+    <h2>O caminho de uma história</h2>
+    <p>São 6 etapas, sempre nessa ordem. Clique em qualquer uma para ir direto até ela. Só as etapas 1, 5 e 6 pedem o seu olhar de verdade; o resto o computador faz sozinho.</p>
+  </div>
+
+  <ol class="journey">
+    <li><a href="#p0"><span class="dot">0</span><span class="who">uma vez por dia</span><span class="name">Abrir o terminal</span></a></li>
+    <li><a href="#p1"><span class="dot">1</span><span class="who">você</span><span class="name">Escrever a ideia na planilha</span></a></li>
+    <li><a href="#p2"><span class="dot">2</span><span class="who">computador</span><span class="name">Conferir e ver o custo</span></a></li>
+    <li><a href="#p3"><span class="dot">3</span><span class="who">computador</span><span class="name">Criar o vídeo</span></a></li>
+    <li><a href="#p4"><span class="dot">4</span><span class="who">você</span><span class="name">Assistir e aprovar</span></a></li>
+    <li><a href="#p5"><span class="dot">5</span><span class="who">você</span><span class="name">Publicar no YouTube</span></a></li>
+  </ol>
+
+  <div class="callout tip">
+    <span class="ico">i</span>
+    <div><b>Como usar os comandos deste guia</b>Cada caixa escura é um comando. Clique em <b>Copiar</b>, vá até o terminal, cole com o botão direito do mouse (ou <kbd>Ctrl</kbd>+<kbd>V</kbd>) e aperte <kbd>Enter</kbd>. Não precisa digitar nada à mão. Onde aparecer <code class="inline">004</code>, troque pelo número da sua história.</div>
+  </div>
+
+  <!-- PASSO 0 -->
+  <article class="step card" id="p0">
+    <div class="num">0</div>
+    <div class="body">
+      <div class="time"><span class="chip">1 minuto</span><span class="chip">no computador da fábrica</span></div>
+      <h3>Abrir o terminal na pasta certa</h3>
+      <p>O "terminal" é a janela onde a gente dá ordens ao pipeline. Faça isto uma vez sempre que ligar o computador para trabalhar.</p>
+      <ol class="doit">
+        <li><div>Abra o <b>VS Code</b> (ícone azul) e vá no menu <b>Terminal → Novo Terminal</b>. Uma janelinha aparece embaixo.</div></li>
+        <li><div>Cole este comando para entrar na pasta do projeto:
+          <div class="cmd"><code>cd &lt;pasta do projeto&gt;\fabrica</code><button type="button">Copiar</button></div></div></li>
+        <li><div>Cole este para "ligar" o pipeline:
+          <div class="cmd"><code>.venv\Scripts\activate</code><button type="button">Copiar</button></div></div></li>
+      </ol>
+      <div class="callout ok"><span class="ico">✓</span><div><b>Deu certo quando…</b>aparecer <code class="inline">(.venv)</code> no começo da linha do terminal. Se fechar a janela, repita os passos b e c.</div></div>
+    </div>
+  </article>
+
+  <!-- PASSO 1 -->
+  <article class="step card" id="p1">
+    <div class="num">1</div>
+    <div class="body">
+      <div class="time"><span class="chip">10 minutos</span><span class="chip amber">a parte criativa é sua</span></div>
+      <h3>Escrever a ideia na planilha Google</h3>
+      <p>A planilha pode ficar no Google Sheets (recomendado) ou num arquivo Excel. Cada <b>linha</b> é <b>uma história</b>. O pipeline lê a aba <b>Stories</b> e também escreve nela o andamento de cada vídeo.</p>
+      <ol class="doit">
+        <li><div>Abra a planilha de histórias: a do Google Sheets cujo link está em <code class="inline">paths.input</code> no <code class="inline">config/settings.yaml</code> (ou o arquivo <code class="inline">fabrica\input\stories.xlsx</code>, se você usa Excel). Confira se está na aba <b>Stories</b>, embaixo.</div></li>
+        <li><div>Vá para a primeira linha vazia. Use o próximo número livre (ex.: se já existem 001, 002 e 003, a próxima é a <b>004</b>).</div></li>
+        <li><div>Preencha as colunas conforme a tabela abaixo. Só as marcadas <span class="req yes">preencher</span> são obrigatórias.</div></li>
+        <li><div>Não mexa nas colunas marcadas <span class="req auto">automático</span>: o pipeline preenche sozinho.</div></li>
+      </ol>
+
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Coluna</th><th>O que escrever</th><th>Exemplo real (história 002)</th></tr></thead>
+          <tbody>
+            <tr><td class="col">story_id<span class="req yes">preencher</span></td><td>Número da história, sempre com 3 dígitos. Nunca repita um número.</td><td class="ex">002</td></tr>
+            <tr><td class="col">title_seed<span class="req yes">preencher</span></td><td>Um título provisório. O computador pode melhorar.</td><td class="ex">O Ursinho que Queria Tocar a Lua</td></tr>
+            <tr><td class="col">theme<span class="req yes">preencher</span></td><td>Sobre o que é a história, em poucas palavras.</td><td class="ex">paciência e imaginação</td></tr>
+            <tr><td class="col">age_min · age_max<span class="req yes">preencher</span></td><td>Idade mínima e máxima das crianças.</td><td class="ex">3 · 5</td></tr>
+            <tr><td class="col">duration_minutes<span class="req yes">preencher</span></td><td>Duração em minutos, <b>entre 5 e 12</b>. Recomendado: <b>5 ou 6</b> (veja o aviso da narração).</td><td class="ex">6</td></tr>
+            <tr><td class="col">protagonist<span class="req yes">preencher</span></td><td>Quem é o herói, com um detalhe visual marcante (cor, roupa, acessório). Isso ajuda os desenhos a ficarem iguais em todas as cenas.</td><td class="ex">Bento, um ursinho marrom com cachecol amarelo</td></tr>
+            <tr><td class="col">supporting_characters<span class="req yes">preencher</span></td><td>Os amigos. Separe com ponto e vírgula.</td><td class="ex">Mimi, uma raposinha brincalhona</td></tr>
+            <tr><td class="col">setting<span class="req yes">preencher</span></td><td>Onde a história acontece.</td><td class="ex">um vale de colinas macias sob um céu estrelado</td></tr>
+            <tr><td class="col">moral<span class="req yes">preencher</span></td><td>O que a criança aprende no final.</td><td class="ex">grandes sonhos crescem com paciência e amizade</td></tr>
+            <tr><td class="col">language<span class="req yes">preencher</span></td><td>Idioma. Use sempre <code class="inline">pt-BR</code>.</td><td class="ex">pt-BR</td></tr>
+            <tr><td class="col">visual_style<span class="req no">opcional</span></td><td>Estilo do desenho. Escolha um: <code class="inline">cinematic_3d_storybook</code> (3D de cinema), <code class="inline">watercolor_picture_book</code> (aquarela), <code class="inline">cozy_papercraft</code> (papel recortado). Vazio = 3D.</td><td class="ex">watercolor_picture_book</td></tr>
+            <tr><td class="col">music_mood<span class="req no">opcional</span></td><td>Clima da música: <code class="inline">calm</code> (calma, hora de dormir), <code class="inline">dreamy</code> (mágica, sonho), <code class="inline">playful</code> (alegre, aventura).</td><td class="ex">dreamy</td></tr>
+            <tr><td class="col">voice_id<span class="req no">opcional</span></td><td>Deixe <b>vazio</b>. Usa a voz padrão configurada (troque em <code>config/settings.yaml</code>).</td><td class="ex">(vazio)</td></tr>
+            <tr><td class="col">publication_status<span class="req yes">preencher</span></td><td>Escreva <code class="inline">PENDING</code> para a história entrar na fila.</td><td class="ex">PENDING</td></tr>
+            <tr><td class="col">scheduled_at<span class="req no">opcional</span></td><td>Deixe vazio.</td><td class="ex">(vazio)</td></tr>
+            <tr><td class="col">youtube_title, youtube_description…<span class="req no">opcional</span></td><td>Só se quiser um título ou descrição específicos no YouTube. Vazio = o computador cria.</td><td class="ex">(vazio)</td></tr>
+            <tr><td class="col">status, video_path, youtube_url…<span class="req auto">automático</span></td><td>O pipeline escreve aqui o andamento, o caminho do vídeo e o link. Não edite.</td><td class="ex">PUBLISHED</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="two">
+        <div class="callout tip"><span class="ico">i</span><div><b>Dica para histórias bonitas</b>Quanto mais concreto o personagem ("coelhinha branca com mochila azul"), mais os desenhos combinam de uma cena para a outra. Evite nomes de personagens famosos (Peppa, Disney…): o sistema bloqueia cópias.</div></div>
+        <div class="callout warn"><span class="ico">!</span><div><b>Cuidado com o limite de narração</b>A conta de voz (ElevenLabs) tem uns <b>10 mil caracteres por mês</b>. Uma história de 8 minutos gasta 6 a 7 mil. Por isso prefira <b>5 ou 6 minutos</b> e combine com quem paga a conta antes de fazer várias.</div></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- PASSO 2 -->
+  <article class="step card" id="p2">
+    <div class="num">2</div>
+    <div class="body">
+      <div class="time"><span class="chip">1 minuto</span><span class="chip green">não gasta nada</span></div>
+      <h3>Conferir a planilha e ver quanto vai custar</h3>
+      <p>Antes de gastar dinheiro, pedimos ao computador para revisar a linha e estimar o custo. É como a "revisão ortográfica" antes de imprimir.</p>
+      <ol class="doit">
+        <li><div>Verifique se a planilha está correta:
+          <div class="cmd"><code>python -m kids_story_factory validate</code><button type="button">Copiar</button></div></div></li>
+        <li><div>Veja o custo e o saldo de narração da sua história:
+          <div class="cmd"><code>python -m kids_story_factory dry-run --story-id 004</code><button type="button">Copiar</button></div></div></li>
+      </ol>
+      <div class="see">
+        <div><span class="lbl">Se estiver tudo certo</span><p>Aparecem mensagens sem erro, uma estimativa de custo (normalmente <b>entre US$ 1 e US$ 2</b> por vídeo) e quantos caracteres de voz ainda restam.</p></div>
+        <div><span class="lbl">Se aparecer erro</span><p>Leia a mensagem: ela diz a linha (<i>row</i>) e a coluna com problema. Exemplo: <code class="inline">duration_minutes</code> abaixo de 5. Corrija na planilha e rode de novo.</p></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- PASSO 3 -->
+  <article class="step card" id="p3">
+    <div class="num">3</div>
+    <div class="body">
+      <div class="time"><span class="chip">20 a 40 minutos</span><span class="chip amber">custa ~US$ 1–2</span></div>
+      <h3>Criar o vídeo</h3>
+      <p>Um único comando faz tudo: roteiro, revisão de segurança infantil, desenhos dos personagens, narração, cenas, música e a capa (thumbnail).</p>
+      <ol class="doit">
+        <li><div>Cole o comando e aperte <kbd>Enter</kbd>:
+          <div class="cmd"><code>python -m kids_story_factory generate --story-id 004 --mode STAGING</code><button type="button">Copiar</button></div>
+          <p class="small">O <code class="inline">--mode STAGING</code> garante imagens em qualidade alta. Sem ele, o computador faz uma versão "rascunho", mais feia.</p></div></li>
+        <li><div>Deixe o terminal aberto trabalhando. Pode tomar um café. Você acompanha pela coluna <b>status</b> da planilha, que vai mudando sozinha.</div></li>
+        <li><div>Quando terminar, confira a situação:
+          <div class="cmd"><code>python -m kids_story_factory status --story-id 004</code><button type="button">Copiar</button></div></div></li>
+      </ol>
+      <div class="callout ok"><span class="ico">✓</span><div><b>Terminou bem quando…</b>o status for <code class="inline">QUALITY_CHECKED</code>: o vídeo passou no controle de qualidade e está esperando a sua aprovação. Se o computador travar ou a internet cair, <b>é só rodar o mesmo comando de novo</b>: ele continua de onde parou e não paga duas vezes pelo que já foi feito.</div></div>
+    </div>
+  </article>
+
+  <!-- PASSO 4 -->
+  <article class="step card" id="p4">
+    <div class="num">4</div>
+    <div class="body">
+      <div class="time"><span class="chip">o tempo do vídeo + 5 min</span><span class="chip amber">o seu olhar é o filtro final</span></div>
+      <h3>Assistir com atenção e aprovar</h3>
+      <p>Nada vai para o YouTube sem alguém humano assistir. Abra os arquivos no Explorador de Arquivos do Windows:</p>
+      <div class="see">
+        <div><span class="lbl">O vídeo</span><code class="inline">fabrica\output\videos\004.mp4</code></div>
+        <div><span class="lbl">A capa e as cenas</span><code class="inline">…\output\stories\004\thumbnail</code> e <code class="inline">…\output\stories\004\images</code></div>
+      </div>
+      <p><b>Assista inteiro e confira:</b></p>
+      <ul class="checks" data-static>
+        <li><label><input type="checkbox" id="rev-1"><span><span class="t">A história faz sentido e tem a moral certa</span><span class="d">Começo, meio e fim claros, sem sustos ou tristeza pesada.</span></span></label></li>
+        <li><label><input type="checkbox" id="rev-2"><span><span class="t">Os personagens se parecem em todas as cenas</span><span class="d">Mesma cor, mesma roupa, mesmo acessório.</span></span></label></li>
+        <li><label><input type="checkbox" id="rev-3"><span><span class="t">A voz está natural e a música não cobre a fala</span></span></label></li>
+        <li><label><input type="checkbox" id="rev-4"><span><span class="t">Não há letras estranhas, mãos esquisitas ou nada inadequado nas imagens</span></span></label></li>
+        <li><label><input type="checkbox" id="rev-5"><span><span class="t">O título da capa está escrito corretamente</span></span></label></li>
+      </ul>
+      <ol class="doit">
+        <li><div>Gostou? Aprove, assinando com o seu nome:
+          <div class="cmd"><code>python -m kids_story_factory approve --story-id 004 --by "Seu Nome"</code><button type="button">Copiar</button></div></div></li>
+        <li><div>Só a capa ficou ruim? Peça uma capa nova (não refaz o vídeo):
+          <div class="cmd"><code>python -m kids_story_factory thumbnail --story-id 004 --mode STAGING</code><button type="button">Copiar</button></div></div></li>
+        <li><div>Não gostou do vídeo? <b>Não aprove.</b> Anote o que incomodou e fale com quem cuida da instalação. Dá para refazer só a parte que ficou ruim, sem pagar tudo de novo.</div></li>
+      </ol>
+    </div>
+  </article>
+
+  <!-- PASSO 5 -->
+  <article class="step card" id="p5">
+    <div class="num">5</div>
+    <div class="body">
+      <div class="time"><span class="chip">10 a 15 minutos</span><span class="chip">envio + ajuste no YouTube Studio</span></div>
+      <h3>Publicar no YouTube</h3>
+      <p>O pipeline envia o vídeo, a capa, o título, a descrição e já marca como <b>"conteúdo para crianças"</b>. Por uma regra do Google, ele chega como <b>privado</b>; você deixa público com dois cliques.</p>
+      <ol class="doit">
+        <li><div>Envie o vídeo:
+          <div class="cmd"><code>python -m kids_story_factory upload --story-id 004 --mode STAGING --set pipeline.enable_upload=true</code><button type="button">Copiar</button></div></div></li>
+        <li><div>Espere aparecer o status <code class="inline">PUBLISHED</code> e o link na coluna <b>youtube_url</b> da planilha.</div></li>
+        <li><div>Abra o <a href="https://studio.youtube.com" target="_blank" rel="noopener">YouTube Studio</a> → <b>Conteúdo</b> → clique no vídeo novo. Confira título e descrição.</div></li>
+        <li><div>Em <b>Visibilidade</b>, troque de <i>Privado</i> para <b>Público</b> (ou <i>Programar</i> para escolher dia e hora) e clique em <b>Salvar</b>.</div></li>
+      </ol>
+      <div class="callout warn"><span class="ico">!</span><div><b>Nunca envie a mesma história duas vezes</b>Se o envio for interrompido, <b>não</b> suba o vídeo na mão. Rode o mesmo comando de novo: o sistema procura o vídeo já enviado e evita duplicar. Se continuar estranho, chame quem cuida da instalação.</div></div>
+      <div class="callout tip"><span class="ico">i</span><div><b>Para qual canal os vídeos vão?</b>Para o canal escolhido na autorização do YouTube (<code class="inline">youtube-auth</code>). Quando um canal próprio de histórias existir (veja a aba <b>Tarefas a fazer</b>), basta refazer a autorização escolhendo o canal novo.</div></div>
+    </div>
+  </article>
+
+  <!-- BAIXAR DO YOUTUBE -->
+  <div class="section-head">
+    <h2>Baixar um vídeo do YouTube</h2>
+    <p>Para guardar um vídeo (ou só o som) e usar depois. É tudo pelo aplicativo, sem comando.</p>
+  </div>
+  <div class="card" style="display:grid;gap:12px">
+    <ol class="doit">
+      <li><div>No aplicativo, abra <b>⬇️ Baixar do YouTube</b> no menu da esquerda.</div></li>
+      <li><div>Cole o link do vídeo e clique em <b>Ver as opções de qualidade</b>.</div></li>
+      <li><div>Escolha <b>O vídeo (MP4)</b> ou <b>Só o som (MP3)</b>. Para o vídeo, escolha a qualidade: o tamanho aproximado aparece ao lado. A sugestão é <b>1080p (Full HD)</b>; o 4K pesa várias centenas de MB.</div></li>
+      <li><div>Clique em <b>Baixar</b>. A porcentagem aparece na própria página (e em <b>⚙️ Produção</b>). Quando terminar, o vídeo aparece em <b>Já baixados</b>.</div></li>
+      <li><div>Para ter o arquivo no seu computador, ligue <b>Salvar no meu computador</b> e clique no botão que aparece. Para só conferir, use <b>Assistir aqui</b>. Os vídeos ficam guardados na nuvem, como os outros do aplicativo.</div></li>
+    </ol>
+    <div class="callout warn"><span class="ico">!</span><div><b>Baixe só o que você pode usar</b>Vídeos seus, de licença livre (Creative Commons, que aparece no cartão) ou que você tem autorização para usar. Vídeo privado, só para membros, com restrição de idade ou transmissão ao vivo não dá para baixar.</div></div>
+  </div>
+
+  <!-- ESTADOS -->
+  <div class="section-head">
+    <h2>O que significa cada status na planilha</h2>
+    <p>A coluna <b>status</b> é o semáforo da história. Estes são os que você vai ver com mais frequência.</p>
+  </div>
+  <div class="states">
+    <div class="state"><i style="background:var(--ink-soft)"></i><div><b>PENDING</b><span>Na fila, ainda não começou.</span></div></div>
+    <div class="state"><i style="background:var(--moon)"></i><div><b>SCRIPT_GENERATED</b><span>O roteiro está escrito.</span></div></div>
+    <div class="state"><i style="background:var(--moon)"></i><div><b>AUDIO_GENERATED</b><span>A narração está gravada.</span></div></div>
+    <div class="state"><i style="background:var(--moon)"></i><div><b>IMAGES_GENERATED</b><span>Os desenhos das cenas estão prontos.</span></div></div>
+    <div class="state"><i style="background:var(--moon)"></i><div><b>VIDEO_RENDERED</b><span>O vídeo foi montado.</span></div></div>
+    <div class="state"><i style="background:var(--lantern)"></i><div><b>QUALITY_CHECKED</b><span>Passou na qualidade. <b>Sua vez:</b> assistir e aprovar.</span></div></div>
+    <div class="state"><i style="background:var(--lantern)"></i><div><b>READY_TO_UPLOAD</b><span>Aprovado, pronto para enviar.</span></div></div>
+    <div class="state"><i style="background:var(--ok)"></i><div><b>PUBLISHED</b><span>Está no YouTube. Falta só deixar público no Studio.</span></div></div>
+    <div class="state"><i style="background:var(--warn)"></i><div><b>FAILED · BLOCKED · RETRY_PENDING</b><span>Algo parou. Veja a coluna <b>error_message</b> e a lista abaixo.</span></div></div>
+  </div>
+
+  <!-- PROBLEMAS -->
+  <div class="section-head">
+    <h2>Se algo der errado</h2>
+    <p>Primeira regra: <b>rodar o mesmo comando de novo resolve a maioria dos problemas</b>, e não gasta em dobro. Se não resolver, procure a mensagem abaixo.</p>
+  </div>
+  <div>
+    <details class="fix"><summary>Aparece "BUDGET_EXCEEDED"</summary><div class="inner"><p>A história ia custar mais que o limite de segurança. Nada foi gasto além do permitido. Reduza a duração para 5 ou 6 minutos, ou peça a quem cuida da instalação para aumentar o limite (<code class="inline">budget</code> no settings.yaml).</p></div></details>
+    <details class="fix"><summary>Aparece "SAFETY_BLOCKED" ou "ORIGINALITY_BLOCKED"</summary><div class="inner"><p><b>SAFETY:</b> algo na ideia foi considerado impróprio para crianças (violência, medo, perigo). <b>ORIGINALITY:</b> a história ficou parecida demais com outra já feita ou com personagem famoso. Reescreva o tema, a moral ou os personagens na planilha e gere de novo.</p></div></details>
+    <details class="fix"><summary>Aparece "DURATION_OUT_OF_RANGE"</summary><div class="inner"><p>A narração ficou muito mais curta ou longa que a duração pedida. O sistema já tenta ajustar sozinho; se ainda assim parar, rode o <code class="inline">generate</code> de novo ou chame quem cuida da instalação.</p></div></details>
+    <details class="fix"><summary>Erro de narração, voz ou "quota" da ElevenLabs</summary><div class="inner"><p>Acabaram os caracteres de voz do mês. Não dá para resolver na hora: aumente o plano da ElevenLabs ou espere o mês virar.</p></div></details>
+    <details class="fix"><summary>Aparece "YOUTUBE_QUOTA_EXCEEDED"</summary><div class="inner"><p>O YouTube limita quantos envios por dia a gente pode fazer pelo sistema. Espere até o dia seguinte e rode o <code class="inline">upload</code> de novo.</p></div></details>
+    <details class="fix"><summary>A planilha não atualizou o status</summary><div class="inner"><p>Rode este comando para copiar o andamento para a planilha:</p><div class="cmd"><code>python -m kids_story_factory sync-sheet</code><button type="button">Copiar</button></div><p class="small">Se aparecer erro de permissão do Google, rode <code class="inline">sheets-auth</code> para autorizar de novo.</p></div></details>
+    <details class="fix"><summary>Ao baixar do YouTube: "Esse vídeo não está disponível", "é privado" ou "restrição de idade"</summary><div class="inner"><p>O YouTube não deixa baixar esse vídeo (foi apagado, é privado, é só para membros ou pede login). Não há o que fazer: escolha outro vídeo.</p></div></details>
+    <details class="fix"><summary>Ao baixar do YouTube: "Não deu para baixar este vídeo… quem cuida da instalação precisa atualizar o programa de download"</summary><div class="inner"><p>Se acontece com vários vídeos, o YouTube mudou alguma coisa e o programa de download precisa ser atualizado (<code class="inline">pip install -U yt-dlp</code>); em <b>Conexões e ajuda</b> a linha "Baixar vídeos do YouTube" mostra se ele está velho. Se acontece só com um vídeo, é problema daquele vídeo.</p></div></details>
+    <details class="fix"><summary>"python não é reconhecido" ou "comando não encontrado"</summary><div class="inner"><p>Faltou o Passo 0. Rode os dois comandos dele (entrar na pasta e ativar) e tente de novo.</p></div></details>
+  </div>
+
+  <div class="card" style="display:grid;gap:12px">
+    <h3 style="font-size:22px">Resumo em uma folha</h3>
+    <p class="small">Guarde esta sequência. É o dia a dia inteiro.</p>
+    <div class="cmd"><code><span class="c"># 0. abrir</span>
+cd &lt;pasta do projeto&gt;\fabrica
+.venv\Scripts\activate
+<span class="c"># 1. escrever a linha 004 na planilha Google (publication_status = PENDING)</span>
+<span class="c"># 2. conferir</span>
+python -m kids_story_factory dry-run --story-id 004
+<span class="c"># 3. criar</span>
+python -m kids_story_factory generate --story-id 004 --mode STAGING
+<span class="c"># 4. assistir output\videos\004.mp4 e aprovar</span>
+python -m kids_story_factory approve --story-id 004 --by "Seu Nome"
+<span class="c"># 5. publicar e depois deixar Público no YouTube Studio</span>
+python -m kids_story_factory upload --story-id 004 --mode STAGING --set pipeline.enable_upload=true</code><button type="button">Copiar</button></div>
+  </div>
+</section>
+
+<!-- ======================= TAREFAS ======================= -->
+<section class="panel" id="tarefas" role="tabpanel" aria-labelledby="tab-tarefas" hidden>
+
+  <div class="card progress">
+    <div class="row"><h2 style="font-size:28px">Suas tarefas</h2><span class="big" id="prog-num">0%</span></div>
+    <div class="bar" aria-hidden="true"><span id="prog-bar"></span></div>
+    <p class="small">Marque cada item quando terminar. O progresso fica salvo neste navegador (se abrir em outro computador, as marcações não aparecem lá).</p>
+  </div>
+
+  <!-- TAREFA 1 -->
+  <article class="card task" data-task="yt">
+    <div class="task-head">
+      <div class="badge" style="background:var(--warn-soft)"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="var(--warn)"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg></div>
+      <div><h3>Preparar o canal no YouTube</h3><p>Uma vez só, antes do primeiro vídeo de verdade.</p></div>
+      <span class="mini" data-mini>0/0</span>
+    </div>
+    <ul class="checks">
+      <li class="group-label">Decidir</li>
+      <li><label><input type="checkbox" id="yt-1"><span><span class="t">Escolher o nome do canal</span><span class="d">Curto, fácil de falar e de soletrar. Pesquise no YouTube e no Instagram se já existe.</span></span></label></li>
+      <li><label><input type="checkbox" id="yt-2"><span><span class="t">Escolher o @ (identificador)</span><span class="d">De preferência o mesmo @ no YouTube e no Instagram, ex.: @sua_marca.</span></span></label></li>
+      <li class="group-label">Criar</li>
+      <li><label><input type="checkbox" id="yt-3"><span><span class="t">Criar o canal como "Conta de marca"</span><span class="d">No YouTube: foto de perfil → Configurações → <b>Criar um novo canal</b>. Conta de marca permite que mais de uma pessoa administre.</span></span></label></li>
+      <li><label><input type="checkbox" id="yt-4"><span><span class="t">Adicionar outras pessoas que vão ajudar (opcional)</span><span class="d">YouTube Studio → Configurações → Permissões → Convidar.</span></span></label></li>
+      <li><label><input type="checkbox" id="yt-5"><span><span class="t">Verificar o canal por telefone</span><span class="d">Em youtube.com/verify. Sem isso o canal não aceita capas personalizadas.</span></span></label></li>
+      <li><label><input type="checkbox" id="yt-6"><span><span class="t">Se o canal for de conteúdo infantil: marcar "Feito para crianças"</span><span class="d">Studio → Configurações → Canal → Configurações avançadas. É obrigatório por lei para conteúdo infantil.</span></span></label></li>
+      <li class="group-label">Deixar bonito</li>
+      <li><label><input type="checkbox" id="yt-7"><span><span class="t">Foto de perfil e banner</span><span class="d">Use o logo da sua marca (o mesmo de <code class="inline">aulas-tecnicas/brand/</code>).</span></span></label></li>
+      <li><label><input type="checkbox" id="yt-8"><span><span class="t">Escrever a descrição do canal</span><span class="d">Para quem é, o que a pessoa aprende ou ganha assistindo e a cada quanto tempo sai vídeo novo.</span></span></label></li>
+      <li><label><input type="checkbox" id="yt-9"><span><span class="t">Criar playlists</span><span class="d">Uma por assunto ou série. Ajuda o público a maratonar.</span></span></label></li>
+      <li class="group-label">Ligar ao app</li>
+      <li><label><input type="checkbox" id="yt-10"><span><span class="t">Conectar o app ao canal</span><span class="d">Rode o <code class="inline">youtube-auth</code> (ou o botão em "Conexões e ajuda") escolhendo o canal certo. A partir daí os vídeos vão para lá.</span></span></label></li>
+      <li><label><input type="checkbox" id="yt-11"><span><span class="t">Publicar o primeiro vídeo (como privado, para conferir)</span></span></label></li>
+    </ul>
+  </article>
+
+  <!-- TAREFA 2 -->
+  <article class="card task" data-task="ig">
+    <div class="task-head">
+      <div class="badge" style="background:var(--lantern-soft)"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" stroke="var(--lantern-ink)" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="var(--lantern-ink)" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="var(--lantern-ink)"/></svg></div>
+      <div><h3>Preparar o perfil no Instagram</h3><p>Onde as pessoas descobrem seus vídeos curtos e mandam mensagem.</p></div>
+      <span class="mini" data-mini>0/0</span>
+    </div>
+    <ul class="checks">
+      <li class="group-label">Criar</li>
+      <li><label><input type="checkbox" id="ig-1"><span><span class="t">Criar a conta com o mesmo nome e @ do YouTube</span></span></label></li>
+      <li><label><input type="checkbox" id="ig-2"><span><span class="t">Transformar em conta profissional (Criador ou Empresa)</span><span class="d">Configurações → Tipo de conta. Libera estatísticas, botão de contato e a publicação de Reels pelo app.</span></span></label></li>
+      <li><label><input type="checkbox" id="ig-3"><span><span class="t">Bio clara + link do canal do YouTube</span><span class="d">Diga em uma frase o que você oferece e para quem. Ex.: "Dicas rápidas de [seu assunto] toda semana. Vídeos completos no YouTube 👇"</span></span></label></li>
+      <li class="group-label">Conteúdo</li>
+      <li><label><input type="checkbox" id="ig-4"><span><span class="t">Definir o formato dos posts</span><span class="d">Vídeos do YouTube são deitados (16:9); Reels são em pé (9:16). Um vídeo em pé de até 3 min serve para Reels e Shorts ao mesmo tempo.</span></span></label></li>
+      <li><label><input type="checkbox" id="ig-5"><span><span class="t">Anexar o corte em pé</span><span class="d">O app aceita uma versão em pé (9:16) no painel 📸 Instagram (Reels) de cada vídeo.</span></span></label></li>
+      <li><label><input type="checkbox" id="ig-6"><span><span class="t">Publicar um trecho de cada vídeo que já existe</span><span class="d">Um trecho em pé, com o convite para ver o vídeo completo.</span></span></label></li>
+      <li><label><input type="checkbox" id="ig-7"><span><span class="t">Montar um calendário simples</span><span class="d">Ex.: 1 vídeo novo por semana + 2 Reels curtos.</span></span></label></li>
+      <li><label><input type="checkbox" id="ig-8"><span><span class="t">Criar respostas rápidas para as mensagens mais comuns</span><span class="d">As perguntas que seus clientes mais fazem.</span></span></label></li>
+    </ul>
+  </article>
+
+  <!-- TAREFA 3 -->
+  <article class="card task" data-task="biz">
+    <div class="task-head">
+      <div class="badge" style="background:var(--moon-soft)"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="var(--moon)"/><rect x="9" y="17.5" width="6" height="2" rx="1" fill="var(--moon)"/><rect x="10" y="20.5" width="4" height="1.5" rx=".75" fill="var(--moon)"/></svg></div>
+      <div><h3>Planejar o canal</h3><p>Para quem você fala, com que frequência e quanto vai gastar.</p></div>
+      <span class="mini" data-mini>0/0</span>
+    </div>
+    <ul class="checks">
+      <li class="group-label">Público e assunto</li>
+      <li><label><input type="checkbox" id="biz-1"><span><span class="t">Escrever quem é o seu público</span><span class="d">Idade, profissão, o que essa pessoa quer resolver. Escolha um público para começar.</span></span></label></li>
+      <li><label><input type="checkbox" id="biz-2"><span><span class="t">Listar 10 ideias de vídeo</span><span class="d">O agente <code class="inline">pesquisador-de-tendencias</code> do Claude Code sugere assuntos em alta no seu nicho.</span></span></label></li>
+      <li><label><input type="checkbox" id="biz-3"><span><span class="t">Definir a frequência</span><span class="d">Melhor 1 vídeo por semana sempre do que 5 numa semana e nenhum no mês seguinte.</span></span></label></li>
+      <li class="group-label">Custos</li>
+      <li><label><input type="checkbox" id="biz-4"><span><span class="t">Definir o teto de gasto por vídeo</span><span class="d">Em <code class="inline">config/settings.yaml</code> → <code class="inline">budget.max_story_cost_usd</code>. O app mostra a estimativa antes de gastar.</span></span></label></li>
+      <li><label><input type="checkbox" id="biz-5"><span><span class="t">Conferir o limite mensal de narração</span><span class="d">Cada plano da ElevenLabs tem um limite de caracteres por mês. Veja quantos vídeos cabem no seu.</span></span></label></li>
+      <li><label><input type="checkbox" id="biz-6"><span><span class="t">Colocar limite de gasto nas contas</span><span class="d">OpenAI e ElevenLabs permitem limite mensal. Evita surpresa na fatura.</span></span></label></li>
+      <li class="group-label">Cuidados</li>
+      <li><label><input type="checkbox" id="biz-7"><span><span class="t">Ler as regras de conteúdo</span><span class="d"><code class="inline">docs/regras-de-conteudo.md</code>: convite no começo e no fim, IA, fontes, direitos autorais e LGPD.</span></span></label></li>
+      <li><label><input type="checkbox" id="biz-8"><span><span class="t">Mostrar os 2 ou 3 primeiros vídeos a pessoas de confiança</span><span class="d">Peça opinião sincera e anote o que confundiu.</span></span></label></li>
+    </ul>
+
+    <div class="notes" style="display:grid;gap:8px">
+      <label for="biz-notes"><b>Suas anotações e ideias</b> <span class="small">(ficam salvas neste navegador)</span></label>
+      <textarea id="biz-notes" placeholder="Ex.: o público pediu um vídeo sobre…"></textarea>
+    </div>
+  </article>
+</section>
+
+</main>
+
+<footer><div class="wrap">Manual do app · Fábrica de Vídeos com IA. Dúvidas sobre comandos: veja o README da pasta fabrica.</div></footer>
+
+<script>
+(function(){
+  var KEY='manual-do-app-v1';
+  var store={};
+  try{store=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){store={}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
+
+  /* Abas */
+  var tabs=[document.getElementById('tab-manual'),document.getElementById('tab-tarefas')];
+  function show(id,push){
+    tabs.forEach(function(t){
+      var on=t.getAttribute('aria-controls')===id;
+      t.setAttribute('aria-selected',on);
+      document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
+    });
+    if(push){try{history.replaceState(null,'','#'+id)}catch(e){}}
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.getAttribute('aria-controls'),true)})});
+  if(location.hash==='#tarefas')show('tarefas');
+
+  /* Botões copiar */
+  document.querySelectorAll('.cmd button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var text=b.previousElementSibling.innerText;
+      var done=function(){b.textContent='Copiado ✓';b.classList.add('done');setTimeout(function(){b.textContent='Copiar';b.classList.remove('done')},1800)};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback(text);done()})}
+      else{fallback(text);done()}
+    });
+  });
+  function fallback(text){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove()}
+
+  /* Checklists */
+  var boxes=document.querySelectorAll('.checks input[type=checkbox]');
+  boxes.forEach(function(b){
+    if(store[b.id])b.checked=true;
+    b.addEventListener('change',function(){store[b.id]=b.checked;save();update()});
+  });
+  function update(){
+    var all=document.querySelectorAll('#tarefas .checks input'),n=0;
+    all.forEach(function(b){if(b.checked)n++});
+    var pct=all.length?Math.round(n/all.length*100):0;
+    document.getElementById('prog-num').textContent=pct+'%';
+    document.getElementById('prog-bar').style.width=pct+'%';
+    document.getElementById('tab-count').textContent=n+'/'+all.length;
+    document.querySelectorAll('.task').forEach(function(t){
+      var bs=t.querySelectorAll('.checks input'),k=0;bs.forEach(function(b){if(b.checked)k++});
+      t.querySelector('[data-mini]').textContent=k+' de '+bs.length;
+    });
+  }
+  update();
+
+  var notes=document.getElementById('biz-notes');
+  notes.value=store.notes||'';
+  notes.addEventListener('input',function(){store.notes=notes.value;save()});
+
+  /* Céu estrelado */
+  var c=document.getElementById('stars'),ctx=c.getContext('2d'),stars=[],reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){
+    var r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;
+    c.width=r.width*d;c.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);
+    stars=[];var count=Math.round(r.width*r.height/5200);
+    for(var i=0;i<count;i++)stars.push({x:Math.random()*r.width,y:Math.random()*r.height,r:Math.random()*1.3+.3,p:Math.random()*6.28,s:.4+Math.random()*1.2});
+    draw(0);
+  }
+  function draw(t){
+    var w=c.width/(window.devicePixelRatio||1),h=c.height/(window.devicePixelRatio||1);
+    ctx.clearRect(0,0,w,h);
+    var mx=w-90,my=70;
+    var g=ctx.createRadialGradient(mx,my,10,mx,my,120);g.addColorStop(0,'rgba(252,239,217,.35)');g.addColorStop(1,'rgba(252,239,217,0)');
+    ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+    ctx.fillStyle='#FCEFD9';ctx.beginPath();ctx.arc(mx,my,30,0,6.2832);ctx.fill();
+    ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--night');ctx.beginPath();ctx.arc(mx+13,my-8,27,0,6.2832);ctx.fill();
+    stars.forEach(function(s){
+      var a=.35+.65*Math.abs(Math.sin(s.p+t/1000*s.s));
+      ctx.fillStyle='rgba(255,255,255,'+a.toFixed(2)+')';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.2832);ctx.fill();
+    });
+  }
+  size();window.addEventListener('resize',size);
+  if(!reduce){(function loop(t){draw(t);requestAnimationFrame(loop)})(0)}
+})();
+</script>

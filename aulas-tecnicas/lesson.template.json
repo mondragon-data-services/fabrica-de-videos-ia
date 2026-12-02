@@ -1,0 +1,48 @@
+{
+  "source": "<gravacao.mp4>",
+  "transcript": "transcripts/<gravacao>.json",
+  "deck_dir": "deck",
+
+  "kicker": "AULA PRÁTICA",
+  "title": "<Título curto da aula (cabe em 2 linhas grandes)>",
+  "subtitle": "<Uma linha: o que a pessoa aprende>",
+  "header": "<Título · subtítulo curto (cabeçalho dos slides emoldurados)>",
+
+  "face": {"size": 258, "positions": {"A": [1648, 762], "B": [1648, 12]}},
+  "layouts": {
+    "app_A": {"crop": [300, 122, 1614, 908], "face": "A"},
+    "app_B": {"crop": [300, 122, 1614, 908], "face": "B", "patch": [1590, 0, 330, 192, "0xF9F9F6"]},
+    "ide": {"crop": [300, 272, 1320, 742], "face": "B"},
+    "broll": {"slides": true, "face": "A"},
+    "slides": {"slides": true, "face": "B"}
+  },
+  "sections": [
+    [0.0, 12.0, "app_A"],
+    [12.0, 9999.0, "slides"]
+  ],
+  "broll": [],
+  "slides": [[0.0, 1]],
+  "drop": [],
+
+  "hook": {
+    "layout": "app_A",
+    "ranges": [],
+    "callout": {"kicker": "<TEMA>", "text": "<A ideia central em 4-6 palavras>", "sub": "<o porquê em uma linha>"}
+  },
+  "chapters": [
+    {"at": null, "title": "<Capítulo 1>", "subtitle": "<uma linha>", "youtube": "<título do capítulo no YouTube>"}
+  ],
+  "markers": [],
+  "callouts": [],
+  "caption_fixes": [],
+
+  "endcard": {"question": "Comenta aí: <pergunta que puxa comentários>"},
+  "thumbnail": {"kicker": "<TEMA EM DOURADO>", "line1": "<LINHA 1>", "line2": "<LINHA 2>", "pill": "<GANCHO!>",
+                "art_slide": 1, "art_crop": [700, 0, 1376, 736]},
+  "youtube": {
+    "title": "<Título do vídeo, até 100 caracteres>",
+    "intro_chapter": "Introdução",
+    "description": "<Parágrafo de abertura>\n\nNesta aula:\n• ...\n\n📁 Código completo: LINK_DO_GITHUB",
+    "tags": []
+  }
+}

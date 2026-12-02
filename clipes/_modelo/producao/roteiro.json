@@ -1,0 +1,23 @@
+{
+ "titulo": "PREENCHER",
+ "voz": {
+  "voice_id": "PREENCHER",
+  "nome": "PREENCHER",
+  "modelo": "eleven_v3",
+  "tempo": 1.2
+ },
+ "fonte": {
+  "resumo": "PREENCHER",
+  "url": "PREENCHER"
+ },
+ "segmentos": [
+  {
+   "id": "abertura",
+   "texto": "PREENCHER gancho | convite curto (só visual ou uma frase)"
+  },
+  {
+   "id": "fecho",
+   "texto": "PREENCHER fecho | convite: curte, segue no Instagram e se inscreve no YouTube | chamada do serviço (só se configurada)"
+  }
+ ]
+}

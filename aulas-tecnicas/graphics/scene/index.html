@@ -1,0 +1,443 @@
+<!doctype html>
+<!--
+  Narrated-lesson scene engine. The design is fixed (STYLE.md §9); each scene only supplies a JSON spec
+  (<script id="spec">): chapter chip + elements (text, card, arrow, list, terminal, code, image, pin) with the second at which each
+  one appears. aula_video/narrated.py generates graphics/scene -> edit/scenes/<id>/index.html (__DURATION__ and
+  __SPEC__ are replaced there) and renders it with HyperFrames.
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>narrated scene</title>
+    <script src="assets/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/brand.css" />
+    <style>
+      body { margin: 0; background: var(--brand-painel); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden;
+              background: radial-gradient(ellipse at 38% 38%, var(--brand-fundo-claro) 0%, var(--brand-fundo) 52%, var(--brand-fundo-escuro) 100%); }
+      #scene { position: absolute; inset: 0; }
+      #stage { position: absolute; inset: 0; }
+      #brand-icon { position: absolute; left: 50px; top: 30px; width: 58px; height: 50px; }
+      #brand-icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
+      #brand-name { position: absolute; left: 124px; top: 24px; font-family: "Brand Display"; font-size: 40px; color: #fff; white-space: nowrap; }
+      #brand-sub { position: absolute; left: 126px; top: 70px; font-family: "Brand Sans"; font-size: 20px; color: var(--brand-texto-secundario); white-space: nowrap; }
+      #chip { position: absolute; right: 56px; top: 34px; height: 46px; display: flex; align-items: center; gap: 14px; }
+      #chip-text { font-family: "Brand Sans"; font-weight: 700; font-size: 20px; letter-spacing: 3px; color: var(--brand-destaque); white-space: nowrap; }
+      #chip-dots { display: flex; gap: 8px; }
+      .dot { width: 12px; height: 12px; border-radius: 6px; background: rgba(197, 205, 224, 0.28); }
+      .dot.on { background: var(--brand-destaque); }
+      .dot.cur { width: 30px; }
+      .el { position: absolute; box-sizing: border-box; }
+      .txt { font-family: "Brand Sans"; color: #fff; white-space: pre-wrap; }
+      .txt .g { color: var(--brand-destaque); font-weight: 700; }
+      .txt .m { font-family: "Brand Mono"; font-weight: 700; color: var(--brand-destaque); background: rgba(255, 255, 255, 0.08); padding: 0 10px; border-radius: 8px; }
+      .f-title { font-family: "Brand Title"; text-transform: uppercase; line-height: 1.0; }
+      .f-num { font-family: "Brand Num"; text-transform: uppercase; line-height: 1.0; }
+      .f-mono { font-family: "Brand Mono"; }
+      .f-display { font-family: "Brand Display"; }
+      .card { border-radius: 22px; background: rgba(255, 255, 255, 0.07); border: 2px solid rgba(227, 185, 100, 0.55);
+              box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35); display: flex; align-items: center; padding: 0 30px; gap: 24px; overflow: hidden; }
+      .card .ic { font-family: "Brand Emoji", "Brand Sans"; flex: none; line-height: 1; }
+      .card .tx { flex: 1; min-width: 0; }
+      .card .ti { font-family: "Brand Title"; text-transform: uppercase; color: #fff; line-height: 1.02; }
+      .card .su { font-family: "Brand Sans"; color: var(--brand-texto-secundario); line-height: 1.25; margin-top: 6px; white-space: pre-line; }
+      .card .su .g { color: var(--brand-destaque); font-weight: 700; }
+      .card .su .m { font-family: "Brand Mono"; font-weight: 700; color: var(--brand-destaque); }
+      .card .bd { position: absolute; right: 16px; top: 14px; padding: 4px 16px; border-radius: 20px; font-family: "Brand Sans"; font-weight: 700;
+                  font-size: 22px; letter-spacing: 2px; background: var(--brand-destaque); color: var(--brand-painel); }
+      .card.col { flex-direction: column; justify-content: center; text-align: center; padding: 20px; gap: 12px; }
+      .card.col .tx { flex: none; width: 100%; }
+      .row { display: flex; align-items: center; gap: 22px; }
+      .mark { flex: none; width: 54px; height: 54px; border-radius: 27px; display: flex; align-items: center; justify-content: center;
+              font-family: "Brand Sans"; font-weight: 700; font-size: 32px; color: var(--brand-painel); }
+      #arrows { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
+      .win { border-radius: 18px; background: #0d1117; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); overflow: hidden;
+             border: 1px solid rgba(255, 255, 255, 0.10); }
+      .bar { height: 54px; background: #161b26; display: flex; align-items: center; padding: 0 22px; gap: 10px;
+             font-family: "Brand Sans"; font-size: 22px; color: #8791ab; }
+      .bar i { width: 15px; height: 15px; border-radius: 8px; display: block; }
+      .bar span { margin-left: 14px; }
+      .body { position: absolute; left: 0; right: 0; top: 54px; bottom: 0; overflow: hidden; }
+      .inner { position: absolute; left: 0; right: 0; top: 0; padding: 20px 28px; box-sizing: border-box; }
+      .ln { font-family: "Brand Mono"; white-space: pre; display: block; overflow: hidden; }
+      .ln .p { color: var(--brand-destaque); font-weight: 700; }
+      .ln.out { color: var(--brand-texto-secundario); } .ln.ok { color: #4ade80; } .ln.dim { color: #6b7590; } .ln.hl { color: var(--brand-destaque); font-weight: 700; }
+      .ln.warn { color: #fb923c; } .ln.cmd { color: #ffffff; font-weight: 700; }
+      .ty { display: inline-block; overflow: hidden; white-space: pre; vertical-align: top; }
+      .cl { font-family: "Brand Mono"; white-space: pre; position: relative; display: flex; }
+      .cl .no { flex: none; width: 56px; color: #4b5470; text-align: right; padding-right: 20px; }
+      .cl .cd { flex: 1; color: #d6deeb; }
+      .cl .cm { color: #6b7a99; font-style: normal; } .cl .kw { color: var(--brand-destaque); font-weight: 700; } .cl .st { color: #7dd3fc; }
+      .cl .ky { color: var(--brand-destaque); } .cl .nu { color: #fb923c; }
+      .hlbar { position: absolute; left: 0; right: 0; background: rgba(227, 185, 100, 0.16); border-left: 6px solid var(--brand-destaque); border-radius: 4px; }
+      .note { position: absolute; font-family: "Brand Sans"; color: #fff; line-height: 1.3; background: rgba(18, 24, 38, 0.96);
+              border: 2px solid var(--brand-destaque); border-radius: 18px; padding: 22px 28px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); }
+      .note .g { color: var(--brand-destaque); font-weight: 700; }
+      .pic { overflow: hidden; border: 3px solid rgba(227, 185, 100, 0.75); box-shadow: 0 22px 60px rgba(0, 0, 0, 0.5); background: var(--brand-fundo-escuro); }
+      .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .pin { position: absolute; box-sizing: border-box; font-family: "Brand Sans"; font-weight: 700; color: #fff; white-space: pre; line-height: 1.2;
+             background: rgba(18, 24, 38, 0.95); border: 2px solid var(--brand-destaque); border-radius: 40px; padding: 10px 24px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); }
+      .pin .g { color: var(--brand-destaque); }
+      .pin .m { font-family: "Brand Mono"; color: var(--brand-destaque); }
+      #over { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
+      .note .m { font-family: "Brand Mono"; font-weight: 700; color: var(--brand-destaque); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="scene" data-start="0" data-width="1920" data-height="1080" data-duration="__DURATION__">
+      <div id="scene" class="clip" data-start="0" data-duration="__DURATION__">
+        <div id="brand-icon"><img src="assets/icon_gold.png" alt="" /></div>
+        <div id="brand-name" data-brand="nome" data-brand-upper>SUA MARCA</div>
+        <div id="brand-sub"></div>
+        <div id="chip"><div id="chip-text"></div><div id="chip-dots"></div></div>
+        <svg id="arrows" viewBox="0 0 1920 1080"><defs></defs></svg>
+        <div id="stage"></div>
+        <svg id="over" viewBox="0 0 1920 1080"></svg>
+      </div>
+    </div>
+    <script type="application/json" id="spec">__SPEC__</script>
+    <script src="assets/brand.js"></script>
+    <script>
+      const spec = JSON.parse(document.getElementById("spec").textContent);
+      const tl = gsap.timeline({ paused: true });
+      const stage = document.getElementById("stage");
+      const svg = document.getElementById("arrows");
+      const B = (window.BRAND && window.BRAND.cores) || {};
+      const COLORS = { gold: B.destaque || "#e3b964", white: "#ffffff", soft: B.texto_secundario || "#c5cde0",
+                       red: B.botao_inscrever || "#e62117", blue: B.botao_curtir || "#2d7ff9", green: "#4ade80",
+                       orange: "#fb923c", dim: "#8791ab", navy: B.fundo || "#1c2437" };
+      const col = (c) => COLORS[c] || c || "#ffffff";
+      const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      // *gold* and `code` inline markup
+      const rich = (s) => esc(s).replace(/`([^`]+)`/g, '<span class="m">$1</span>').replace(/\*([^*]+)\*/g, '<span class="g">$1</span>');
+      const px = (v) => (typeof v === "number" ? v + "px" : v);
+
+      document.getElementById("brand-sub").textContent = spec.header || "";
+      if (spec.chip) {
+        document.getElementById("chip-text").textContent = spec.chip.text || "";
+        const dots = document.getElementById("chip-dots");
+        for (let i = 1; i <= (spec.chip.n || 0); i++) {
+          const d = document.createElement("div");
+          d.className = "dot" + (i < spec.chip.i ? " on" : "") + (i === spec.chip.i ? " on cur" : "");
+          dots.appendChild(d);
+        }
+      }
+
+      function box(e, cls) {
+        const n = document.createElement("div");
+        n.className = "el " + (cls || "");
+        n.style.left = px(e.x || 0); n.style.top = px(e.y || 0);
+        if (e.w != null) n.style.width = px(e.w);
+        if (e.h != null) n.style.height = px(e.h);
+        stage.appendChild(n);
+        return n;
+      }
+
+      // entrance + optional exit
+      function reveal(n, e) {
+        const at = e.at || 0, a = e.anim || "fade";
+        const to = { opacity: e.opacity == null ? 1 : e.opacity, x: 0, y: 0, scale: 1, duration: 0.5, ease: "power3.out" };
+        let from = { opacity: 0, x: 0, y: 0, scale: 1 };
+        if (a === "rise") from = { opacity: 0, x: 0, y: 36, scale: 1 };
+        else if (a === "drop") from = { opacity: 0, x: 0, y: -36, scale: 1 };
+        else if (a === "left") from = { opacity: 0, x: -90, y: 0, scale: 1 };
+        else if (a === "right") from = { opacity: 0, x: 90, y: 0, scale: 1 };
+        else if (a === "pop") { from = { opacity: 0, x: 0, y: 0, scale: 0.82 }; to.ease = "back.out(1.7)"; }
+        else to.duration = 0.4;
+        tl.fromTo(n, from, to, at);
+        if (e.out != null) tl.to(n, { opacity: 0, duration: 0.35, ease: "power1.in" }, e.out);
+        (e.fx || []).forEach((f) => {
+          if (f.type === "pulse") tl.fromTo(n, { scale: 1 }, { scale: 1.08, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.inOut" }, f.at);
+          if (f.type === "shake") tl.fromTo(n, { x: 0 }, { x: 14, duration: 0.07, yoyo: true, repeat: 5, ease: "sine.inOut" }, f.at);
+          if (f.type === "dim") tl.to(n, { opacity: f.to == null ? 0.3 : f.to, duration: 0.4 }, f.at);
+          if (f.type === "show") tl.to(n, { opacity: 1, duration: 0.4 }, f.at);
+        });
+      }
+
+      function mkText(e) {
+        const n = box(e, "txt" + (e.font ? " f-" + e.font : ""));
+        n.style.fontSize = px(e.size || 44);
+        n.style.color = col(e.color);
+        n.style.textAlign = e.align || "left";
+        if (e.lh) n.style.lineHeight = e.lh;
+        if (e.weight) n.style.fontWeight = e.weight;
+        if (e.spacing) n.style.letterSpacing = px(e.spacing);
+        if (e.bg) { n.style.background = col(e.bg); n.style.padding = e.pad || "10px 28px"; n.style.borderRadius = "40px"; n.style.width = "auto"; }
+        n.innerHTML = rich(e.text);
+        return n;
+      }
+
+      function mkCard(e) {
+        const col_ = e.layout === "col";
+        const n = box(e, "card" + (col_ ? " col" : ""));
+        if (e.accent) n.style.borderColor = col(e.accent);
+        if (e.fill) n.style.background = col(e.fill);
+        if (e.dashed) n.style.borderStyle = "dashed";
+        const size = e.size || 1;
+        let h = "";
+        if (e.icon) h += `<div class="ic" style="font-size:${(e.iconSize || 84) * size}px">${esc(e.icon)}</div>`;
+        h += `<div class="tx">`;
+        if (e.title) h += `<div class="ti" style="font-size:${(e.titleSize || 58) * size}px;${e.titleColor ? "color:" + col(e.titleColor) : ""}">${rich(e.title)}</div>`;
+        if (e.sub) h += `<div class="su" style="font-size:${(e.subSize || 36) * size}px">${rich(e.sub)}</div>`;
+        h += `</div>`;
+        if (e.badge) h += `<div class="bd" style="${e.badgeColor ? "background:" + col(e.badgeColor) : ""}">${esc(e.badge)}</div>`;
+        n.innerHTML = h;
+        return n;
+      }
+
+      function mkPanel(e) {
+        const n = box(e, "card");
+        n.style.display = "block"; n.style.padding = "20px 30px";
+        if (e.accent) n.style.borderColor = col(e.accent);
+        if (e.fill) n.style.background = col(e.fill);
+        if (e.dashed) n.style.borderStyle = "dashed";
+        n.innerHTML = e.title ? `<div class="ti" style="font-size:${e.titleSize || 46}px;color:${col(e.titleColor || "gold")}">${rich(e.title)}</div>` : "";
+        return n;
+      }
+
+      function mkList(e) {
+        const n = box(e, "");
+        const gap = e.gap || 26, size = e.size || 42;
+        let y = 0;
+        (e.items || []).forEach((it) => {
+          const r = document.createElement("div");
+          r.className = "el row txt";
+          r.style.left = "0px"; r.style.top = y + "px"; r.style.fontSize = size + "px"; r.style.width = px(e.w || 1000);
+          const m = it.mark === undefined ? "•" : it.mark;
+          const mc = it.mc || (m === "✓" ? "green" : m === "✗" ? "red" : "gold");
+          r.innerHTML = `<div class="mark" style="background:${col(mc)};width:${size * 1.25}px;height:${size * 1.25}px;border-radius:${size}px;font-size:${size * 0.8}px">${esc(m)}</div><div>${rich(it.t)}</div>`;
+          n.appendChild(r);
+          tl.fromTo(r, { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, it.at == null ? e.at || 0 : it.at);
+          if (it.fx === "shake") tl.fromTo(r, { x: 0 }, { x: 12, duration: 0.07, yoyo: true, repeat: 5 }, it.at + 0.4);
+          y += size * 1.25 + gap;
+        });
+        return n;
+      }
+
+      let arrowCount = 0;
+      function mkArrow(e) {
+        const ns = "http://www.w3.org/2000/svg";
+        const c = col(e.color || "gold"), id = "ah" + (arrowCount += 1);
+        const g = document.createElementNS(ns, "g");
+        const mk = document.createElementNS(ns, "marker");
+        mk.setAttribute("id", id); mk.setAttribute("viewBox", "0 0 10 10"); mk.setAttribute("refX", "7"); mk.setAttribute("refY", "5");
+        mk.setAttribute("markerWidth", "5"); mk.setAttribute("markerHeight", "5"); mk.setAttribute("orient", "auto-start-reverse");
+        const mp = document.createElementNS(ns, "path"); mp.setAttribute("d", "M0 0L10 5L0 10z"); mp.setAttribute("fill", c); mk.appendChild(mp);
+        svg.querySelector("defs").appendChild(mk);
+        const p = document.createElementNS(ns, "path");
+        const bend = e.bend || 0, mx = (e.x1 + e.x2) / 2, my = (e.y1 + e.y2) / 2;
+        const dx = e.x2 - e.x1, dy = e.y2 - e.y1, len = Math.hypot(dx, dy) || 1;
+        const cx = mx - (dy / len) * bend, cy = my + (dx / len) * bend;
+        p.setAttribute("d", bend ? `M${e.x1} ${e.y1} Q${cx} ${cy} ${e.x2} ${e.y2}` : `M${e.x1} ${e.y1} L${e.x2} ${e.y2}`);
+        p.setAttribute("fill", "none"); p.setAttribute("stroke", c); p.setAttribute("stroke-width", e.width || 6);
+        p.setAttribute("stroke-linecap", "round"); p.setAttribute("marker-end", `url(#${id})`);
+        if (e.both) p.setAttribute("marker-start", `url(#${id})`);
+        g.appendChild(p); svg.appendChild(g);
+        const L = p.getTotalLength();
+        if (e.dashed) { p.setAttribute("stroke-dasharray", "16 14"); tl.fromTo(g, { opacity: 0 }, { opacity: 1, duration: 0.5 }, e.at || 0); }
+        else {
+          p.setAttribute("stroke-dasharray", L);
+          tl.fromTo(p, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: e.dur || 0.7, ease: "power2.inOut" }, e.at || 0);
+          tl.fromTo(g, { opacity: 0 }, { opacity: 1, duration: 0.1 }, e.at || 0);
+        }
+        if (e.out != null) tl.to(g, { opacity: 0, duration: 0.35 }, e.out);
+        if (e.label) {
+          const t = document.createElement("div");
+          t.className = "el txt";
+          t.style.left = px(e.lx != null ? e.lx : cx - 200); t.style.top = px(e.ly != null ? e.ly : cy - 54);
+          t.style.width = "400px"; t.style.textAlign = "center"; t.style.fontSize = px(e.lsize || 28);
+          t.style.color = c; t.style.fontWeight = 700;
+          t.innerHTML = rich(e.label);
+          stage.appendChild(t);
+          reveal(t, { at: (e.at || 0) + 0.35, out: e.out, anim: "fade" });
+        }
+        return null;
+      }
+
+      function mkTerminal(e) {
+        const size = e.size || 26, lh = Math.round(size * 1.5);
+        const n = box(e, "win");
+        n.innerHTML = `<div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>${esc(e.title || "terminal")}</span></div><div class="body"><div class="inner"></div></div>`;
+        const inner = n.querySelector(".inner");
+        const capacity = Math.floor((e.h - 54 - 40) / lh);
+        let count = 0;
+        const lines = [];
+        (e.lines || []).forEach((l) => {
+          if (Array.isArray(l.t)) l.t.forEach((t, i) => lines.push({ ...l, t, at: l.at + i * (l.step || 0.1) }));
+          else lines.push(l);
+        });
+        lines.forEach((l) => {
+          const d = document.createElement("div");
+          d.className = "ln " + (l.k || "out");
+          d.style.fontSize = size + "px"; d.style.height = lh + "px"; d.style.lineHeight = lh + "px";
+          inner.appendChild(d);
+          if (l.k === "cmd") {
+            const prompt = l.prompt === undefined ? "$ " : l.prompt;
+            const chars = [...l.t].length;
+            d.innerHTML = `<span class="p">${esc(prompt)}</span><span class="ty">${esc(l.t)}</span>`;
+            const ty = d.querySelector(".ty");
+            const width = chars * size * 0.6;
+            const dur = l.dur || Math.min(2.6, Math.max(0.6, chars * 0.045));
+            tl.fromTo(d, { opacity: 0 }, { opacity: 1, duration: 0.05 }, l.at);
+            tl.fromTo(ty, { width: 0 }, { width: width + 4, duration: dur, ease: `steps(${chars})` }, l.at);
+          } else {
+            d.textContent = l.t;
+            tl.fromTo(d, { opacity: 0 }, { opacity: 1, duration: 0.08 }, l.at);
+          }
+          count += 1;
+          if (count > capacity) tl.to(inner, { y: -(count - capacity) * lh, duration: 0.12, ease: "none" }, l.at);
+        });
+        return n;
+      }
+
+      const SYNTAX = {
+        docker: (s) => {
+          const c = s.search(/(^|\s)#/);
+          let code = c >= 0 ? s.slice(0, c) : s, cm = c >= 0 ? s.slice(c) : "";
+          code = esc(code).replace(/^(FROM|RUN|COPY|CMD|ENV|USER|WORKDIR|ARG|EXPOSE|ENTRYPOINT|AS)\b/, "<span class='kw'>$1</span>");
+          code = code.replace(/(&quot;|")([^"]*)(")/g, `<span class='st'>"$2"</span>`);
+          return code + (cm ? `<span class='cm'>${esc(cm)}</span>` : "");
+        },
+        yaml: (s) => {
+          const c = s.search(/(^|\s)#/);
+          let code = c >= 0 ? s.slice(0, c) : s, cm = c >= 0 ? s.slice(c) : "";
+          code = esc(code).replace(/^(\s*-?\s*)([\w.\-/${}]+)(:)/, "$1<span class='ky'>$2</span>$3");
+          return code + (cm ? `<span class='cm'>${esc(cm)}</span>` : "");
+        },
+        python: (s) => {
+          const c = s.search(/(^|\s)#/);
+          let code = c >= 0 ? s.slice(0, c) : s, cm = c >= 0 ? s.slice(c) : "";
+          code = esc(code).replace(/\b(import|from|def|return|if|else|with|as|None|True|False|print|for|in)\b/g, "<span class='kw'>$1</span>");
+          code = code.replace(/("[^"]*")/g, "<span class='st'>$1</span>");
+          return code + (cm ? `<span class='cm'>${esc(cm)}</span>` : "");
+        },
+        sql: (s) => {
+          const c = s.indexOf("--");
+          let code = c >= 0 ? s.slice(0, c) : s, cm = c >= 0 ? s.slice(c) : "";
+          const KW = /\b(SELECT|TOP|FROM|JOIN|ON|WHERE|GROUP BY|ORDER BY|AS|DESC|ASC|AND|OR|SUM|COUNT|WITH|INCLUDE|CREATE|INDEX|SET|STATISTICS|OFF|NONCLUSTERED)\b/g;
+          // string literals first (so keywords inside them stay plain); the markup uses double quotes to avoid clashing with SQL quotes
+          code = code.split(/(N?'[^']*')/).map((part, i) => (i % 2 ? `<span class="st">${esc(part)}</span>` : esc(part).replace(KW, '<span class="kw">$1</span>'))).join("");
+          return code + (cm ? `<span class="cm">${esc(cm)}</span>` : "");
+        },
+        env: (s) => (s.trim().startsWith("#") ? `<span class='cm'>${esc(s)}</span>` : esc(s).replace(/^([A-Z_]+)(=)/, "<span class='ky'>$1</span>$2")),
+        plain: (s) => esc(s),
+      };
+
+      function mkCode(e) {
+        const size = e.size || 27, lh = Math.round(size * 1.52);
+        const n = box(e, "win");
+        n.innerHTML = `<div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>${esc(e.file || "")}</span></div><div class="body"><div class="inner" style="padding:20px 0"></div></div>`;
+        const inner = n.querySelector(".inner");
+        const fmt = SYNTAX[e.lang] || SYNTAX.plain;
+        const rows = [];
+        (e.lines || []).forEach((s, i) => {
+          const r = document.createElement("div");
+          r.className = "cl"; r.style.fontSize = size + "px"; r.style.height = lh + "px"; r.style.lineHeight = lh + "px";
+          const no = e.nums && e.nums[i] != null ? e.nums[i] : i + 1;
+          r.innerHTML = `<span class="no">${no === "" ? "" : esc(no)}</span><span class="cd">${fmt(s)}</span>`;
+          inner.appendChild(r); rows.push(r);
+        });
+        const hl = e.hl || [];
+        const base = e.dimTo == null ? 0.5 : e.dimTo;
+        rows.forEach((r) => tl.fromTo(r, { opacity: 0 }, { opacity: 1, duration: 0.5 }, (e.at || 0) + 0.05));
+        const bars = [];
+        hl.forEach((h, k) => {
+          const t = h.at, top = 20 + (h.a - 1) * lh, height = (h.b - h.a + 1) * lh;
+          const bar = document.createElement("div");
+          bar.className = "hlbar"; bar.style.top = top + "px"; bar.style.height = height + "px";
+          inner.appendChild(bar); bars.push(bar);
+          const next = hl[k + 1];
+          tl.fromTo(bar, { opacity: 0 }, { opacity: 1, duration: 0.3 }, t);
+          tl.to(bar, { opacity: 0, duration: 0.25 }, next ? next.at - 0.05 : (e.endAll != null ? e.endAll : spec.dur - 0.3));
+          rows.forEach((r, i) => {
+            const on = i + 1 >= h.a && i + 1 <= h.b;
+            tl.to(r, { opacity: on ? 1 : base, duration: 0.3 }, t);
+          });
+          if (h.note) {
+            const nt = document.createElement("div");
+            nt.className = "note"; nt.innerHTML = rich(h.note);
+            const nb = e.noteBox || [e.x + e.w + 40, e.y + 60, 500, 220];
+            nt.style.left = nb[0] + "px"; nt.style.top = (h.noteY != null ? h.noteY : nb[1]) + "px"; nt.style.width = nb[2] + "px";
+            nt.style.fontSize = (e.noteSize || 32) + "px";
+            stage.appendChild(nt);
+            tl.fromTo(nt, { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, t + 0.1);
+            tl.to(nt, { opacity: 0, duration: 0.3 }, next ? next.at - 0.05 : (e.noteOut != null ? e.noteOut : spec.dur - 0.3));
+          }
+        });
+        if (e.endAll != null) {
+          tl.to(rows, { opacity: 1, duration: 0.3 }, e.endAll);
+        }
+        return n;
+      }
+
+
+      // illustration (AI image) in a framed card; slow zoom keeps the picture alive for the whole scene
+      function mkImage(e) {
+        const n = box(e, "pic");
+        n.style.borderRadius = px(e.radius == null ? 26 : e.radius);
+        if (e.border === false) { n.style.border = "none"; n.style.boxShadow = "none"; }
+        const im = document.createElement("img");
+        im.src = e.src; im.alt = "";
+        im.style.objectPosition = e.focus || "50% 50%";
+        im.style.transformOrigin = e.origin || "50% 50%";
+        n.appendChild(im);
+        const z = e.zoom || [1.0, 1.05], at = e.at || 0;
+        tl.fromTo(im, { scale: z[0] }, { scale: z[1], duration: Math.max(1, spec.dur - at), ease: "none" }, at);
+        return n;
+      }
+
+      // label with a pulsing dot on a point of the illustration: x,y = the point; side = where the label goes (r|l|u|d)
+      const over = document.getElementById("over");
+      function mkPin(e) {
+        const ns = "http://www.w3.org/2000/svg";
+        const c = col(e.color || "gold"), side = e.side || "r", dist = e.dist == null ? 80 : e.dist, at = e.at || 0;
+        const g = document.createElementNS(ns, "g");
+        const lx = side === "r" ? e.x + dist : side === "l" ? e.x - dist : e.x;
+        const ly = side === "d" ? e.y + dist : side === "u" ? e.y - dist : e.y;
+        const line = document.createElementNS(ns, "line");
+        line.setAttribute("x1", e.x); line.setAttribute("y1", e.y); line.setAttribute("x2", lx); line.setAttribute("y2", ly);
+        line.setAttribute("stroke", c); line.setAttribute("stroke-width", 4); line.setAttribute("stroke-linecap", "round");
+        const ring = document.createElementNS(ns, "circle");
+        ring.setAttribute("cx", e.x); ring.setAttribute("cy", e.y); ring.setAttribute("r", 30); ring.setAttribute("fill", "none");
+        ring.setAttribute("stroke", c); ring.setAttribute("stroke-width", 4);
+        const dot = document.createElementNS(ns, "circle");
+        dot.setAttribute("cx", e.x); dot.setAttribute("cy", e.y); dot.setAttribute("r", 12); dot.setAttribute("fill", c);
+        dot.setAttribute("stroke", "#121826"); dot.setAttribute("stroke-width", 3);
+        g.appendChild(line); g.appendChild(ring); g.appendChild(dot);
+        over.appendChild(g);
+        const t = document.createElement("div");
+        t.className = "pin";
+        t.style.fontSize = px(e.size || 34); t.style.borderColor = c;
+        if (e.fill) t.style.background = col(e.fill);
+        t.innerHTML = rich(e.text);
+        if (side === "r") { t.style.left = lx + "px"; t.style.top = ly + "px"; gsap.set(t, { yPercent: -50 }); }
+        else if (side === "l") { t.style.right = (1920 - lx) + "px"; t.style.top = ly + "px"; gsap.set(t, { yPercent: -50 }); }
+        else if (side === "u") { t.style.left = lx + "px"; t.style.bottom = (1080 - ly) + "px"; gsap.set(t, { xPercent: -50 }); }
+        else { t.style.left = lx + "px"; t.style.top = ly + "px"; gsap.set(t, { xPercent: -50 }); }
+        stage.appendChild(t);
+        const L = line.getTotalLength();
+        line.setAttribute("stroke-dasharray", L);
+        tl.fromTo(g, { opacity: 0 }, { opacity: 1, duration: 0.1 }, at);
+        const so = e.x + " " + e.y;  // SVG elements scale around an explicit point (no CSS transform-box: it displaced the ring)
+        tl.fromTo(dot, { scale: 0, svgOrigin: so }, { scale: 1, svgOrigin: so, duration: 0.35, ease: "back.out(2.2)" }, at);
+        tl.fromTo(ring, { scale: 0.4, opacity: 1, svgOrigin: so }, { scale: 1.5, opacity: 0, svgOrigin: so, duration: 0.9, repeat: 1, ease: "power1.out" }, at);
+        tl.fromTo(line, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, at + 0.1);
+        tl.fromTo(t, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, at + 0.3);
+        if (e.out != null) { tl.to(g, { opacity: 0, duration: 0.35 }, e.out); tl.to(t, { opacity: 0, duration: 0.35 }, e.out); }
+        return null;
+      }
+
+      const BUILD = { text: mkText, card: mkCard, panel: mkPanel, list: mkList, terminal: mkTerminal, code: mkCode, image: mkImage };
+      (spec.els || []).forEach((e) => {
+        if (e.type === "arrow") { mkArrow(e); return; }
+        if (e.type === "pin") { mkPin(e); return; }
+        const n = BUILD[e.type](e);
+        if (e.type === "code") { reveal(n, { ...e, at: e.at || 0, anim: "rise" }); return; }
+        if (e.type === "list") { return; }
+        reveal(n, e);
+      });
+      window.__timelines["scene"] = tl;
+    </script>
+  </body>
+</html>

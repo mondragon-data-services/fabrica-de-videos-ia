@@ -1,0 +1,24 @@
+{
+  "descricao": "EXEMPLO de casos de referência (gabarito) para calibrar o inspetor. Troque pelos defeitos reais do seu primeiro loop, todos conferidos em recorte nativo: um inspetor bom precisa achar todos sem ter sido avisado. Os takes citados ficam em clipes/<seu-clipe>/assets/ia/takes/.",
+  "historico": [
+    "Anote aqui cada teste às cegas: data, quantos casos o inspetor achou e o que mudou no gabarito (um caso pode estar errado; confira em ampliação antes de culpar o inspetor)."
+  ],
+  "defeitos": [
+    {
+      "id": "braco-sem-origem",
+      "plano": "plano-lento",
+      "categorias": ["anatomia", "interpenetracao"],
+      "severidades": ["bloqueante", "grave"],
+      "inicio": 0.0,
+      "fim": 5.0
+    },
+    {
+      "id": "sujeito-anda-de-re",
+      "plano": "plano-veloz",
+      "categorias": ["fisica"],
+      "severidades": ["bloqueante"],
+      "inicio": 1.5,
+      "fim": 5.0
+    }
+  ]
+}

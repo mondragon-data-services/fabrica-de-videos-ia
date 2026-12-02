@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "elevenlabs": {
+      "type": "http",
+      "url": "https://api.elevenlabs.io/v1/mcp"
+    },
+    "elevenlabs-docs": {
+      "type": "http",
+      "url": "https://elevenlabs.io/_mcp/server"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+ "_formato": "Gerado por catalogar.py a partir de clipes/<clipe>/assets/bgm*.mp3 (trilhas originais que você gerou). Cada faixa: id, arquivo (relativo a clipes/), origem, duracao_s, bpm_pedido, bpm_medido, tom, receita (estilos pedidos ao gerar), partes [{rotulo, ini, fim}], lufs, voz_por_cima, custo estimado, tags e notas (editáveis à mão: catalogar.py preserva), licenca, receita_id.",
+ "atualizado_em": null,
+ "faixas": []
+}

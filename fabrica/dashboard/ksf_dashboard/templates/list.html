@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · Fábrica de Vídeos{% endblock %}
+{% block content %}
+<h2>{{ title }}</h2>
+{% if counts %}<p>{% for status, n in counts.items %}<span class="pill {{ status }}">{{ status }}: {{ n }}</span> {% endfor %}</p>{% endif %}
+<div class="card">
+<table>
+  <tr><th>Story</th><th>Title</th><th>Status</th><th>Error</th><th>Retries</th><th>Cost (USD)</th><th>Updated</th><th>YouTube</th></tr>
+  {% for r in rows %}
+  <tr>
+    <td><a href="/story/{{ r.story_id }}/">{{ r.story_id }}</a></td>
+    <td>{{ r.title|default:"—" }}</td>
+    <td><span class="pill {{ r.status }}">{{ r.status }}</span></td>
+    <td class="muted">{{ r.error_code|default:"" }}</td>
+    <td>{{ r.retry_count }}</td>
+    <td>{{ r.estimated_cost|floatformat:4 }}</td>
+    <td class="muted">{{ r.updated_at }}</td>
+    <td>{% if r.youtube_url %}<a href="{{ r.youtube_url }}" target="_blank" rel="noopener">{{ r.youtube_video_id }}</a>{% else %}<span class="muted">pending</span>{% endif %}</td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="8" class="muted">Nothing here yet. Run <code>python -m kids_story_factory batch</code>.</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}

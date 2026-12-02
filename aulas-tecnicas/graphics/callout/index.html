@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR" data-composition-variables='[
+  {"id":"kicker","type":"string","label":"Kicker","default":"CONCEITO"},
+  {"id":"text","type":"string","label":"Texto","default":"Conceito em uma linha"},
+  {"id":"sub","type":"string","label":"Detalhe","default":"Um detalhe curto que ajuda a lembrar"},
+  {"id":"accent","type":"color","label":"Cor","default":"#e3b964"}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>callout</title>
+    <script src="assets/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/brand.css" />
+    <style>
+      body { margin: 0; background: transparent; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+      #co-scene { position: absolute; inset: 0; }
+      #card { position: absolute; left: 70px; top: 70px; width: 820px; min-height: 150px; padding: 28px 36px 30px 36px;
+              box-sizing: border-box; border-radius: 20px; background: rgba(18, 24, 38, 0.94);
+              box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45); }
+      #dot { position: absolute; left: 36px; top: 38px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); }
+      #kicker { margin-left: 26px; font-family: "Brand Sans"; font-weight: 700; font-size: 24px; letter-spacing: 6px;
+                color: var(--accent); text-transform: uppercase; }
+      #text { margin-top: 10px; font-family: "Brand Title"; font-size: 66px; line-height: 1.02; color: #ffffff; }
+      #sub { margin-top: 12px; font-family: "Brand Sans"; font-size: 29px; line-height: 1.3; color: var(--brand-texto-secundario); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="callout" data-start="0" data-width="1920" data-height="1080" data-duration="5.5">
+      <div id="co-scene" class="clip" data-start="0" data-duration="5.5">
+        <div id="card">
+          <div id="dot"></div>
+          <div id="kicker" data-var-text="kicker">CONCEITO</div>
+          <div id="text" data-var-text="text">Embedding = 384 números</div>
+          <div id="sub" data-var-text="sub">Frases parecidas ficam perto no mapa do significado</div>
+        </div>
+      </div>
+    </div>
+    <script src="assets/brand.js"></script>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#card", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 0)
+        .fromTo("#dot", { scale: 0 }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, 0.3)
+        .fromTo("#kicker", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.25)
+        .fromTo("#text", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.3)
+        .fromTo("#sub", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.5)
+        .to("#card", { opacity: 0, x: -40, duration: 0.45, ease: "power2.in" }, 5.0);
+      window.__timelines["callout"] = tl;
+    </script>
+  </body>
+</html>

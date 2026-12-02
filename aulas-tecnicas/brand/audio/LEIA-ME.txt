@@ -1,0 +1,12 @@
+Assinatura sonora da marca, usada em todas as aulas:
+
+  bed.mp3     trilha de fundo em loop (lo-fi de estudo), baixa e com sidechain sob a voz
+  intro.mp3   vinheta da abertura (~3 s)
+  whoosh.mp3  transição das cartelas de capítulo (~1 s)
+
+Como criar (uma vez):
+  python aula.py marca-audio              gera com a sua chave ElevenLabs (Music + Sound Effects)
+  python aula.py marca-audio --sintetico  versões simples feitas com o FFmpeg, sem chave (para testar)
+
+Ou salve aqui arquivos seus com esses nomes, desde que tenham licença para uso comercial.
+Os .mp3 não vão para o Git (são pesados e são da sua marca).

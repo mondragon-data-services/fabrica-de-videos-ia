@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Assets</h2>
+<div class="card">
+<table><tr><th>Story</th><th>Type</th><th>Provider / model</th><th>Prompt v.</th><th>Cached</th><th>Created</th><th>File</th></tr>
+{% for r in rows %}<tr><td><a href="/story/{{ r.story_id }}/">{{ r.story_id }}</a></td><td>{{ r.type }}</td><td>{{ r.provider }} / {{ r.model }}</td><td>{{ r.prompt_version }}</td><td>{% if r.cached %}yes{% endif %}</td><td class="muted">{{ r.created_at }}</td><td>{% if r.url %}<a href="{{ r.url }}" target="_blank">open</a>{% else %}<span class="muted">{{ r.path }}</span>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="7" class="muted">No assets yet.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

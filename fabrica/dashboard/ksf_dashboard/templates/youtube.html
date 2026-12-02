@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>YouTube</h2>
+<div class="card">
+<table><tr><th>Story</th><th>State</th><th>Video</th><th>Privacy</th><th>Upload</th><th>Processing</th><th>Failure</th><th>Updated</th></tr>
+{% for r in rows %}<tr><td><a href="/story/{{ r.story_id }}/">{{ r.story_id }}</a></td><td>{{ r.state }}</td><td>{% if r.url %}<a href="{{ r.url }}" target="_blank" rel="noopener">{{ r.video_id }}</a>{% endif %}</td><td>{{ r.privacy_status|default:"" }}</td><td>{{ r.upload_status|default:"" }}</td><td>{{ r.processing_status|default:"" }}</td><td class="muted">{{ r.failure_reason|default:"" }}</td><td class="muted">{{ r.updated_at }}</td></tr>
+{% empty %}<tr><td colspan="8" class="muted">No uploads yet (uploads start PRIVATE and only when explicitly enabled).</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

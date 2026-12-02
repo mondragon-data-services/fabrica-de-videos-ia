@@ -1,0 +1,38 @@
+{
+  "titulo": "Título do vídeo",
+  "modelo": "gemini-omni-1.1-flash",
+  "orcamento_usd": 3.0,
+  "resolucao": "720p",
+  "aspecto": "16:9",
+  "pessoas_reais": [
+    "Nome da pessoa real: nunca entra no prompt"
+  ],
+  "biblia": {
+    "personagem": "macacão branco, luva cinza, capacete escuro com viseira fechada: o que não pode mudar entre os planos",
+    "clima": "chuva forte até o plano X; sol a partir do plano Y"
+  },
+  "estilo": "Real cinema footage: long telephoto lens, very shallow depth of field, natural motion blur, natural film grain, realistic physics.",
+  "planos": [
+    {
+      "id": "plano-veloz",
+      "duracao": 5,
+      "movimento": "rapido",
+      "intencao": "Em português, para o inspetor: o que este plano tem de mostrar, sem detalhes de como foi pedido.",
+      "prompt": "A 5-second video. In a single continuous shot, no scene cuts. Uma só ação, descrita pelas formas e pelo movimento. Sound design: ..."
+    },
+    {
+      "id": "plano-lento",
+      "duracao": 5,
+      "movimento": "lento",
+      "intencao": "O que este plano tem de mostrar.",
+      "prompt": "Starting exactly from this image, a 5-second video. In a single continuous shot, no scene cuts. Locked-off camera. ...",
+      "quadro": {
+        "prompt": "Foto do quadro inicial, com a pose certa e o ombro visível.",
+        "referencias": [
+          "assets/ia/quadros/referencia.jpg"
+        ]
+      },
+      "risco_aceito": "Se o plano tiver mão tocando objeto: por que não dá para evitar."
+    }
+  ]
+}

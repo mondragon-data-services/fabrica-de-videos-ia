@@ -1,0 +1,2932 @@
+{
+  "mode": "narrated",
+  "kicker": "AULA PRÁTICA · DOCKER",
+  "title": "Docker para engenharia de dados",
+  "subtitle": "Do “na minha máquina funciona” ao pipeline que roda igual em qualquer lugar",
+  "header": "Docker para times de dados · aula prática",
+  "voice": {
+    "id": "",
+    "model": "eleven_v3",
+    "lead": 0.5,
+    "tail": 0.8,
+    "pronounce": {
+      "Docker": "Dóquer",
+      "docker": "dóquer",
+      "Dockerfile": "Dóquerfaile",
+      "Compose": "Compouz",
+      "compose": "compouz",
+      "container": "contêiner",
+      "containers": "contêineres",
+      "Container": "Contêiner",
+      "healthcheck": "rélscheque",
+      "healthy": "rélti",
+      "starting": "estárting",
+      "PySpark": "Paispark",
+      "Postgres": "Póstgres",
+      "postgres": "póstgres",
+      "Python": "Páiton",
+      "3.11": "três ponto onze",
+      "3.5": "três ponto cinco",
+      "3.5.3": "três ponto cinco ponto três",
+      "5432": "cinco quatro três dois",
+      "latest": "léitest",
+      "root": "rút",
+      "bind": "baind",
+      "mount": "maunt",
+      "JDBC": "jota dê bê cê",
+      "CSV": "cê esse vê",
+      "psql": "pê esse quê éle",
+      "overwrite": "overráit",
+      "truncate": "trânquêit",
+      "Databricks": "Dêitabriks",
+      "MinIO": "Mini ó",
+      "Parquet": "Parquê",
+      "Git": "Guit",
+      "GitHub": "Guithab",
+      "job": "djób",
+      "jobs": "djóbs",
+      "job.py": "djób ponto pai",
+      "build": "bild",
+      "up": "âp",
+      "down": "daun",
+      "run": "rãn",
+      "d": "dê",
+      "v": "vê",
+      "Debian": "Débian",
+      "JVM": "jota vê ême",
+      "depends_on": "dipends on",
+      "service_healthy": "sérvis rélti",
+      "dockerignore": "dóquerignór",
+      "env": "ênv",
+      "Spark": "Spark",
+      "slim": "slim",
+      "ticket": "tíquete",
+      "CI": "cê í",
+      "Java": "Djáva",
+      "Dockerfiles": "Dóquerfailes",
+      "YAML": "iámel",
+      "SQL": "ésse quê éle"
+    }
+  },
+  "chapters": [
+    {
+      "title": "O problema",
+      "subtitle": "“Na minha máquina funciona” e por que o ambiente precisa viajar com o código",
+      "youtube": "O problema: na minha máquina funciona"
+    },
+    {
+      "title": "Os 5 conceitos",
+      "subtitle": "Imagem, container, volume, rede e Compose, com uma analogia só",
+      "youtube": "Os 5 conceitos: imagem, container, volume, rede e Compose"
+    },
+    {
+      "title": "O Dockerfile",
+      "subtitle": "A receita da imagem e o cache de camadas",
+      "youtube": "O Dockerfile: a receita da imagem e o cache de camadas"
+    },
+    {
+      "title": "O Compose",
+      "subtitle": "Vários containers, um comando: healthcheck, variáveis e rede por nome",
+      "youtube": "O Compose: healthcheck, variáveis de ambiente e rede"
+    },
+    {
+      "title": "Rodando de verdade",
+      "subtitle": "O pipeline de vendas, passo a passo, com Spark e Postgres",
+      "youtube": "Demo real: pipeline Spark + Postgres com Docker Compose"
+    },
+    {
+      "title": "Boas práticas e limites",
+      "subtitle": "O que levar para o dia a dia e onde o Docker termina",
+      "youtube": "Boas práticas e o que o Docker não resolve"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "gancho",
+      "text": "Na minha máquina funciona. Todo time de dados já ouviu essa frase, ou já disse. Nesta aula você vai ver como o Docker acaba com ela: em poucos minutos, a gente sobe um pipeline de dados inteiro, com banco, Spark e código, usando um único comando. E ele roda igual em qualquer computador.",
+      "els": [
+        {
+          "type": "text",
+          "text": "NA MINHA MÁQUINA\n*FUNCIONA.*",
+          "x": 160,
+          "y": 150,
+          "w": 1600,
+          "size": 160,
+          "at": "~Na minha máquina",
+          "out": "~Nesta aula",
+          "font": "title",
+          "align": "center",
+          "anim": "rise",
+          "lh": 0.95
+        },
+        {
+          "type": "card",
+          "x": 220,
+          "y": 600,
+          "w": 700,
+          "h": 220,
+          "title": "MEU NOTEBOOK",
+          "sub": "*funciona* ✓",
+          "icon": "💻",
+          "at": "~Todo time",
+          "out": "~Nesta aula",
+          "accent": "green",
+          "anim": "pop",
+          "iconSize": 90
+        },
+        {
+          "type": "card",
+          "x": 1000,
+          "y": 600,
+          "w": 700,
+          "h": 220,
+          "title": "NOTEBOOK DO COLEGA",
+          "sub": "*erro:* Java não encontrado",
+          "icon": "💻",
+          "at": "~essa frase",
+          "out": "~Nesta aula",
+          "accent": "red",
+          "anim": "pop",
+          "iconSize": 90,
+          "fx": [
+            {
+              "type": "shake",
+              "at": "~essa frase+0.8"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "UM COMANDO.",
+          "x": 160,
+          "y": 130,
+          "w": 1600,
+          "size": 170,
+          "at": "~Nesta aula+0.3",
+          "font": "title",
+          "align": "center",
+          "color": "gold",
+          "anim": "rise"
+        },
+        {
+          "type": "terminal",
+          "x": 300,
+          "y": 340,
+          "w": 1320,
+          "h": 430,
+          "title": "terminal — demo-docker-dados",
+          "size": 34,
+          "lines": [
+            {
+              "k": "cmd",
+              "t": "docker compose up --exit-code-from job",
+              "at": "~em poucos minutos"
+            },
+            {
+              "k": "ok",
+              "t": [
+                " Container demo-docker-dados-postgres-1  Healthy",
+                "job-1  | [bronze] 44 linhas lidas de /data/vendas.csv",
+                "job-1  | [silver] 40 linhas válidas",
+                "job-1  | [gold] gravado em gold.vendas_por_regiao",
+                "job-1 exited with code 0"
+              ],
+              "at": "~usando um único comando",
+              "step": 0.5
+            }
+          ],
+          "at": "~Nesta aula+1.6"
+        },
+        {
+          "type": "text",
+          "text": "O MESMO RESULTADO, EM QUALQUER COMPUTADOR.",
+          "x": 160,
+          "y": 850,
+          "w": 1600,
+          "size": 80,
+          "at": "~E ele roda",
+          "font": "title",
+          "align": "center",
+          "color": "white",
+          "anim": "rise"
+        }
+      ],
+      "hook": true
+    },
+    {
+      "id": "problema",
+      "text": "Imagina este cenário. Você escreveu um job em Spark e rodou no seu notebook: deu tudo certo. Aí você manda para um colega, e quebra. Outra versão de Java. Outra versão de Python. Um driver que só você tinha instalado. Esse é o famoso: na minha máquina funciona.",
+      "els": [
+        {
+          "type": "panel",
+          "x": 90,
+          "y": 150,
+          "w": 800,
+          "h": 540,
+          "title": "SEU NOTEBOOK",
+          "at": "~Você escreveu",
+          "accent": "green",
+          "anim": "left",
+          "titleColor": "green"
+        },
+        {
+          "type": "panel",
+          "x": 1030,
+          "y": 150,
+          "w": 800,
+          "h": 540,
+          "title": "NOTEBOOK DO COLEGA",
+          "at": "~Aí você manda",
+          "accent": "red",
+          "anim": "right",
+          "titleColor": "red"
+        },
+        {
+          "type": "list",
+          "x": 140,
+          "y": 260,
+          "w": 700,
+          "size": 36,
+          "gap": 14,
+          "items": [
+            {
+              "t": "Java *17*",
+              "mark": "✓",
+              "at": "~rodou no seu"
+            },
+            {
+              "t": "Python *3.11*",
+              "mark": "✓",
+              "at": "~rodou no seu+0.5"
+            },
+            {
+              "t": "PySpark *3.5*",
+              "mark": "✓",
+              "at": "~rodou no seu+1.0"
+            },
+            {
+              "t": "Driver do Postgres",
+              "mark": "✓",
+              "at": "~rodou no seu+1.5"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "x": 1080,
+          "y": 260,
+          "w": 700,
+          "size": 36,
+          "gap": 14,
+          "items": [
+            {
+              "t": "Java *8*",
+              "mark": "✗",
+              "at": "~Outra versão de Java"
+            },
+            {
+              "t": "Python *3.9*",
+              "mark": "✗",
+              "at": "~Outra versão de Python"
+            },
+            {
+              "t": "PySpark *2.4*",
+              "mark": "✗",
+              "at": "~Outra versão de Python+1.0"
+            },
+            {
+              "t": "*Sem* driver",
+              "mark": "✗",
+              "at": "~Um driver"
+            }
+          ]
+        },
+        {
+          "type": "arrow",
+          "x1": 900,
+          "y1": 420,
+          "x2": 1020,
+          "y2": 420,
+          "at": "~Aí você manda",
+          "label": "job",
+          "lsize": 30
+        },
+        {
+          "type": "text",
+          "text": "*FUNCIONA* ✓",
+          "x": 90,
+          "y": 624,
+          "w": 800,
+          "size": 40,
+          "at": "~deu tudo certo",
+          "font": "title",
+          "align": "center",
+          "color": "green",
+          "weight": 800
+        },
+        {
+          "type": "text",
+          "text": "*QUEBRA* ✗",
+          "x": 1030,
+          "y": 624,
+          "w": 800,
+          "size": 40,
+          "at": "~e quebra",
+          "font": "title",
+          "align": "center",
+          "color": "red",
+          "anim": "pop"
+        },
+        {
+          "type": "text",
+          "text": "“Na minha máquina funciona.”",
+          "x": 160,
+          "y": 700,
+          "w": 1600,
+          "size": 50,
+          "at": "~Esse é o famoso",
+          "align": "center",
+          "color": "gold",
+          "out": "~Esse é o famoso+4.0"
+        }
+      ],
+      "chapter": 1,
+      "min_dur": 1.0
+    },
+    {
+      "id": "dores",
+      "text": "Esse problema aparece em todo lugar. Um colega novo leva uma semana só para montar o ambiente. Testar contra um banco de verdade vira dor de cabeça. E o job passa nos testes, mas falha em produção. A causa é sempre a mesma: o ambiente não viaja junto com o código.",
+      "els": [
+        {
+          "type": "card",
+          "x": 160,
+          "y": 150,
+          "w": 1600,
+          "h": 150,
+          "title": "ONBOARDING DE UMA SEMANA",
+          "sub": "só para montar o ambiente: Java, Python, drivers, banco…",
+          "icon": "🧑",
+          "at": "~Um colega novo",
+          "anim": "left",
+          "iconSize": 76
+        },
+        {
+          "type": "card",
+          "x": 160,
+          "y": 330,
+          "w": 1600,
+          "h": 150,
+          "title": "TESTAR COM UM BANCO DE VERDADE",
+          "sub": "instalar, configurar, limpar… e repetir na máquina do colega",
+          "icon": "🗄️",
+          "at": "~Testar contra",
+          "anim": "left",
+          "iconSize": 76
+        },
+        {
+          "type": "card",
+          "x": 160,
+          "y": 510,
+          "w": 1600,
+          "h": 150,
+          "title": "PASSA NO TESTE, FALHA EM PRODUÇÃO",
+          "sub": "versões diferentes em cada ambiente",
+          "icon": "🚨",
+          "at": "~E o job passa",
+          "anim": "left",
+          "iconSize": 76
+        },
+        {
+          "type": "text",
+          "text": "O AMBIENTE *NÃO VIAJA*\nJUNTO COM O CÓDIGO.",
+          "x": 160,
+          "y": 740,
+          "w": 1600,
+          "size": 100,
+          "at": "~o ambiente não viaja",
+          "font": "title",
+          "align": "center",
+          "color": "white",
+          "anim": "pop",
+          "lh": 1.0,
+          "fx": [
+            {
+              "type": "pulse",
+              "at": "~o ambiente não viaja+1.6"
+            }
+          ]
+        }
+      ],
+      "chapter": 1
+    },
+    {
+      "id": "solucao",
+      "text": "O Docker resolve isso de um jeito simples. Ele empacota o ambiente inteiro: sistema, Java, Python, bibliotecas e o seu código, numa única peça. E essa peça roda igual no seu notebook, no servidor de testes e em produção.",
+      "els": [
+        {
+          "type": "panel",
+          "x": 90,
+          "y": 150,
+          "w": 740,
+          "h": 780,
+          "title": "UMA PEÇA SÓ",
+          "at": "~empacota o ambiente",
+          "accent": "gold",
+          "anim": "left"
+        },
+        {
+          "type": "card",
+          "x": 130,
+          "y": 250,
+          "w": 660,
+          "h": 120,
+          "title": "SISTEMA",
+          "sub": null,
+          "icon": "🐧",
+          "at": "~sistema",
+          "accent": "soft",
+          "iconSize": 60,
+          "titleSize": 46
+        },
+        {
+          "type": "card",
+          "x": 130,
+          "y": 390,
+          "w": 660,
+          "h": 120,
+          "title": "JAVA 17",
+          "sub": null,
+          "icon": "☕",
+          "at": "~Java",
+          "accent": "soft",
+          "iconSize": 60,
+          "titleSize": 46
+        },
+        {
+          "type": "card",
+          "x": 130,
+          "y": 530,
+          "w": 660,
+          "h": 120,
+          "title": "PYTHON + PYSPARK",
+          "sub": null,
+          "icon": "🐍",
+          "at": "~Python",
+          "accent": "soft",
+          "iconSize": 60,
+          "titleSize": 46
+        },
+        {
+          "type": "card",
+          "x": 130,
+          "y": 670,
+          "w": 660,
+          "h": 120,
+          "title": "SEU CÓDIGO",
+          "sub": null,
+          "icon": "📜",
+          "at": "~e o seu código",
+          "accent": "gold",
+          "iconSize": 60,
+          "titleSize": 46
+        },
+        {
+          "type": "arrow",
+          "x1": 850,
+          "y1": 540,
+          "x2": 1010,
+          "y2": 300,
+          "at": "~numa única peça",
+          "color": "gold",
+          "width": 7
+        },
+        {
+          "type": "arrow",
+          "x1": 850,
+          "y1": 540,
+          "x2": 1010,
+          "y2": 540,
+          "at": "~numa única peça+0.2",
+          "color": "gold",
+          "width": 7
+        },
+        {
+          "type": "arrow",
+          "x1": 850,
+          "y1": 540,
+          "x2": 1010,
+          "y2": 780,
+          "at": "~numa única peça+0.4",
+          "color": "gold",
+          "width": 7
+        },
+        {
+          "type": "card",
+          "x": 1030,
+          "y": 200,
+          "w": 800,
+          "h": 200,
+          "title": "SEU NOTEBOOK",
+          "sub": "*mesmo resultado* ✓",
+          "icon": "💻",
+          "at": "~no seu notebook",
+          "accent": "green",
+          "anim": "right"
+        },
+        {
+          "type": "card",
+          "x": 1030,
+          "y": 440,
+          "w": 800,
+          "h": 200,
+          "title": "SERVIDOR DE TESTES",
+          "sub": "*mesmo resultado* ✓",
+          "icon": "🧪",
+          "at": "~no servidor de testes",
+          "accent": "green",
+          "anim": "right"
+        },
+        {
+          "type": "card",
+          "x": 1030,
+          "y": 680,
+          "w": 800,
+          "h": 200,
+          "title": "PRODUÇÃO",
+          "sub": "*mesmo resultado* ✓",
+          "icon": "☁️",
+          "at": "~e em produção",
+          "accent": "green",
+          "anim": "right"
+        }
+      ],
+      "chapter": 1
+    },
+    {
+      "id": "analogia",
+      "text": "Para entender, vamos usar uma analogia só, do dia a dia: a refeição congelada. Uma fábrica prepara o prato completo, com tudo dentro, e lacra. Você leva esse prato para qualquer cozinha, esquenta e come. O resultado é o mesmo em qualquer lugar. O Docker funciona assim.",
+      "els": [
+        {
+          "type": "text",
+          "text": "UMA ANALOGIA SÓ",
+          "x": 160,
+          "y": 140,
+          "w": 1600,
+          "size": 120,
+          "at": "~vamos usar",
+          "font": "title",
+          "align": "center",
+          "color": "gold",
+          "anim": "rise"
+        },
+        {
+          "type": "card",
+          "x": 100,
+          "y": 360,
+          "w": 440,
+          "h": 330,
+          "title": "FÁBRICA",
+          "sub": "prepara o prato *completo*, com tudo dentro",
+          "icon": "🏭",
+          "at": "~Uma fábrica",
+          "layout": "col",
+          "accent": "soft",
+          "iconSize": 110,
+          "anim": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 560,
+          "y1": 525,
+          "x2": 690,
+          "y2": 525,
+          "at": "~e lacra",
+          "color": "gold"
+        },
+        {
+          "type": "card",
+          "x": 710,
+          "y": 360,
+          "w": 440,
+          "h": 330,
+          "title": "PRATO LACRADO",
+          "sub": "tudo dentro, *pronto* para levar",
+          "icon": "🍱",
+          "at": "~com tudo dentro",
+          "layout": "col",
+          "accent": "gold",
+          "iconSize": 110,
+          "anim": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 1170,
+          "y1": 525,
+          "x2": 1290,
+          "y2": 525,
+          "at": "~para qualquer cozinha",
+          "color": "gold"
+        },
+        {
+          "type": "card",
+          "x": 1310,
+          "y": 360,
+          "w": 500,
+          "h": 150,
+          "title": "COZINHA DE CASA",
+          "sub": null,
+          "icon": "🏠",
+          "at": "~qualquer cozinha",
+          "accent": "soft",
+          "iconSize": 64,
+          "titleSize": 44
+        },
+        {
+          "type": "card",
+          "x": 1310,
+          "y": 540,
+          "w": 500,
+          "h": 150,
+          "title": "RESTAURANTE",
+          "sub": null,
+          "icon": "🍽️",
+          "at": "~qualquer cozinha+0.5",
+          "accent": "soft",
+          "iconSize": 64,
+          "titleSize": 44
+        },
+        {
+          "type": "text",
+          "text": "*O mesmo prato, em qualquer lugar.*",
+          "x": 160,
+          "y": 790,
+          "w": 1600,
+          "size": 60,
+          "at": "~O resultado é o mesmo",
+          "align": "center",
+          "color": "white"
+        },
+        {
+          "type": "text",
+          "text": "O Docker funciona assim.",
+          "x": 160,
+          "y": 880,
+          "w": 1600,
+          "size": 70,
+          "at": "~O Docker funciona assim",
+          "align": "center",
+          "color": "gold",
+          "font": "title",
+          "anim": "pop"
+        }
+      ],
+      "chapter": 2
+    },
+    {
+      "id": "imagem",
+      "text": "Primeiro conceito: a imagem. É o prato congelado: um pacote pronto, imutável e versionado, com o sistema, as dependências e o seu código, montado em camadas. A imagem não executa nada. Ela só existe, esperando para ser usada. E a receita que a fábrica segue para montá-la se chama Dockerfile.",
+      "els": [
+        {
+          "type": "text",
+          "text": "CONCEITO *1* DE 5",
+          "x": 90,
+          "y": 130,
+          "w": 800,
+          "size": 40,
+          "at": 0.2,
+          "font": "title",
+          "color": "gold",
+          "spacing": 6
+        },
+        {
+          "type": "text",
+          "text": "IMAGEM",
+          "x": 90,
+          "y": 190,
+          "w": 900,
+          "size": 190,
+          "at": "~a imagem",
+          "font": "title",
+          "color": "white",
+          "anim": "rise"
+        },
+        {
+          "type": "text",
+          "text": "= o prato congelado",
+          "x": 90,
+          "y": 360,
+          "w": 900,
+          "size": 56,
+          "at": "~É o prato congelado",
+          "color": "gold",
+          "anim": "rise"
+        },
+        {
+          "type": "list",
+          "x": 100,
+          "y": 470,
+          "w": 800,
+          "size": 38,
+          "gap": 22,
+          "items": [
+            {
+              "t": "pacote *pronto*",
+              "mark": "✓",
+              "at": "~pronto"
+            },
+            {
+              "t": "*imutável*",
+              "mark": "✓",
+              "at": "~imutável"
+            },
+            {
+              "t": "*versionado*",
+              "mark": "✓",
+              "at": "~versionado"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "x": 1020,
+          "y": 525,
+          "w": 780,
+          "h": 110,
+          "title": "SISTEMA",
+          "sub": null,
+          "icon": null,
+          "at": "~com o sistema",
+          "accent": "soft",
+          "titleSize": 44,
+          "anim": "rise"
+        },
+        {
+          "type": "card",
+          "x": 1020,
+          "y": 400,
+          "w": 780,
+          "h": 110,
+          "title": "JAVA 17",
+          "sub": null,
+          "icon": null,
+          "at": "~as dependências",
+          "accent": "soft",
+          "titleSize": 44,
+          "anim": "rise"
+        },
+        {
+          "type": "card",
+          "x": 1020,
+          "y": 275,
+          "w": 780,
+          "h": 110,
+          "title": "PYTHON + PYSPARK",
+          "sub": null,
+          "icon": null,
+          "at": "~as dependências+0.5",
+          "accent": "soft",
+          "titleSize": 44,
+          "anim": "rise"
+        },
+        {
+          "type": "card",
+          "x": 1020,
+          "y": 150,
+          "w": 780,
+          "h": 110,
+          "title": "SEU CÓDIGO",
+          "sub": null,
+          "icon": null,
+          "at": "~e o seu código",
+          "accent": "gold",
+          "titleSize": 44,
+          "anim": "rise"
+        },
+        {
+          "type": "text",
+          "text": "▲ camadas empilhadas",
+          "x": 1020,
+          "y": 650,
+          "w": 780,
+          "size": 40,
+          "at": "~montado em camadas",
+          "color": "soft",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "A imagem não executa nada: *só existe*.",
+          "x": 90,
+          "y": 760,
+          "w": 900,
+          "size": 40,
+          "at": "~A imagem não executa",
+          "color": "white"
+        },
+        {
+          "type": "card",
+          "x": 1020,
+          "y": 720,
+          "w": 780,
+          "h": 190,
+          "title": "DOCKERFILE",
+          "sub": "a *receita* que a fábrica segue para montar a imagem",
+          "icon": "📜",
+          "at": "~E a receita",
+          "accent": "gold",
+          "anim": "pop",
+          "iconSize": 76
+        }
+      ],
+      "chapter": 2
+    },
+    {
+      "id": "container",
+      "text": "Segundo: o container. É o prato esquentado: a imagem em execução, com o seu próprio processo e o seu próprio sistema de arquivos. E ele é descartável: terminou, você joga a embalagem fora e, quando quiser, esquenta outro idêntico.",
+      "els": [
+        {
+          "type": "text",
+          "text": "CONCEITO *2* DE 5",
+          "x": 90,
+          "y": 130,
+          "w": 800,
+          "size": 40,
+          "at": 0.2,
+          "font": "title",
+          "color": "gold",
+          "spacing": 6
+        },
+        {
+          "type": "text",
+          "text": "CONTAINER",
+          "x": 90,
+          "y": 190,
+          "w": 900,
+          "size": 190,
+          "at": "~o container",
+          "font": "title",
+          "color": "white",
+          "anim": "rise"
+        },
+        {
+          "type": "text",
+          "text": "= o prato esquentado",
+          "x": 90,
+          "y": 360,
+          "w": 900,
+          "size": 56,
+          "at": "~É o prato esquentado",
+          "color": "gold",
+          "anim": "rise"
+        },
+        {
+          "type": "card",
+          "x": 90,
+          "y": 500,
+          "w": 520,
+          "h": 200,
+          "title": "IMAGEM",
+          "sub": "o prato congelado",
+          "icon": "🍱",
+          "at": "~a imagem em execução",
+          "accent": "soft",
+          "anim": "left",
+          "iconSize": 72
+        },
+        {
+          "type": "arrow",
+          "x1": 630,
+          "y1": 600,
+          "x2": 800,
+          "y2": 600,
+          "at": "~a imagem em execução+0.5",
+          "label": "docker run",
+          "lsize": 30
+        },
+        {
+          "type": "card",
+          "x": 830,
+          "y": 480,
+          "w": 520,
+          "h": 240,
+          "title": "CONTAINER",
+          "sub": "*em execução*: processo e arquivos só dele",
+          "icon": "🔥",
+          "at": "~com o seu próprio processo",
+          "accent": "green",
+          "anim": "pop",
+          "iconSize": 80,
+          "out": "~terminou"
+        },
+        {
+          "type": "arrow",
+          "x1": 1370,
+          "y1": 600,
+          "x2": 1490,
+          "y2": 600,
+          "at": "~terminou",
+          "color": "red",
+          "out": "~terminou+2.5"
+        },
+        {
+          "type": "card",
+          "x": 1510,
+          "y": 520,
+          "w": 320,
+          "h": 160,
+          "title": "FIM",
+          "sub": "descartado",
+          "icon": "🗑️",
+          "at": "~terminou+0.5",
+          "accent": "red",
+          "iconSize": 64,
+          "titleSize": 44,
+          "subSize": 28,
+          "out": "~esquenta outro"
+        },
+        {
+          "type": "card",
+          "x": 830,
+          "y": 480,
+          "w": 520,
+          "h": 240,
+          "title": "CONTAINER",
+          "sub": "outro, *idêntico*",
+          "icon": "🔥",
+          "at": "~esquenta outro",
+          "accent": "green",
+          "anim": "pop",
+          "iconSize": 80
+        },
+        {
+          "type": "text",
+          "text": "Descartável por definição: *recriar é barato*.",
+          "x": 90,
+          "y": 800,
+          "w": 1740,
+          "size": 60,
+          "at": "~descartável",
+          "align": "center",
+          "color": "white"
+        }
+      ],
+      "chapter": 2
+    },
+    {
+      "id": "volume",
+      "text": "Terceiro: o volume. Se o container é descartável, onde ficam os dados que importam? Na geladeira da casa: o volume. Ele guarda o que precisa sobreviver, como os dados do banco, e vive fora do container. Existe ainda o bind mount, que é uma pasta do seu computador montada dentro do container, como a pasta com os arquivos CSV.",
+      "els": [
+        {
+          "type": "text",
+          "text": "CONCEITO *3* DE 5",
+          "x": 90,
+          "y": 130,
+          "w": 800,
+          "size": 40,
+          "at": 0.2,
+          "font": "title",
+          "color": "gold",
+          "spacing": 6
+        },
+        {
+          "type": "text",
+          "text": "VOLUME",
+          "x": 90,
+          "y": 190,
+          "w": 900,
+          "size": 190,
+          "at": "~o volume",
+          "font": "title",
+          "color": "white",
+          "anim": "rise"
+        },
+        {
+          "type": "text",
+          "text": "= a geladeira da casa",
+          "x": 90,
+          "y": 360,
+          "w": 900,
+          "size": 56,
+          "at": "~Na geladeira da casa",
+          "color": "gold",
+          "anim": "rise"
+        },
+        {
+          "type": "card",
+          "x": 90,
+          "y": 500,
+          "w": 640,
+          "h": 190,
+          "title": "CONTAINER",
+          "sub": "descartável",
+          "icon": "🔥",
+          "at": "~Se o container é descartável",
+          "accent": "soft",
+          "dashed": true,
+          "iconSize": 72
+        },
+        {
+          "type": "arrow",
+          "x1": 750,
+          "y1": 595,
+          "x2": 900,
+          "y2": 595,
+          "at": "~Ele guarda",
+          "color": "gold",
+          "both": true
+        },
+        {
+          "type": "card",
+          "x": 920,
+          "y": 480,
+          "w": 900,
+          "h": 230,
+          "title": "VOLUME",
+          "sub": "o que precisa *sobreviver*: os dados do banco",
+          "icon": "🧊",
+          "at": "~Ele guarda",
+          "accent": "gold",
+          "anim": "pop",
+          "iconSize": 84
+        },
+        {
+          "type": "text",
+          "text": "BIND MOUNT",
+          "x": 90,
+          "y": 760,
+          "w": 800,
+          "size": 50,
+          "at": "~Existe ainda o bind mount",
+          "font": "title",
+          "color": "gold",
+          "spacing": 4
+        },
+        {
+          "type": "card",
+          "x": 90,
+          "y": 820,
+          "w": 640,
+          "h": 160,
+          "title": "SEU COMPUTADOR",
+          "sub": "pasta `./data`",
+          "icon": "📁",
+          "at": "~uma pasta do seu computador",
+          "accent": "soft",
+          "iconSize": 64,
+          "titleSize": 42,
+          "subSize": 30
+        },
+        {
+          "type": "arrow",
+          "x1": 750,
+          "y1": 900,
+          "x2": 900,
+          "y2": 900,
+          "at": "~montada dentro do container",
+          "color": "gold",
+          "both": true
+        },
+        {
+          "type": "card",
+          "x": 920,
+          "y": 820,
+          "w": 900,
+          "h": 160,
+          "title": "NO CONTAINER: /data",
+          "sub": "os arquivos CSV, só leitura",
+          "icon": "📄",
+          "at": "~como a pasta com",
+          "accent": "soft",
+          "iconSize": 64,
+          "titleSize": 42,
+          "subSize": 30
+        }
+      ],
+      "chapter": 2
+    },
+    {
+      "id": "rede",
+      "text": "Quarto: a rede. Os containers do mesmo ambiente se chamam pelo nome, como colegas de cozinha: ei, postgres! Mas atenção, esta é a pegadinha número um: dentro de um container, localhost significa eu mesmo. Por isso o job nunca encontra o banco em localhost. Ele usa o nome do serviço, postgres, na porta 5432.",
+      "els": [
+        {
+          "type": "text",
+          "text": "CONCEITO *4* DE 5",
+          "x": 90,
+          "y": 130,
+          "w": 800,
+          "size": 40,
+          "at": 0.2,
+          "font": "title",
+          "color": "gold",
+          "spacing": 6
+        },
+        {
+          "type": "text",
+          "text": "REDE",
+          "x": 90,
+          "y": 190,
+          "w": 900,
+          "size": 190,
+          "at": "~a rede",
+          "font": "title",
+          "color": "white",
+          "anim": "rise"
+        },
+        {
+          "type": "text",
+          "text": "= chamar pelo nome",
+          "x": 90,
+          "y": 360,
+          "w": 900,
+          "size": 56,
+          "at": "~se chamam pelo nome",
+          "color": "gold",
+          "anim": "rise"
+        },
+        {
+          "type": "card",
+          "x": 150,
+          "y": 620,
+          "w": 560,
+          "h": 220,
+          "title": "JOB",
+          "sub": "o container do Spark",
+          "icon": "⚙️",
+          "at": "~Os containers do mesmo",
+          "accent": "soft",
+          "anim": "left",
+          "iconSize": 72
+        },
+        {
+          "type": "card",
+          "x": 1210,
+          "y": 620,
+          "w": 560,
+          "h": 220,
+          "title": "POSTGRES",
+          "sub": "o container do banco",
+          "icon": "🐘",
+          "at": "~Os containers do mesmo",
+          "accent": "soft",
+          "anim": "right",
+          "iconSize": 72
+        },
+        {
+          "type": "arrow",
+          "x1": 730,
+          "y1": 730,
+          "x2": 1190,
+          "y2": 730,
+          "at": "~ei, postgres",
+          "label": "“ei, *postgres*!”",
+          "lsize": 36,
+          "color": "green"
+        },
+        {
+          "type": "arrow",
+          "x1": 250,
+          "y1": 610,
+          "x2": 610,
+          "y2": 610,
+          "at": "~Por isso o job nunca",
+          "color": "red",
+          "bend": -170,
+          "label": "localhost:5432",
+          "lsize": 32,
+          "lx": 230,
+          "ly": 450,
+          "dur": 0.9
+        },
+        {
+          "type": "text",
+          "text": "✗ localhost = *eu mesmo*",
+          "x": 100,
+          "y": 900,
+          "w": 800,
+          "size": 50,
+          "at": "~localhost significa eu mesmo",
+          "color": "red",
+          "weight": 700,
+          "anim": "pop"
+        },
+        {
+          "type": "text",
+          "text": "✓ `postgres:5432`: o nome do serviço",
+          "x": 940,
+          "y": 900,
+          "w": 940,
+          "size": 44,
+          "at": "~Ele usa o nome do serviço",
+          "color": "green",
+          "weight": 700,
+          "anim": "pop"
+        }
+      ],
+      "chapter": 2
+    },
+    {
+      "id": "compose",
+      "text": "Quinto: o Compose. É o cardápio completo: um arquivo que descreve vários containers, redes e volumes, e coloca tudo de pé com um único comando. Resumindo: imagem é o prato congelado. Container é o prato esquentado. Volume é a geladeira. Rede é chamar pelo nome. E Compose é o cardápio.",
+      "els": [
+        {
+          "type": "text",
+          "text": "CONCEITO *5* DE 5",
+          "x": 90,
+          "y": 130,
+          "w": 800,
+          "size": 40,
+          "at": 0.2,
+          "font": "title",
+          "color": "gold",
+          "spacing": 6
+        },
+        {
+          "type": "text",
+          "text": "COMPOSE",
+          "x": 90,
+          "y": 190,
+          "w": 900,
+          "size": 190,
+          "at": "~o Compose",
+          "font": "title",
+          "color": "white",
+          "anim": "rise",
+          "out": "~Resumindo"
+        },
+        {
+          "type": "text",
+          "text": "= o cardápio completo",
+          "x": 90,
+          "y": 360,
+          "w": 900,
+          "size": 56,
+          "at": "~É o cardápio completo",
+          "color": "gold",
+          "anim": "rise",
+          "out": "~Resumindo"
+        },
+        {
+          "type": "card",
+          "x": 90,
+          "y": 500,
+          "w": 1740,
+          "h": 200,
+          "title": "UM ARQUIVO, VÁRIOS SERVIÇOS",
+          "sub": "containers, redes e volumes: tudo de pé com *um único comando*",
+          "icon": "📋",
+          "at": "~um arquivo que descreve",
+          "accent": "gold",
+          "anim": "pop",
+          "iconSize": 84,
+          "out": "~Resumindo"
+        },
+        {
+          "type": "text",
+          "text": "RESUMINDO",
+          "x": 160,
+          "y": 140,
+          "w": 1600,
+          "size": 110,
+          "at": "~Resumindo+0.2",
+          "font": "title",
+          "color": "gold",
+          "align": "center",
+          "anim": "rise"
+        },
+        {
+          "type": "card",
+          "x": 60,
+          "y": 330,
+          "w": 340,
+          "h": 520,
+          "title": "IMAGEM",
+          "sub": "o prato *congelado*",
+          "icon": "🍱",
+          "at": "~imagem é",
+          "layout": "col",
+          "accent": "soft",
+          "iconSize": 100,
+          "titleSize": 50,
+          "subSize": 34,
+          "anim": "pop"
+        },
+        {
+          "type": "card",
+          "x": 430,
+          "y": 330,
+          "w": 340,
+          "h": 520,
+          "title": "CONTAINER",
+          "sub": "o prato *esquentado*",
+          "icon": "🔥",
+          "at": "~Container é",
+          "layout": "col",
+          "accent": "soft",
+          "iconSize": 100,
+          "titleSize": 50,
+          "subSize": 34,
+          "anim": "pop"
+        },
+        {
+          "type": "card",
+          "x": 800,
+          "y": 330,
+          "w": 340,
+          "h": 520,
+          "title": "VOLUME",
+          "sub": "a *geladeira*",
+          "icon": "🧊",
+          "at": "~Volume é",
+          "layout": "col",
+          "accent": "soft",
+          "iconSize": 100,
+          "titleSize": 50,
+          "subSize": 34,
+          "anim": "pop"
+        },
+        {
+          "type": "card",
+          "x": 1170,
+          "y": 330,
+          "w": 340,
+          "h": 520,
+          "title": "REDE",
+          "sub": "chamar *pelo nome*",
+          "icon": "📞",
+          "at": "~Rede é",
+          "layout": "col",
+          "accent": "soft",
+          "iconSize": 100,
+          "titleSize": 50,
+          "subSize": 34,
+          "anim": "pop"
+        },
+        {
+          "type": "card",
+          "x": 1540,
+          "y": 330,
+          "w": 340,
+          "h": 520,
+          "title": "COMPOSE",
+          "sub": "o *cardápio*",
+          "icon": "📋",
+          "at": "~E Compose é",
+          "layout": "col",
+          "accent": "gold",
+          "iconSize": 100,
+          "titleSize": 50,
+          "subSize": 34,
+          "anim": "pop"
+        }
+      ],
+      "chapter": 2
+    },
+    {
+      "id": "receita",
+      "text": "Vamos ao Dockerfile, a receita da imagem. Ele começa com FROM, que escolhe a base: Python 3.11 sobre um Debian. Repara que a versão está fixada. Nunca use latest. A tag slim já trocou de sistema uma vez, e o pacote do Java deixou de existir da noite para o dia. Depois vêm o Java, que o Spark precisa, e o PySpark, na versão exata.",
+      "els": [
+        {
+          "type": "code",
+          "x": 60,
+          "y": 130,
+          "w": 1800,
+          "h": 660,
+          "file": "Dockerfile",
+          "lang": "docker",
+          "lines": [
+            "FROM python:3.11-slim-bookworm",
+            "RUN apt-get update \\",
+            "    && apt-get install -y --no-install-recommends openjdk-17-jre-headless procps \\",
+            "    && rm -rf /var/lib/apt/lists/*",
+            "RUN pip install --no-cache-dir pyspark==3.5.3 pytest==8.3.3",
+            "RUN useradd --create-home --uid 1000 spark",
+            "USER spark",
+            "WORKDIR /app",
+            "ENV PYTHONUNBUFFERED=1",
+            "RUN python -c \"from pyspark.sql import SparkSession; \\",
+            "SparkSession.builder.master('local[1]').config('spark.jars.packages','org.postgresql:postgresql:42.7.4').getOrCreate().stop()\"",
+            "COPY --chown=spark:spark job/ /app/job/",
+            "CMD [\"python\", \"/app/job/job.py\"]"
+          ],
+          "nums": [
+            7,
+            10,
+            11,
+            12,
+            16,
+            19,
+            20,
+            21,
+            25,
+            26,
+            27,
+            30,
+            32
+          ],
+          "hl": [
+            {
+              "a": 1,
+              "b": 1,
+              "at": "~começa com FROM",
+              "note": "`FROM` escolhe a *base*: Python 3.11 sobre Debian. *Fixe a versão.*"
+            },
+            {
+              "a": 1,
+              "b": 1,
+              "at": "~Nunca use latest",
+              "note": "Nunca `latest`: a tag *slim* já mudou de sistema e o *Java sumiu* da noite para o dia."
+            },
+            {
+              "a": 2,
+              "b": 4,
+              "at": "~Depois vêm o Java",
+              "note": "O Spark roda na *JVM*: instalamos o *Java 17*."
+            },
+            {
+              "a": 5,
+              "b": 5,
+              "at": "~e o PySpark",
+              "note": "PySpark na *versão exata*: o mesmo resultado em qualquer máquina."
+            }
+          ],
+          "size": 28,
+          "at": 0.3,
+          "noteBox": [
+            60,
+            820,
+            1800,
+            0
+          ],
+          "noteSize": 40,
+          "endAll": "~PySpark na versão exata+4"
+        }
+      ],
+      "chapter": 3
+    },
+    {
+      "id": "camadas",
+      "text": "Cada instrução do Dockerfile vira uma camada, e o Docker guarda cada camada em cache. Por isso a regra de ouro: o que muda pouco vem antes, e o que muda muito vem depois. O Java e o PySpark quase nunca mudam, então ficam em cima. O código do job muda toda hora, então entra por último. Assim, quando você edita uma linha do job.py, o Docker reaproveita tudo e refaz só a última camada.",
+      "els": [
+        {
+          "type": "text",
+          "text": "CADA INSTRUÇÃO = *UMA CAMADA* EM CACHE",
+          "x": 90,
+          "y": 130,
+          "w": 1740,
+          "size": 80,
+          "at": "~Cada instrução",
+          "font": "title",
+          "color": "white",
+          "anim": "rise"
+        },
+        {
+          "type": "card",
+          "x": 90,
+          "y": 690,
+          "w": 1000,
+          "h": 100,
+          "title": "BASE: PYTHON 3.11",
+          "sub": null,
+          "icon": null,
+          "at": "~Cada instrução+1.5",
+          "accent": "soft",
+          "titleSize": 46,
+          "badge": "CACHE ✓",
+          "badgeColor": "green"
+        },
+        {
+          "type": "card",
+          "x": 90,
+          "y": 580,
+          "w": 1000,
+          "h": 100,
+          "title": "JAVA 17",
+          "sub": null,
+          "icon": null,
+          "at": "~Cada instrução+2.0",
+          "accent": "soft",
+          "titleSize": 46,
+          "badge": "CACHE ✓",
+          "badgeColor": "green"
+        },
+        {
+          "type": "card",
+          "x": 90,
+          "y": 470,
+          "w": 1000,
+          "h": 100,
+          "title": "PYSPARK 3.5.3",
+          "sub": null,
+          "icon": null,
+          "at": "~Cada instrução+2.5",
+          "accent": "soft",
+          "titleSize": 46,
+          "badge": "CACHE ✓",
+          "badgeColor": "green"
+        },
+        {
+          "type": "card",
+          "x": 90,
+          "y": 360,
+          "w": 1000,
+          "h": 100,
+          "title": "USUÁRIO + DRIVER DO POSTGRES",
+          "sub": null,
+          "icon": null,
+          "at": "~Cada instrução+3.0",
+          "accent": "soft",
+          "titleSize": 46,
+          "badge": "CACHE ✓",
+          "badgeColor": "green"
+        },
+        {
+          "type": "card",
+          "x": 90,
+          "y": 250,
+          "w": 1000,
+          "h": 100,
+          "title": "SEU CÓDIGO (job.py)",
+          "sub": null,
+          "icon": null,
+          "at": "~Cada instrução+3.5",
+          "accent": "gold",
+          "titleSize": 46,
+          "badge": "MUDA TODA HORA",
+          "badgeColor": "orange",
+          "out": "~refaz só a última camada-0.3"
+        },
+        {
+          "type": "card",
+          "x": 90,
+          "y": 250,
+          "w": 1000,
+          "h": 100,
+          "title": "SEU CÓDIGO (job.py)",
+          "sub": null,
+          "icon": null,
+          "at": "~refaz só a última camada-0.3",
+          "accent": "red",
+          "titleSize": 46,
+          "badge": "REFEITA",
+          "badgeColor": "red",
+          "anim": "pop"
+        },
+        {
+          "type": "text",
+          "text": "*EM CIMA*: o que muda muito",
+          "x": 1160,
+          "y": 270,
+          "w": 700,
+          "size": 40,
+          "at": "~o que muda muito",
+          "color": "white",
+          "anim": "right"
+        },
+        {
+          "type": "text",
+          "text": "*EMBAIXO*: o que muda pouco",
+          "x": 1160,
+          "y": 710,
+          "w": 700,
+          "size": 40,
+          "at": "~o que muda pouco",
+          "color": "white",
+          "anim": "right"
+        },
+        {
+          "type": "text",
+          "text": "FICA EM CACHE ✓",
+          "x": 1160,
+          "y": 480,
+          "w": 700,
+          "size": 70,
+          "font": "title",
+          "color": "green",
+          "at": "~O Java e o PySpark",
+          "out": "~quando você edita",
+          "anim": "pop"
+        },
+        {
+          "type": "text",
+          "text": "✎ você edita o `job.py`",
+          "x": 1160,
+          "y": 400,
+          "w": 700,
+          "size": 42,
+          "at": "~quando você edita",
+          "color": "gold",
+          "weight": 700,
+          "anim": "rise"
+        },
+        {
+          "type": "text",
+          "text": "só *esta camada* é refeita ↑",
+          "x": 1160,
+          "y": 480,
+          "w": 700,
+          "size": 44,
+          "at": "~refaz só a última camada",
+          "color": "red",
+          "anim": "rise"
+        },
+        {
+          "type": "text",
+          "text": "o resto *reaproveita o cache*",
+          "x": 1160,
+          "y": 560,
+          "w": 700,
+          "size": 44,
+          "at": "~reaproveita tudo",
+          "color": "green",
+          "anim": "rise"
+        }
+      ],
+      "chapter": 3
+    },
+    {
+      "id": "cuidados",
+      "text": "Mais três cuidados que já estão neste Dockerfile. O job não roda como root: criamos o usuário spark. O driver do Postgres é baixado na construção da imagem, e não a cada execução. E repara: não existe nenhuma senha aqui. Segredo nunca entra na imagem.",
+      "els": [
+        {
+          "type": "card",
+          "x": 160,
+          "y": 160,
+          "w": 1600,
+          "h": 200,
+          "title": "NÃO RODA COMO ROOT",
+          "sub": "criamos o usuário `spark` e rodamos o job com ele",
+          "icon": "🛡️",
+          "at": "~O job não roda como root",
+          "accent": "green",
+          "anim": "left",
+          "iconSize": 84
+        },
+        {
+          "type": "card",
+          "x": 160,
+          "y": 400,
+          "w": 1600,
+          "h": 200,
+          "title": "DRIVER BAIXADO NA CONSTRUÇÃO",
+          "sub": "o driver do Postgres entra na imagem, *não* a cada execução",
+          "icon": "📦",
+          "at": "~O driver do Postgres",
+          "accent": "green",
+          "anim": "left",
+          "iconSize": 84
+        },
+        {
+          "type": "card",
+          "x": 160,
+          "y": 640,
+          "w": 1600,
+          "h": 200,
+          "title": "NENHUMA SENHA NA IMAGEM",
+          "sub": "segredo *nunca* entra na imagem: fica fora, em variáveis de ambiente",
+          "icon": "🔐",
+          "at": "~não existe nenhuma senha",
+          "accent": "green",
+          "anim": "left",
+          "iconSize": 84
+        }
+      ],
+      "chapter": 3
+    },
+    {
+      "id": "compose_arquivo",
+      "text": "Agora o arquivo do Compose. Ele descreve dois serviços. O postgres usa a imagem oficial, versão dezesseis, e guarda os dados num volume nomeado, para que sobrevivam ao container. O job usa a imagem que acabamos de ver, construída a partir do nosso Dockerfile.",
+      "els": [
+        {
+          "type": "code",
+          "x": 60,
+          "y": 130,
+          "w": 1100,
+          "h": 860,
+          "file": "docker-compose.yml",
+          "lang": "yaml",
+          "lines": [
+            "name: demo-docker-dados",
+            "services:",
+            "  postgres:",
+            "    image: postgres:16",
+            "    environment:",
+            "      POSTGRES_USER: ${POSTGRES_USER}",
+            "      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}",
+            "      POSTGRES_DB: ${POSTGRES_DB}",
+            "    ports:",
+            "      - \"${POSTGRES_PORT:-5433}:5432\"",
+            "    volumes:",
+            "      - pgdata:/var/lib/postgresql/data",
+            "      - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro",
+            "  job:",
+            "    build: .",
+            "volumes:",
+            "  pgdata:"
+          ],
+          "nums": [
+            6,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            26,
+            27,
+            49,
+            50
+          ],
+          "hl": [
+            {
+              "a": 2,
+              "b": 3,
+              "at": "~descreve dois serviços",
+              "note": "Dois *serviços*: `postgres` e `job`."
+            },
+            {
+              "a": 4,
+              "b": 4,
+              "at": "~imagem oficial",
+              "note": "A *imagem oficial* do Postgres, na versão `16`."
+            },
+            {
+              "a": 12,
+              "b": 12,
+              "at": "~volume nomeado",
+              "note": "O *volume nomeado* `pgdata`: os dados sobrevivem ao container."
+            },
+            {
+              "a": 14,
+              "b": 15,
+              "at": "~usa a imagem que acabamos",
+              "note": "`build: .` constrói a imagem do job a partir do *nosso Dockerfile*."
+            }
+          ],
+          "size": 28,
+          "at": 0.3,
+          "noteBox": [
+            1200,
+            330,
+            640,
+            330
+          ],
+          "noteSize": 36,
+          "endAll": "~do nosso Dockerfile+3"
+        }
+      ],
+      "chapter": 4
+    },
+    {
+      "id": "healthcheck",
+      "text": "E aqui vai um detalhe que salva muita gente: o healthcheck. O Postgres demora alguns segundos para aceitar conexões. Com o depends_on e a condição service_healthy, o job só começa quando o banco está realmente pronto. Sem isso, o job falha de vez em quando, e ninguém entende por quê.",
+      "els": [
+        {
+          "type": "code",
+          "x": 60,
+          "y": 130,
+          "w": 1800,
+          "h": 530,
+          "file": "docker-compose.yml",
+          "lang": "yaml",
+          "lines": [
+            "    healthcheck:",
+            "      test: [\"CMD-SHELL\", \"pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}\"]",
+            "      interval: 3s",
+            "      timeout: 3s",
+            "      retries: 20",
+            "  job:",
+            "    build: .",
+            "    depends_on:",
+            "      postgres:",
+            "        condition: service_healthy"
+          ],
+          "nums": [
+            20,
+            21,
+            22,
+            23,
+            24,
+            26,
+            27,
+            28,
+            29,
+            30
+          ],
+          "hl": [
+            {
+              "a": 1,
+              "b": 5,
+              "at": "~o healthcheck",
+              "note": "`healthcheck`: de 3 em 3 segundos o Compose pergunta *“o banco já aceita conexões?”*"
+            },
+            {
+              "a": 8,
+              "b": 10,
+              "at": "~Com o depends_on",
+              "note": "`depends_on` + `service_healthy`: o job *espera* o banco ficar saudável."
+            }
+          ],
+          "size": 28,
+          "at": 0.3,
+          "noteBox": [
+            60,
+            690,
+            1800,
+            0
+          ],
+          "noteSize": 38,
+          "endAll": "~ninguém entende por quê"
+        },
+        {
+          "type": "card",
+          "x": 60,
+          "y": 870,
+          "w": 520,
+          "h": 110,
+          "title": "POSTGRES: STARTING",
+          "sub": null,
+          "icon": "⏳",
+          "at": "~demora alguns segundos",
+          "accent": "orange",
+          "titleSize": 42,
+          "iconSize": 52,
+          "anim": "pop",
+          "out": "~realmente pronto"
+        },
+        {
+          "type": "card",
+          "x": 60,
+          "y": 870,
+          "w": 520,
+          "h": 110,
+          "title": "POSTGRES: HEALTHY",
+          "sub": null,
+          "icon": "💚",
+          "at": "~realmente pronto",
+          "accent": "green",
+          "titleSize": 42,
+          "iconSize": 52,
+          "anim": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 600,
+          "y1": 925,
+          "x2": 740,
+          "y2": 925,
+          "at": "~o job só começa",
+          "color": "gold"
+        },
+        {
+          "type": "card",
+          "x": 760,
+          "y": 870,
+          "w": 420,
+          "h": 110,
+          "title": "JOB COMEÇA",
+          "sub": null,
+          "icon": "▶️",
+          "at": "~o job só começa",
+          "accent": "gold",
+          "titleSize": 42,
+          "iconSize": 52,
+          "anim": "pop"
+        },
+        {
+          "type": "text",
+          "text": "✗ sem isso: o job tenta conectar *cedo demais*",
+          "x": 1220,
+          "y": 885,
+          "w": 640,
+          "size": 34,
+          "at": "~Sem isso",
+          "color": "red",
+          "anim": "rise"
+        }
+      ],
+      "chapter": 4
+    },
+    {
+      "id": "env",
+      "text": "E a configuração? Fica fora da imagem, em variáveis de ambiente, lidas de um arquivo chamado ponto env, que não vai para o Git. Usuário, senha, nome do banco e porta ficam lá. Repara também no JDBC URL: o host é postgres, o nome do serviço, e não localhost.",
+      "els": [
+        {
+          "type": "text",
+          "text": "CONFIGURAÇÃO *FORA* DA IMAGEM",
+          "x": 90,
+          "y": 130,
+          "w": 1740,
+          "size": 80,
+          "at": "~Fica fora da imagem",
+          "font": "title",
+          "color": "white",
+          "anim": "rise"
+        },
+        {
+          "type": "code",
+          "x": 60,
+          "y": 250,
+          "w": 980,
+          "h": 330,
+          "file": ".env  (não vai para o Git)",
+          "lang": "env",
+          "lines": [
+            "POSTGRES_USER=dados",
+            "POSTGRES_PASSWORD=troque-esta-senha",
+            "POSTGRES_DB=vendas",
+            "POSTGRES_PORT=5433"
+          ],
+          "nums": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "hl": [
+            {
+              "a": 1,
+              "b": 4,
+              "at": "~Usuário, senha",
+              "note": ""
+            }
+          ],
+          "size": 34,
+          "at": "~lidas de um arquivo",
+          "endAll": "~Repara também"
+        },
+        {
+          "type": "arrow",
+          "x1": 550,
+          "y1": 600,
+          "x2": 550,
+          "y2": 700,
+          "at": "~Usuário, senha",
+          "color": "gold"
+        },
+        {
+          "type": "code",
+          "x": 60,
+          "y": 720,
+          "w": 1800,
+          "h": 200,
+          "file": "docker-compose.yml  ·  serviço job",
+          "lang": "yaml",
+          "lines": [
+            "JDBC_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB}"
+          ],
+          "nums": [
+            33
+          ],
+          "hl": [
+            {
+              "a": 1,
+              "b": 1,
+              "at": "~no JDBC URL",
+              "note": ""
+            }
+          ],
+          "size": 36,
+          "at": "~Usuário, senha+0.6"
+        },
+        {
+          "type": "card",
+          "x": 1090,
+          "y": 250,
+          "w": 770,
+          "h": 250,
+          "title": "O HOST É O NOME DO SERVIÇO",
+          "sub": "`postgres`, e não `localhost`",
+          "icon": "🏷️",
+          "at": "~o host é postgres",
+          "accent": "green",
+          "anim": "pop",
+          "iconSize": 76,
+          "titleSize": 50
+        },
+        {
+          "type": "text",
+          "text": "No Compose, os containers se encontram *pelo nome*.",
+          "x": 1090,
+          "y": 530,
+          "w": 770,
+          "size": 38,
+          "at": "~e não localhost",
+          "color": "soft"
+        }
+      ],
+      "chapter": 4
+    },
+    {
+      "id": "pipeline",
+      "text": "Hora de ver funcionando. O pipeline é pequeno, mas tem a anatomia de um real. Um CSV de vendas entra. O job Spark lê, limpa e agrega. E grava no Postgres a tabela gold, vendas por região, com a receita de cada região.",
+      "els": [
+        {
+          "type": "text",
+          "text": "O PIPELINE DA DEMO",
+          "x": 90,
+          "y": 130,
+          "w": 1740,
+          "size": 80,
+          "at": "~Hora de ver",
+          "font": "title",
+          "color": "gold",
+          "align": "center",
+          "anim": "rise"
+        },
+        {
+          "type": "card",
+          "x": 40,
+          "y": 270,
+          "w": 520,
+          "h": 340,
+          "title": "VENDAS.CSV",
+          "sub": "arquivo no seu computador\n*bind mount*, só leitura",
+          "icon": "📄",
+          "at": "~Um CSV de vendas",
+          "layout": "col",
+          "accent": "soft",
+          "iconSize": 84,
+          "subSize": 30,
+          "anim": "left"
+        },
+        {
+          "type": "arrow",
+          "x1": 570,
+          "y1": 430,
+          "x2": 690,
+          "y2": 430,
+          "at": "~O job Spark",
+          "color": "gold"
+        },
+        {
+          "type": "card",
+          "x": 700,
+          "y": 240,
+          "w": 520,
+          "h": 380,
+          "title": "JOB SPARK",
+          "sub": "container: *lê*, *limpa* e *agrega*",
+          "icon": "⚙️",
+          "at": "~O job Spark",
+          "layout": "col",
+          "accent": "gold",
+          "iconSize": 96,
+          "subSize": 30,
+          "anim": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 1230,
+          "y1": 430,
+          "x2": 1350,
+          "y2": 430,
+          "at": "~E grava no Postgres",
+          "color": "gold"
+        },
+        {
+          "type": "card",
+          "x": 1360,
+          "y": 270,
+          "w": 520,
+          "h": 340,
+          "title": "POSTGRES",
+          "sub": "container + volume\n`gold.vendas_por_regiao`",
+          "icon": "🐘",
+          "at": "~E grava no Postgres",
+          "layout": "col",
+          "accent": "soft",
+          "iconSize": 84,
+          "subSize": 28,
+          "anim": "right"
+        },
+        {
+          "type": "text",
+          "text": "bronze  →  silver  →  gold",
+          "x": 540,
+          "y": 700,
+          "w": 840,
+          "size": 56,
+          "at": "~lê, limpa e agrega",
+          "font": "title",
+          "color": "gold",
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "text": "o dado *bruto*  →  *limpo e tipado*  →  a *resposta de negócio*: receita por região",
+          "x": 160,
+          "y": 790,
+          "w": 1600,
+          "size": 34,
+          "at": "~com a receita de cada região",
+          "color": "soft",
+          "align": "center"
+        }
+      ],
+      "chapter": 5
+    },
+    {
+      "id": "build",
+      "text": "Primeiro, docker compose build. Da primeira vez, sem cache, levou dois minutos e meio: ele baixou o Java, o PySpark e o driver. Agora, olha só: rodando de novo, cada camada vem do cache, e o build termina em menos de dois segundos.",
+      "els": [
+        {
+          "type": "terminal",
+          "x": 60,
+          "y": 130,
+          "w": 1800,
+          "h": 880,
+          "title": "terminal — demo-docker-dados",
+          "size": 30,
+          "lines": [
+            {
+              "k": "cmd",
+              "t": "docker compose build --no-cache",
+              "at": 0.9
+            },
+            {
+              "k": "out",
+              "t": [
+                "#3 [internal] load metadata for docker.io/library/python:3.11-slim-bookworm      1.5s",
+                "#8 [2/7] RUN apt-get update && apt-get install -y … openjdk-17-jre-headless …     20.5s",
+                "#9 [3/7] RUN pip install --no-cache-dir pyspark==3.5.3 pytest==8.3.3              94.7s",
+                "#10 [4/7] RUN useradd --create-home --uid 1000 spark                               0.7s",
+                "#12 [6/7] RUN python -c \"from pyspark.sql import SparkSession; …\"                  5.7s",
+                "#13 [7/7] COPY --chown=spark:spark job/ /app/job/                                  0.1s",
+                "#14 exporting to image                                                            27.8s"
+              ],
+              "at": "~Da primeira vez",
+              "step": 0.35
+            },
+            {
+              "k": "dim",
+              "t": "⏱ 2 min 33 s   (primeira vez, sem cache; as etapas acima, resumidas)",
+              "at": "~dois minutos e meio"
+            },
+            {
+              "k": "out",
+              "t": "",
+              "at": "~Agora, olha só"
+            },
+            {
+              "k": "cmd",
+              "t": "docker compose build",
+              "at": "~Agora, olha só"
+            },
+            {
+              "k": "ok",
+              "t": [
+                "#7  [2/7] RUN apt-get update && apt-get install -y … openjdk-17-jre-headless …  CACHED",
+                "#9  [3/7] RUN pip install --no-cache-dir pyspark==3.5.3 pytest==8.3.3           CACHED",
+                "#10 [4/7] RUN useradd --create-home --uid 1000 spark                            CACHED",
+                "#11 [6/7] RUN python -c \"from pyspark.sql import SparkSession; …\"               CACHED",
+                "#12 [7/7] COPY --chown=spark:spark job/ /app/job/                               CACHED"
+              ],
+              "at": "~vem do cache",
+              "step": 0.3
+            },
+            {
+              "k": "hl",
+              "t": "⏱ 1,7 s   (tudo do cache)",
+              "at": "~menos de dois"
+            }
+          ],
+          "at": 0
+        }
+      ],
+      "chapter": 5
+    },
+    {
+      "id": "subir",
+      "text": "Depois, sobe o banco: docker compose up, postgres, menos d. O menos d é de detached: o banco roda em segundo plano. Repara no status: ele começa em starting, e o Compose só libera o job quando virar healthy.",
+      "els": [
+        {
+          "type": "terminal",
+          "x": 60,
+          "y": 130,
+          "w": 1800,
+          "h": 880,
+          "title": "terminal — demo-docker-dados",
+          "size": 30,
+          "lines": [
+            {
+              "k": "cmd",
+              "t": "docker compose up postgres -d",
+              "at": 0.9
+            },
+            {
+              "k": "out",
+              "t": [
+                " Volume demo-docker-dados_pgdata Created ",
+                " Volume demo-docker-dados_pgdata Created ",
+                " Network demo-docker-dados_default Created ",
+                " Network demo-docker-dados_default Created ",
+                " Container demo-docker-dados-postgres-1 Created ",
+                " Container demo-docker-dados-postgres-1 Starting ",
+                " Container demo-docker-dados-postgres-1 Started "
+              ],
+              "at": "~Depois, sobe",
+              "step": 0.28
+            },
+            {
+              "k": "out",
+              "t": "",
+              "at": "~O menos d"
+            },
+            {
+              "k": "cmd",
+              "t": "docker compose ps --format \"table {{.Service}}\\t{{.Status}}\\t{{.Ports}}\"",
+              "at": "~Repara no status",
+              "dur": 2.6
+            },
+            {
+              "k": "out",
+              "t": [
+                "SERVICE    STATUS                                     PORTS"
+              ],
+              "at": "~Repara no status+3.0"
+            },
+            {
+              "k": "warn",
+              "t": [
+                "postgres   Up Less than a second (health: starting)   0.0.0.0:5433->5432/tcp"
+              ],
+              "at": "~ele começa em starting"
+            },
+            {
+              "k": "out",
+              "t": "",
+              "at": "~e o Compose só libera"
+            },
+            {
+              "k": "cmd",
+              "t": "docker compose ps --format \"table {{.Service}}\\t{{.Status}}\\t{{.Ports}}\"",
+              "at": "~e o Compose só libera",
+              "dur": 2.0
+            },
+            {
+              "k": "out",
+              "t": [
+                "SERVICE    STATUS                   PORTS"
+              ],
+              "at": "~e o Compose só libera+2.2"
+            },
+            {
+              "k": "ok",
+              "t": [
+                "postgres   Up 8 seconds (healthy)   0.0.0.0:5433->5432/tcp"
+              ],
+              "at": "~virar healthy"
+            }
+          ],
+          "at": 0
+        }
+      ],
+      "chapter": 5
+    },
+    {
+      "id": "job",
+      "text": "Agora o job. Antes de rodar, faça uma previsão: o CSV tem quarenta e quatro linhas. Quantas você acha que são válidas? Pense um instante. Agora veja: o Compose espera o banco ficar healthy, e o job lê quarenta e quatro linhas, mas só quarenta passam pela limpeza. Quatro foram descartadas: uma sem região, uma com quantidade zero, uma sem quantidade e um pedido duplicado. E aqui está o resultado: a receita por região.",
+      "els": [
+        {
+          "type": "terminal",
+          "x": 60,
+          "y": 130,
+          "w": 1800,
+          "h": 880,
+          "title": "terminal — demo-docker-dados",
+          "size": 30,
+          "lines": [
+            {
+              "k": "cmd",
+              "t": "docker compose run --rm job",
+              "at": 0.9
+            },
+            {
+              "k": "out",
+              "t": [
+                " Container demo-docker-dados-postgres-1  Waiting",
+                " Container demo-docker-dados-postgres-1  Healthy",
+                " Container demo-docker-dados-job-run-20d0eda4cc5c  Created",
+                "…  (o Spark inicia, resolve o driver do Postgres)"
+              ],
+              "at": "~Agora veja",
+              "step": 0.45
+            },
+            {
+              "k": "hl",
+              "t": "[bronze] 44 linhas lidas de /data/vendas.csv",
+              "at": "~o job lê quarenta e quatro"
+            },
+            {
+              "k": "hl",
+              "t": "[silver] 40 linhas válidas",
+              "at": "~só quarenta passam"
+            },
+            {
+              "k": "out",
+              "t": [
+                "+------------+-------+--------+------------+",
+                "|regiao      |pedidos|receita |ticket_medio|",
+                "+------------+-------+--------+------------+",
+                "|Centro-Oeste|9      |53927.00|5991.89     |",
+                "|Sudeste     |7      |33944.50|4849.21     |",
+                "|Sul         |7      |5880.80 |840.11      |",
+                "|Nordeste    |7      |55230.50|7890.07     |",
+                "|Norte       |10     |28642.10|2864.21     |",
+                "+------------+-------+--------+------------+"
+              ],
+              "at": "~E aqui está o resultado",
+              "step": 0.28
+            },
+            {
+              "k": "ok",
+              "t": "[gold] gravado em gold.vendas_por_regiao",
+              "at": "~a receita por região"
+            }
+          ],
+          "at": 0
+        },
+        {
+          "type": "card",
+          "x": 380,
+          "y": 330,
+          "w": 1160,
+          "h": 330,
+          "title": "🔮 PREVEJA ANTES DE RODAR",
+          "sub": "o CSV tem *44 linhas*.\nQuantas passam pela limpeza?",
+          "icon": null,
+          "at": "~faça uma previsão",
+          "accent": "gold",
+          "anim": "pop",
+          "layout": "col",
+          "titleSize": 64,
+          "subSize": 48,
+          "out": "~Agora veja",
+          "fill": "#121826"
+        }
+      ],
+      "chapter": 5
+    },
+    {
+      "id": "psql",
+      "text": "Vamos conferir direto no banco, com o psql, dentro do container do Postgres. Os mesmos números estão lá, gravados na tabela, já ordenados pela receita.",
+      "els": [
+        {
+          "type": "terminal",
+          "x": 60,
+          "y": 130,
+          "w": 1800,
+          "h": 880,
+          "title": "terminal — demo-docker-dados",
+          "size": 30,
+          "lines": [
+            {
+              "k": "cmd",
+              "t": "docker compose exec postgres psql -U dados -d vendas \\",
+              "at": 0.9,
+              "dur": 1.6
+            },
+            {
+              "k": "cmd",
+              "prompt": "  ",
+              "t": "  -c \"SELECT * FROM gold.vendas_por_regiao ORDER BY receita DESC;\"",
+              "at": 2.7,
+              "dur": 2.2
+            },
+            {
+              "k": "out",
+              "t": [
+                "    regiao    | pedidos | receita  | ticket_medio ",
+                "--------------+---------+----------+--------------",
+                " Nordeste     |       7 | 55230.50 |      7890.07",
+                " Centro-Oeste |       9 | 53927.00 |      5991.89",
+                " Sudeste      |       7 | 33944.50 |      4849.21",
+                " Norte        |      10 | 28642.10 |      2864.21",
+                " Sul          |       7 |  5880.80 |       840.11",
+                "(5 rows)"
+              ],
+              "at": "~Os mesmos números",
+              "step": 0.3
+            }
+          ],
+          "at": 0
+        }
+      ],
+      "chapter": 5
+    },
+    {
+      "id": "idempotencia",
+      "text": "E se o job rodar de novo? Rodamos mais uma vez. E a tabela continua com cinco linhas, sem duplicar nada. O job grava com overwrite e truncate, então rodar uma vez ou dez dá exatamente o mesmo resultado. Isso se chama idempotência, e é uma propriedade essencial de qualquer pipeline.",
+      "els": [
+        {
+          "type": "terminal",
+          "x": 60,
+          "y": 130,
+          "w": 1800,
+          "h": 700,
+          "title": "terminal — demo-docker-dados",
+          "size": 30,
+          "lines": [
+            {
+              "k": "cmd",
+              "t": "docker compose run --rm job",
+              "at": 0.9
+            },
+            {
+              "k": "out",
+              "t": [
+                "[bronze] 44 linhas lidas de /data/vendas.csv",
+                "[silver] 40 linhas válidas",
+                "…",
+                "[gold] gravado em gold.vendas_por_regiao"
+              ],
+              "at": "~Rodamos mais uma vez",
+              "step": 0.45
+            },
+            {
+              "k": "cmd",
+              "t": "docker compose exec postgres psql -U dados -d vendas \\",
+              "at": "~E a tabela continua",
+              "dur": 1.6
+            },
+            {
+              "k": "cmd",
+              "prompt": "  ",
+              "t": "  -c \"SELECT count(*) AS linhas FROM gold.vendas_por_regiao;\"",
+              "at": "~E a tabela continua+1.80",
+              "dur": 1.8
+            },
+            {
+              "k": "ok",
+              "t": [
+                " linhas ",
+                "--------",
+                "      5",
+                "(1 row)"
+              ],
+              "at": "~com cinco linhas",
+              "step": 0.25
+            }
+          ],
+          "at": 0
+        },
+        {
+          "type": "card",
+          "x": 260,
+          "y": 860,
+          "w": 1400,
+          "h": 140,
+          "title": "IDEMPOTENTE: RODAR 1× OU 10× = O MESMO RESULTADO",
+          "sub": null,
+          "icon": "♻️",
+          "at": "~Isso se chama idempotência",
+          "accent": "gold",
+          "anim": "pop",
+          "iconSize": 64,
+          "titleSize": 52
+        }
+      ],
+      "chapter": 5
+    },
+    {
+      "id": "persistencia",
+      "text": "E os dados, sobrevivem? O docker compose down apaga os containers e a rede, mas não o volume. Subindo de novo, a tabela continua lá, com as mesmas cinco linhas. Só com o menos v, o volume vai embora e o banco volta vazio. Exatamente o que a gente quer num teste descartável.",
+      "els": [
+        {
+          "type": "terminal",
+          "x": 60,
+          "y": 130,
+          "w": 1800,
+          "h": 880,
+          "title": "terminal — demo-docker-dados",
+          "size": 30,
+          "lines": [
+            {
+              "k": "cmd",
+              "t": "docker compose down",
+              "at": 0.9
+            },
+            {
+              "k": "out",
+              "t": [
+                " Container demo-docker-dados-postgres-1 Removed ",
+                " Network demo-docker-dados_default Removed "
+              ],
+              "at": "~apaga os containers",
+              "step": 0.25
+            },
+            {
+              "k": "cmd",
+              "t": "docker compose up postgres -d",
+              "at": "~Subindo de novo"
+            },
+            {
+              "k": "out",
+              "t": [
+                " Container demo-docker-dados-postgres-1 Started "
+              ],
+              "at": "~Subindo de novo+1.8"
+            },
+            {
+              "k": "cmd",
+              "t": "docker compose exec postgres psql -U dados -d vendas \\",
+              "at": "~a tabela continua lá",
+              "dur": 1.6
+            },
+            {
+              "k": "cmd",
+              "prompt": "  ",
+              "t": "  -c \"SELECT count(*) AS linhas FROM gold.vendas_por_regiao;\"",
+              "at": "~a tabela continua lá+1.80",
+              "dur": 1.8
+            },
+            {
+              "k": "ok",
+              "t": [
+                " linhas ",
+                "--------",
+                "      5",
+                "(1 row)"
+              ],
+              "at": "~com as mesmas cinco",
+              "step": 0.25
+            },
+            {
+              "k": "cmd",
+              "t": "docker compose down -v",
+              "at": "~Só com o menos v"
+            },
+            {
+              "k": "warn",
+              "t": [
+                " Container demo-docker-dados-postgres-1 Removed ",
+                " Volume demo-docker-dados_pgdata Removed ",
+                " Network demo-docker-dados_default Removed "
+              ],
+              "at": "~o volume vai embora",
+              "step": 0.25
+            }
+          ],
+          "at": 0
+        }
+      ],
+      "chapter": 5
+    },
+    {
+      "id": "praticas",
+      "text": "Cinco boas práticas para levar daqui. Um: fixe as versões, nunca use latest. Dois: mantenha a imagem enxuta, com slim e um dockerignore caprichado. Três: não rode como root. Quatro: segredos ficam fora da imagem, e dados ficam em volumes. E cinco: alinhe com a produção. Aqui usamos Spark 3.5, a mesma linha do Databricks Runtime 15 e 16.",
+      "els": [
+        {
+          "type": "card",
+          "x": 160,
+          "y": 140,
+          "w": 1600,
+          "h": 140,
+          "title": "1 · FIXE AS VERSÕES",
+          "sub": "nunca `latest`: até tags “específicas” se movem",
+          "icon": "📌",
+          "at": "~Um",
+          "accent": "gold",
+          "anim": "left",
+          "iconSize": 64,
+          "titleSize": 48
+        },
+        {
+          "type": "card",
+          "x": 160,
+          "y": 300,
+          "w": 1600,
+          "h": 140,
+          "title": "2 · IMAGEM ENXUTA",
+          "sub": "`slim`, `--no-cache-dir` e um `.dockerignore` caprichado",
+          "icon": "🪶",
+          "at": "~Dois",
+          "accent": "gold",
+          "anim": "left",
+          "iconSize": 64,
+          "titleSize": 48
+        },
+        {
+          "type": "card",
+          "x": 160,
+          "y": 460,
+          "w": 1600,
+          "h": 140,
+          "title": "3 · NÃO RODE COMO ROOT",
+          "sub": "um usuário comum dentro do container",
+          "icon": "🛡️",
+          "at": "~Três",
+          "accent": "gold",
+          "anim": "left",
+          "iconSize": 64,
+          "titleSize": 48
+        },
+        {
+          "type": "card",
+          "x": 160,
+          "y": 620,
+          "w": 1600,
+          "h": 140,
+          "title": "4 · SEGREDOS E DADOS FORA DA IMAGEM",
+          "sub": "segredos em `.env`; dados em volumes",
+          "icon": "🔐",
+          "at": "~Quatro",
+          "accent": "gold",
+          "anim": "left",
+          "iconSize": 64,
+          "titleSize": 48
+        },
+        {
+          "type": "card",
+          "x": 160,
+          "y": 780,
+          "w": 1600,
+          "h": 140,
+          "title": "5 · ALINHE COM A PRODUÇÃO",
+          "sub": "aqui, Spark *3.5*: a mesma linha do Databricks Runtime 15 e 16",
+          "icon": "🎯",
+          "at": "~E cinco",
+          "accent": "gold",
+          "anim": "left",
+          "iconSize": 64,
+          "titleSize": 48
+        }
+      ],
+      "chapter": 6
+    },
+    {
+      "id": "limites",
+      "text": "E o que o Docker não resolve? Primeiro, escala: um container não é um cluster. Para dados de verdade, com Spark distribuído, o caminho é o Databricks. Segundo, operar produção: o Compose é ótimo para desenvolver e testar, mas não para operar. E terceiro, os dados: o container é descartável, então o dado precisa de armazenamento durável.",
+      "els": [
+        {
+          "type": "card",
+          "x": 90,
+          "y": 240,
+          "w": 560,
+          "h": 520,
+          "title": "ESCALA",
+          "sub": "um container *não é um cluster*.\nSpark distribuído: *Databricks*",
+          "icon": "📈",
+          "at": "~Primeiro, escala",
+          "layout": "col",
+          "accent": "orange",
+          "iconSize": 100,
+          "titleSize": 56,
+          "subSize": 34,
+          "anim": "pop"
+        },
+        {
+          "type": "card",
+          "x": 680,
+          "y": 240,
+          "w": 560,
+          "h": 520,
+          "title": "PRODUÇÃO",
+          "sub": "o Compose é ótimo para *desenvolver e testar*, não para operar",
+          "icon": "🏭",
+          "at": "~Segundo, operar",
+          "layout": "col",
+          "accent": "orange",
+          "iconSize": 100,
+          "titleSize": 56,
+          "subSize": 34,
+          "anim": "pop"
+        },
+        {
+          "type": "card",
+          "x": 1270,
+          "y": 240,
+          "w": 560,
+          "h": 520,
+          "title": "DADOS",
+          "sub": "container é descartável: o dado precisa de *armazenamento durável*",
+          "icon": "💾",
+          "at": "~E terceiro, os dados",
+          "layout": "col",
+          "accent": "orange",
+          "iconSize": 100,
+          "titleSize": 56,
+          "subSize": 34,
+          "anim": "pop"
+        },
+        {
+          "type": "text",
+          "text": "O QUE O DOCKER *NÃO* RESOLVE",
+          "x": 90,
+          "y": 130,
+          "w": 1740,
+          "size": 90,
+          "at": 0.2,
+          "font": "title",
+          "color": "white",
+          "align": "center"
+        }
+      ],
+      "chapter": 6
+    },
+    {
+      "id": "quiz",
+      "text": "Teste o que você aprendeu. Pergunta: por que o container do job não consegue acessar o Postgres usando localhost? Pense um instante. Resposta: porque, dentro do container, localhost é o próprio container do job. O banco está em outro container, e a gente o encontra pelo nome do serviço.",
+      "els": [
+        {
+          "type": "text",
+          "text": "✅ TESTE O QUE VOCÊ APRENDEU",
+          "x": 90,
+          "y": 140,
+          "w": 1740,
+          "size": 90,
+          "at": 0.2,
+          "font": "title",
+          "color": "gold",
+          "align": "center"
+        },
+        {
+          "type": "card",
+          "x": 160,
+          "y": 280,
+          "w": 1600,
+          "h": 230,
+          "title": "POR QUE O JOB NÃO ACESSA O POSTGRES EM LOCALHOST?",
+          "sub": null,
+          "icon": "❓",
+          "at": "~Pergunta",
+          "accent": "gold",
+          "anim": "pop",
+          "iconSize": 84,
+          "titleSize": 58
+        },
+        {
+          "type": "text",
+          "text": "Pense um instante…",
+          "x": 160,
+          "y": 560,
+          "w": 1600,
+          "size": 42,
+          "at": "~Pense um instante",
+          "align": "center",
+          "color": "soft",
+          "out": "~Resposta"
+        },
+        {
+          "type": "card",
+          "x": 160,
+          "y": 580,
+          "w": 1600,
+          "h": 340,
+          "title": "PORQUE LOCALHOST É O PRÓPRIO CONTAINER DO JOB",
+          "sub": "o banco está em *outro* container: a gente o encontra pelo *nome do serviço*, `postgres`",
+          "icon": "💡",
+          "at": "~Resposta",
+          "accent": "green",
+          "anim": "pop",
+          "iconSize": 84,
+          "titleSize": 52,
+          "subSize": 38
+        }
+      ],
+      "chapter": 6
+    },
+    {
+      "id": "fechamento",
+      "text": "Agora é a sua vez. Tente fazer o job aceitar o caminho do CSV por variável de ambiente, ou adicionar um MinIO ao Compose, para gravar o resultado em Parquet. O código desta aula está no repositório do curso, com o link na descrição. Na próxima aula: a jornada histórica até os sistemas distribuídos.",
+      "els": [
+        {
+          "type": "text",
+          "text": "AGORA É A *SUA VEZ*",
+          "x": 90,
+          "y": 130,
+          "w": 1740,
+          "size": 110,
+          "at": 0.2,
+          "font": "title",
+          "color": "white",
+          "align": "center"
+        },
+        {
+          "type": "card",
+          "x": 160,
+          "y": 290,
+          "w": 1600,
+          "h": 150,
+          "title": "DESAFIO 1",
+          "sub": "faça o job aceitar o caminho do CSV por *variável de ambiente*",
+          "icon": "🛠️",
+          "at": "~Tente fazer o job",
+          "accent": "gold",
+          "anim": "left",
+          "iconSize": 64,
+          "titleSize": 46
+        },
+        {
+          "type": "card",
+          "x": 160,
+          "y": 470,
+          "w": 1600,
+          "h": 150,
+          "title": "DESAFIO 2",
+          "sub": "adicione um *MinIO* ao Compose e grave o resultado em *Parquet*",
+          "icon": "🛠️",
+          "at": "~ou adicionar um MinIO",
+          "accent": "gold",
+          "anim": "left",
+          "iconSize": 64,
+          "titleSize": 46
+        },
+        {
+          "type": "card",
+          "x": 160,
+          "y": 680,
+          "w": 1600,
+          "h": 140,
+          "title": "O CÓDIGO",
+          "sub": "github.com/seu-usuario/seu-repositorio  ·  link na descrição",
+          "icon": "📁",
+          "at": "~O código desta aula",
+          "accent": "soft",
+          "anim": "left",
+          "iconSize": 60,
+          "titleSize": 44,
+          "subSize": 34
+        },
+        {
+          "type": "card",
+          "x": 160,
+          "y": 850,
+          "w": 1600,
+          "h": 130,
+          "title": "PRÓXIMA AULA",
+          "sub": "a jornada histórica até os sistemas distribuídos",
+          "icon": "➡️",
+          "at": "~Na próxima aula",
+          "accent": "soft",
+          "anim": "left",
+          "iconSize": 56,
+          "titleSize": 44,
+          "subSize": 34
+        }
+      ],
+      "chapter": 6
+    },
+    {
+      "id": "outro",
+      "text": "Se esta aula ajudou, deixa o like e se inscreve no canal. Isso ajuda muito a gente a trazer mais aulas como esta. Valeu por assistir, e até a próxima!",
+      "els": [],
+      "outro": true,
+      "lead": 1.0
+    }
+  ],
+  "cta_start": {
+    "kicker": "CURTINDO A AULA?",
+    "text": "Deixa o like e se inscreve no canal — ajuda muito a gente a trazer mais aulas como esta!"
+  },
+  "endcard": {
+    "code": "Os arquivos desta aula estão no link da descrição",
+    "question": "Comenta aí: qual “na minha máquina funciona” você já viveu?"
+  },
+  "caption_fixes": [
+    [
+      "\\bponto env\\b",
+      ".env"
+    ],
+    [
+      "\\bDockerfile\\b",
+      "Dockerfile"
+    ]
+  ],
+  "thumbnail": {
+    "kicker": "AULA PRÁTICA",
+    "line1": "DOCKER PARA",
+    "line2": "DADOS",
+    "pill": "SEM “NA MINHA MÁQUINA”!",
+    "art_image": "thumb_art.png",
+    "art_crop": [
+      1000,
+      0,
+      1920,
+      1080
+    ]
+  },
+  "youtube": {
+    "title": "Docker para engenharia de dados: do “na minha máquina funciona” ao pipeline com Compose",
+    "intro_chapter": "Introdução",
+    "description": "“Na minha máquina funciona.” Todo time de dados já passou por isso. Nesta aula prática você aprende Docker do zero e sobe um pipeline de dados completo (Spark + Postgres) com um único comando, usando uma analogia só para entender tudo: a refeição congelada.\n\nNesta aula:\n• Por que o ambiente precisa viajar junto com o código\n• Os 5 conceitos: imagem, container, volume, rede e Compose\n• Dockerfile: camadas, cache e versões fixas\n• Compose: healthcheck, depends_on e variáveis de ambiente\n• Demo real: job PySpark lendo um CSV e gravando no Postgres, com idempotência e persistência\n• Boas práticas e o que o Docker não resolve (onde entra o Databricks)\n\n📁 Código e material da aula: LINK_DO_GITHUB\n\nOs comandos e as saídas mostrados no vídeo foram executados de verdade (saídas longas aparecem resumidas).",
+    "tags": [
+      "docker",
+      "docker compose",
+      "engenharia de dados",
+      "pyspark",
+      "spark",
+      "postgres",
+      "dockerfile",
+      "containers",
+      "databricks",
+      "aula prática"
+    ]
+  }
+}

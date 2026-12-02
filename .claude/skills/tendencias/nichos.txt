@@ -1,0 +1,9 @@
+# Nichos do seu canal: um assunto (ou consulta do Google Notícias) por linha. Linhas com # são comentário.
+# O script scripts/trends.py busca as notícias dos últimos 7 dias de cada linha.
+# Dica: termo solto ("Python") traz vaga de emprego e ruído; uma consulta composta filtra melhor.
+inteligência artificial
+ciência e tecnologia
+# Exemplos (tire o # para ativar):
+# marketing digital para pequenas empresas
+# "energia solar" OR "painel solar" economia
+# saúde bucal
